@@ -167,3 +167,16 @@
 - A synonym row may also state a plain Romanian equivalence (a common word, or an inflection that `prefix5` misses). Cost: the holdout is no longer blind,
   because the builder found `copil`/`copii` on a holdout question. Treat holdout 0.800 as optimistic. A new blind set is needed for the next change.
 - Open: "autorizatie de construire" still gets `high` confidence on boat services; the client must rely on the scope note in the server instructions.
+
+### 2026-12-06 — Crosswalk to org.gov2.ro in use
+
+**Done**
+- `build_db.py` reads ciulei `data/cnsp-org/crosswalk.csv` in place. Baseline: org v0.94.1 (47bfd3e), ciulei 5de25de. linked 318, linked_no_cif 59, unmatched 187, placeholder 4.
+  `get_institution` shows the org record for 377 of 564 real institutions.
+
+**Hard**
+- org reported 386 links (v0.93.0) and the crosswalk gave 377. No link was missing: v0.94.1 has 387 org links, and 10 of them point to unreviewed P records
+  (posturi employers, no CIF: 2380, 2382, 2386, 2388, 2391, 2394, 2403, 2716, 2718, 2719, military and railway hospitals). The contract makes them `unmatched`.
+
+**Decided**
+- Link rule: `linked` and `linked_no_cif`; never `unmatched` (ciulei rule). The crosswalk stays in ciulei; this project does not copy it.
