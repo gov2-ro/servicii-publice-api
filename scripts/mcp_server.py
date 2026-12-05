@@ -3,24 +3,42 @@
 # requires-python = ">=3.10"
 # dependencies = ["mcp==2.3.0"]
 # ///
-"""MCP server (stdio): find a public service of the CNSP catalogue from a question in Romanian. Read-only, no network.
+"""MCP server: find a public service of the CNSP catalogue from a question in Romanian. Read-only, no network.
 
-  uv run scripts/mcp_server.py [--db data/cnsp.sqlite]
+  uv run scripts/mcp_server.py [--db data/cnsp.sqlite]            # stdio (default)
+  uv run scripts/mcp_server.py --http 127.0.0.1:8772              # Streamable HTTP at /mcp; SERVICII_ALLOWED_HOSTS is required
+
+The database path comes from `--db`, else from the variable `CNSP_DB`, else `data/cnsp.sqlite`.
+HTTP settings (all from the environment, checked at start; an invalid value stops the start, zero never means "no limit"):
+  SERVICII_ALLOWED_HOSTS (required, exact Host values), SERVICII_ALLOWED_ORIGINS, SERVICII_MAX_BODY_BYTES (65536),
+  SERVICII_RATE_GLOBAL_PER_MIN (600), SERVICII_RATE_CLIENT_PER_MIN (60), SERVICII_LOG_CALLS (false), SERVICII_LOG_DIR, SERVICII_LOG_MAX_BYTES (64 MiB).
 
 Pattern of Baby INA (low-level `mcp.server.Server`, handlers `(ctx, params)`, JSON envelope as text and as `structured_content`).
 """
 import argparse
+import hashlib
 import json
 import logging
+import os
+import secrets
 import sqlite3
 import sys
+import threading
+import time
+from collections import deque
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import search  # noqa: E402
 
 SERVER_NAME = "cnsp-services"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.2.0"
+LOG = logging.getLogger("servicii")
+MCP_PATH = "/mcp"
+CALL_LOG_NAME = "servicii-calls.jsonl"
+STDIO_CLIENT = "stdio"
 SOURCE = "Catalogul Național al Serviciilor Publice (serviciipublice.gov.ro), ADR"
 NOTE = ("Datele sunt orientative; verificați pe site-ul oficial. / The data is for orientation only; check the official site.")
 MAX_QUERY = 300
@@ -38,6 +56,16 @@ INSTRUCTIONS = (
     "A result with `variants` > 1 stands for several services with the same name (for example one for each county); their ids are in `variant_ids`.\n"
     + search.SCOPE_NOTE
 )
+
+CALL_LOG_NOTICE = ("This server records each tool call (the arguments and the count of results) to improve the search. "
+                   "It records no client address. Do not send personal or confidential information.")
+
+
+def build_instructions(run_date, log_calls=False):
+    """The base text, the source with the data date, and, when the call log is on, one sentence about it."""
+    text = INSTRUCTIONS + f"\nSource: {SOURCE}; Autoritatea pentru Digitalizarea României. Data date: {run_date or 'unknown'}."
+    return text + "\n" + CALL_LOG_NOTICE if log_calls else text
+
 
 ANNOTATIONS = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
 
@@ -71,14 +99,165 @@ TOOL_SPECS = (
 )
 
 
+# --- HTTP settings, rate limit and call log ---
+
+class SettingsError(ValueError):
+    """An environment variable has an invalid value. The start stops."""
+
+
+@dataclass(frozen=True)
+class ServerSettings:
+    allowed_hosts: tuple = ()
+    allowed_origins: tuple = ()
+    max_body_bytes: int = 65536
+    rate_global_per_min: int = 600
+    rate_client_per_min: int = 60
+    log_calls: bool = False
+    log_dir: Path | None = None
+    log_max_bytes: int = 67108864
+
+    @classmethod
+    def from_env(cls, env, http=False):
+        def text(name, default=""):
+            return (env.get(name) or default).strip()
+
+        def number(name, default):
+            raw = text(name)
+            if not raw:
+                return default
+            if not raw.isascii() or not raw.isdigit() or int(raw) < 1:
+                raise SettingsError(f"{name} must be a whole number of at least 1. Zero does not mean \"no limit\". The value is {raw!r}.")
+            return int(raw)
+
+        def names(name, shape):
+            found = []
+            for part in text(name).split(","):
+                part = part.strip()
+                if not part:
+                    continue
+                if "*" in part or any(c.isspace() for c in part) or not shape(part):
+                    raise SettingsError(f"{name} holds exact names, with no wildcard. The value {part!r} is not valid.")
+                found.append(part)
+            return tuple(dict.fromkeys(found))
+
+        flag = text("SERVICII_LOG_CALLS", "false").lower()
+        if flag not in ("true", "false"):
+            raise SettingsError(f"SERVICII_LOG_CALLS must be true or false. The value is {flag!r}.")
+        settings = cls(
+            allowed_hosts=names("SERVICII_ALLOWED_HOSTS", lambda v: "/" not in v and "://" not in v),
+            allowed_origins=names("SERVICII_ALLOWED_ORIGINS", lambda v: v.startswith(("http://", "https://")) and v.count("/") == 2),
+            max_body_bytes=number("SERVICII_MAX_BODY_BYTES", 65536),
+            rate_global_per_min=number("SERVICII_RATE_GLOBAL_PER_MIN", 600),
+            rate_client_per_min=number("SERVICII_RATE_CLIENT_PER_MIN", 60),
+            log_calls=flag == "true",
+            log_dir=Path(text("SERVICII_LOG_DIR")) if text("SERVICII_LOG_DIR") else None,
+            log_max_bytes=number("SERVICII_LOG_MAX_BYTES", 67108864))
+        if settings.log_calls and settings.log_dir is None:
+            raise SettingsError("SERVICII_LOG_CALLS is true, so SERVICII_LOG_DIR is required.")
+        if http and not settings.allowed_hosts:
+            raise SettingsError("SERVICII_ALLOWED_HOSTS is required for --http. Name each Host value that clients send, for example 127.0.0.1:8772.")
+        return settings
+
+
+class RateLimiter:
+    """Tool calls for each minute: one global window and one window for each client key. The key is a salted hash that lives in memory only."""
+
+    WINDOW_S = 60.0
+    MAX_KEYS = 10000
+
+    def __init__(self, global_per_min, client_per_min, clock=time.monotonic):
+        self.global_limit, self.client_limit, self.clock = global_per_min, client_per_min, clock
+        self.salt = secrets.token_bytes(16)
+        self._global = deque()
+        self._clients = {}
+        self._lock = threading.Lock()
+
+    def key(self, raw):
+        return hashlib.sha256(self.salt + raw.encode("utf-8")).hexdigest()[:16]
+
+    def allow(self, key):
+        """True and count the call, or False and count nothing."""
+        now = self.clock()
+        with self._lock:
+            self._expire(self._global, now)
+            window = self._clients.get(key)
+            if window is not None:
+                self._expire(window, now)
+            if len(self._global) >= self.global_limit or (window is not None and len(window) >= self.client_limit):
+                return False
+            if window is None:
+                if len(self._clients) >= self.MAX_KEYS:
+                    for k in list(self._clients):
+                        self._expire(self._clients[k], now)
+                        if not self._clients[k]:
+                            del self._clients[k]
+                    if len(self._clients) >= self.MAX_KEYS:
+                        return False  # more clients than the table holds in one minute: refuse, never grow
+                window = self._clients[key] = deque()
+            window.append(now)
+            self._global.append(now)
+            return True
+
+    def _expire(self, window, now):
+        while window and now - window[0] >= self.WINDOW_S:
+            window.popleft()
+
+
+class CallLog:
+    """One JSON line for each accepted call: time, tool, arguments, result count, confidence. No client address. Moves to `.1` at the size limit."""
+
+    def __init__(self, directory, max_bytes):
+        self.path = Path(directory) / CALL_LOG_NAME
+        self.max_bytes = max_bytes
+        self._lock = threading.Lock()
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+    def record(self, tool, arguments, envelope, duration_ms):
+        data = envelope.get("data") if isinstance(envelope.get("data"), dict) else {}
+        line = json.dumps({"ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "tool": tool, "status": envelope.get("status"),
+                           "duration_ms": duration_ms, "arguments": arguments, "count": data.get("count"), "confidence": data.get("confidence")},
+                          ensure_ascii=False, separators=(",", ":")) + "\n"
+        raw = line.encode("utf-8")
+        try:
+            with self._lock:
+                try:
+                    current = self.path.stat().st_size
+                except FileNotFoundError:
+                    current = 0
+                if current and current + len(raw) > self.max_bytes:
+                    os.replace(self.path, self.path.with_name(self.path.name + ".1"))
+                with open(self.path, "ab") as f:
+                    f.write(raw)
+        except OSError as e:
+            LOG.warning("cannot write the call log: %s", e)
+
+
 class ToolError(ValueError):
     pass
 
 
 class Service:
-    def __init__(self, db_path):
+    def __init__(self, db_path, settings=None):
+        """`settings` (HTTP mode) turns on the rate limit and, when set, the call log. Stdio mode passes none."""
         self.conn = search.open_db(db_path)
         self.meta = dict(self.conn.execute("SELECT key, value FROM meta").fetchall())
+        self.settings = settings
+        self.limiter = RateLimiter(settings.rate_global_per_min, settings.rate_client_per_min) if settings else None
+        self.log = CallLog(settings.log_dir, settings.log_max_bytes) if settings and settings.log_calls else None
+
+    def instructions(self):
+        return build_instructions(self.meta.get("run_date"), self.log is not None)
+
+    def handle(self, name, args, client=STDIO_CLIENT):
+        """The call path of both transports: rate limit, tool call, call log."""
+        started = time.perf_counter()
+        if self.limiter and not self.limiter.allow(self.limiter.key(client)):
+            return {"status": "error", "source": SOURCE, "note": NOTE, "error": "Too many requests. Wait a minute and try again."}
+        env = self.call(name, args)
+        if self.log:
+            known = name if name in {s["name"] for s in TOOL_SPECS} else ""  # an unknown name is client text: never logged
+            self.log.record(known, args if known else None, env, int((time.perf_counter() - started) * 1000))
+        return env
 
     def envelope(self, data):
         return {"status": "ok", "source": SOURCE, "snapshot_date": self.meta.get("run_date"), "note": NOTE, "data": data}
@@ -209,30 +388,124 @@ def build_mcp_server(service):
         return types.ListToolsResult(tools=listed)
 
     async def on_call_tool(ctx, params):
-        env = service.call(params.name, params.arguments or {})
+        request = getattr(ctx, "request", None)
+        client = getattr(getattr(request, "client", None), "host", None) or STDIO_CLIENT
+        env = service.handle(params.name, params.arguments or {}, client)
         return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(env, ensure_ascii=False, separators=(",", ":")))],
                                     structured_content=env, is_error=env["status"] == "error")
 
-    return Server(SERVER_NAME, version=SERVER_VERSION, title="Servicii publice (CNSP)", instructions=INSTRUCTIONS,
+    return Server(SERVER_NAME, version=SERVER_VERSION, title="Servicii publice (CNSP)", instructions=service.instructions(),
                   on_list_tools=on_list_tools, on_call_tool=on_call_tool)
 
 
-def main():
+# --- HTTP ---
+
+def check_host_origin(settings, host, origin):
+    """None when the Host and the Origin are allowed; else (HTTP status, text). An absent Origin is allowed (a client that is not a browser sends none)."""
+    if not host or host not in settings.allowed_hosts:
+        return 421, "Invalid Host header"
+    if origin and origin not in settings.allowed_origins:
+        return 403, "Invalid Origin header"
+    return None
+
+
+def build_http_app(service):
+    """The SDK's stateless Streamable HTTP app (JSON responses) behind a gate for the path, the method, the Host, the Origin and the body size."""
+    from mcp.server.transport_security import TransportSecuritySettings
+
+    settings = service.settings
+    sdk_app = build_mcp_server(service).streamable_http_app(
+        streamable_http_path=MCP_PATH, json_response=True, stateless_http=True, max_request_body_size=settings.max_body_bytes,
+        transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=list(settings.allowed_hosts),
+                                                     allowed_origins=list(settings.allowed_origins)))
+
+    async def respond(send, status, text="", headers=()):
+        body = text.encode("utf-8")
+        await send({"type": "http.response.start", "status": status,
+                    "headers": [(b"content-type", b"text/plain; charset=utf-8"), (b"content-length", str(len(body)).encode()), *headers]})
+        await send({"type": "http.response.body", "body": body})
+
+    async def gate(scope, receive, send):
+        if scope["type"] == "lifespan":
+            await sdk_app(scope, receive, send)  # the session manager starts and stops here
+            return
+        if scope["type"] != "http":
+            return
+        headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope["headers"]}
+        refusal = check_host_origin(settings, headers.get("host"), headers.get("origin"))
+        if refusal:
+            await respond(send, *refusal)
+            return
+        if scope["path"] != MCP_PATH:
+            await respond(send, 404, "Not found")
+            return
+        origin = headers.get("origin")
+        cors = [(b"access-control-allow-origin", origin.encode()), (b"vary", b"Origin")] if origin else []
+        if scope["method"] == "OPTIONS":
+            asked = headers.get("access-control-request-headers", "")
+            extra = [(b"access-control-allow-methods", b"POST, OPTIONS"), (b"access-control-allow-headers", asked.encode("latin-1"))] if origin else []
+            await respond(send, 204, "", [(b"allow", b"POST, OPTIONS"), *cors, *extra])
+            return
+        if scope["method"] != "POST":
+            await respond(send, 405, "Method not allowed", [(b"allow", b"POST, OPTIONS")])
+            return
+        declared = headers.get("content-length", "")
+        if declared.isdigit() and int(declared) > settings.max_body_bytes:
+            await respond(send, 413, "Request body too large", cors)
+            return
+
+        async def send_with_cors(message):
+            if message["type"] == "http.response.start" and cors:
+                message = {**message, "headers": [*message.get("headers", []), *cors]}
+            await send(message)
+
+        await sdk_app(scope, receive, send_with_cors)
+
+    return gate
+
+
+def serve_http(service, host, port):
+    import uvicorn  # installed with `mcp`
+
+    # access_log False: the access log of uvicorn would write the client address. server_header False: no product name.
+    uvicorn.Server(uvicorn.Config(build_http_app(service), host=host, port=port, log_level="warning", access_log=False,
+                                  server_header=False, date_header=False)).run()
+
+
+def parse_listen(value):
+    host, _, port = value.rpartition(":")
+    if not host or not port.isdigit() or not 1 <= int(port) <= 65535:
+        raise argparse.ArgumentTypeError("use HOST:PORT, for example 127.0.0.1:8772")
+    return host.strip("[]"), int(port)
+
+
+def main(argv=None, env=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(search.DB_PATH))
-    args = ap.parse_args()
+    ap.add_argument("--http", metavar="HOST:PORT", type=parse_listen, help="serve stateless Streamable HTTP at /mcp (SERVICII_ALLOWED_HOSTS is required)")
+    args = ap.parse_args(argv)
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING)  # stdout belongs to the protocol
+    try:
+        settings = ServerSettings.from_env(os.environ if env is None else env, http=True) if args.http else None
+        service = Service(args.db, settings)
+    except (SettingsError, OSError, sqlite3.Error) as e:
+        print(f"servicii-mcp: {e}", file=sys.stderr)
+        return 2 if isinstance(e, SettingsError) else 1
+    if args.http:
+        serve_http(service, *args.http)
+        return 0
     import anyio
     from mcp.server.stdio import stdio_server
 
-    server = build_mcp_server(Service(args.db))
+    server = build_mcp_server(service)
 
     async def run():
         async with stdio_server() as (r, w):
             await server.run(r, w, server.create_initialization_options())
 
     anyio.run(run)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

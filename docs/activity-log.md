@@ -180,3 +180,21 @@
 
 **Decided**
 - Link rule: `linked` and `linked_no_cif`; never `unmatched` (ciulei rule). The crosswalk stays in ciulei; this project does not copy it.
+
+### 2026-12-06 — Public MCP endpoint: build part (Sonnet)
+
+**Done**
+- `scripts/mcp_server.py --http HOST:PORT`: stateless Streamable HTTP at `/mcp`; guards for Host (421), Origin (403), path (404), method (405), body size (413); rate limits (global and per client); call log without client address; settings `SERVICII_*`; `CNSP_DB` sets the database path (`search.py`). Stdio mode unchanged. Server version 1.2.0.
+- The server instructions now name the source (CNSP, Autoritatea pentru Digitalizarea României) and the data date; with the call log on, they say that the server records each call and no client address.
+- `deploy/` (README with owner steps, `deploy.sh` with `--dry-run`, unit, env example, ingress lines, `pack.sh`) and `tests/test_mcp_http.py` (11 tests, in process).
+- Measured: 33 tests pass (22 old, 11 new). Tarball `dist/servicii-mcp-2026-12-05.tar.gz`: 1.9 MB. `deploy.sh --dry-run` on the unpacked tarball with `--env-file deploy/servicii.env.example`: exit 0. A real start on 127.0.0.1:8772 gave GET 405 and a `find_services` answer.
+
+**Decided**
+- The HTTP layer is copied from Baby INA with no change to the `mcp==2.3.0` pin (`ctx.request.client.host` works as in Baby INA). Not copied: the index refresh.
+- Rate limit and call log live in `Service.handle`; stdio mode passes no settings, so it has no limit and no log. Cost of the alternative (the same in stdio): a log folder setting for a local client that needs none.
+- A rate-limited call gets an error envelope (`status: error`, "Too many requests"), not an HTTP 429, so the client model reads the reason. The call log skips it.
+- The call log keeps the arguments of known tools only. An unknown tool name is client text and is not logged.
+- The tarball holds `app/` (two files), `data/`, `deploy/` and `SHA256SUMS`; `deploy.sh` checks the list with `sha256sum`, or `shasum` on the Mac.
+
+**Hard**
+- Not tested: the VPS steps, DNS, Cloudflare, the `X-Forwarded-For` header from `cloudflared` (the owner checks it, acceptance `DEP03-limits`), and the Python version of the VPS (the unit needs 3.10 or newer).

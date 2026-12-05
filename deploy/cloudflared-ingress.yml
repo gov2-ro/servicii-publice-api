@@ -1,0 +1,7 @@
+# Ingress lines for the CNSP MCP server. The owner runs this step (README, step 1).
+# Add the rule below to the ingress list of the EXISTING cloudflared configuration (/etc/cloudflared/config.yml),
+# before the last rule `- service: http_status:404`.
+# Do not create a second tunnel. Do not change any other host name or any other rule.
+# The port must match the line ExecStart of servicii-mcp.service.
+  - hostname: api-servicii.gov2.ro
+    service: http://127.0.0.1:8772

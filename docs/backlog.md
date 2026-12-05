@@ -29,7 +29,8 @@
 - [ ] Search: two holdout questions still miss at hit@5 ("alocatie copil": "copil"/"copii" share no 5-letter prefix; "certificat de nastere duplicat": the gold service 277 does not say "duplicat"). Decide: add a synonym row "copil" -> "copii" (measured: holdout hit@5 0.8, dev unchanged), or a better stemmer.
 - [ ] Search: "autorizatie de construire" gets `high` confidence: boat services say "autorizatie de constructie" (same 5-letter prefix). A confidence check with 8-letter prefixes catches it but flags 6 more dev questions as `low` (measured, see the activity log).
 - [ ] Owner: review `data/eval/holdout.csv` (10 questions; the builder chose the answers by reading the data; "alocatie copil" is 2498, not `none` as the brief said).
-- [ ] Public MCP endpoint (HTTP, VPS), as Baby INA (`awesome-civetch/ina/deploy`). Needs the owner's yes and the licence.
+- [x] Public MCP endpoint, build part (brief: `docs/briefs/mcp-endpoint.md`): `--http` mode, `deploy/`, `tests/test_mcp_http.py`, 2026-12-06.
+- [ ] Waits for owner: run the steps of `deploy/README.md` on the VPS (DNS route `api-servicii.gov2.ro`, user, unit, `deploy.sh`), then add the server to a client.
 
 ## Verified limits
 - [-] JSON API of serviciipublice.gov.ro: none is public. `/api/public/*` serves only feedback, captcha and the assistant;

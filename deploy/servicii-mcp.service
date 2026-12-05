@@ -1,0 +1,39 @@
+# Install as /etc/systemd/system/servicii-mcp.service. The owner runs this step (README, step 3).
+[Unit]
+Description=MCP server that finds public services of the CNSP catalogue (api-servicii.gov2.ro)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=servicii-mcp
+Group=servicii-mcp
+WorkingDirectory=/opt/servicii-mcp/app
+EnvironmentFile=/etc/servicii-mcp/servicii.env
+# uvicorn trusts X-Forwarded-For only from these addresses. cloudflared connects from loopback.
+Environment=FORWARDED_ALLOW_IPS=127.0.0.1
+# The virtual environment holds the pinned `mcp`. deploy.sh creates it once. The start needs no network access for packages.
+# Listen on loopback only. cloudflared is the only client. The port must match cloudflared-ingress.yml; deploy.sh reads it from this line.
+ExecStart=/opt/servicii-mcp/venv/bin/python /opt/servicii-mcp/app/mcp_server.py --http 127.0.0.1:8772
+Restart=on-failure
+RestartSec=5
+
+# The database is one read-only file of about 9 MB. Above this limit systemd stops the process and restarts it.
+MemoryMax=256M
+MemorySwapMax=0
+
+# Hardening. The service reads /opt/servicii-mcp and writes only its log folder.
+# systemd creates /var/log/servicii-mcp for the service user.
+LogsDirectory=servicii-mcp
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/var/log/servicii-mcp
+
+[Install]
+WantedBy=multi-user.target

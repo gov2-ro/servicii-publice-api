@@ -31,3 +31,5 @@ logs/
 # Built database
 data/*.sqlite
 data/*.sqlite.tmp
+dist/
+.claude/worktrees/

@@ -2,12 +2,13 @@
 
 Query side: fold (lower case, no diacritics), drop stop words, stem each token to a prefix term, join with OR, rank with bm25().
 """
+import os
 import re
 import sqlite3
 import unicodedata
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "data" / "cnsp.sqlite"
+DB_PATH = Path(os.environ.get("CNSP_DB") or Path(__file__).resolve().parent.parent / "data" / "cnsp.sqlite")
 
 STOP = set("""a ai al ale am are as asa asta at ati au aveti avem ca cand care cat ce cei cel cele cu cum da dar de deci din
 dupa e ei el ele era este esti eu fi fie fara in intr într la le li lui ma mai me mi mie mod nu noi o ori pe pentru poate
