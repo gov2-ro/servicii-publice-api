@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 BUILD_VERSION = 2
-# The CNSP -> org.gov2.ro crosswalk lives in ciulei (contract: only status `linked` counts). Read it in place; do not copy it here.
+# The CNSP -> org.gov2.ro crosswalk lives in ciulei (contract: statuses `linked` and `linked_no_cif` count; never `unmatched`). Read it in place; do not copy it here.
 ORG_CROSSWALK = Path(os.environ.get("CNSP_ORG_CROSSWALK", Path.home() / "devbox/gov2/ciulei/data/cnsp-org/crosswalk.csv"))
 
 SCHEMA = """
@@ -108,7 +108,7 @@ def build(out: Path):
             rows = [(int(r["cnsp_id"]), r["status"], r["org_id"] or None, r["org_name"] or None, r["cif"] or None, r["link_tier"] or None,
                      r["org_url"] or None) for r in csv.DictReader(f)]
         db.executemany("INSERT INTO org_links VALUES (?,?,?,?,?,?,?)", rows)
-        links = sum(1 for r in rows if r[1] == "linked")
+        links = sum(1 for r in rows if r[1] in ("linked", "linked_no_cif"))
     else:
         print(f"warning: no org crosswalk at {ORG_CROSSWALK}; org_links stays empty", file=sys.stderr)
     info = {"source": meta["source"], "run_date": meta["run_date"], "build_version": str(BUILD_VERSION), "org_links_linked": str(links)}
