@@ -1,0 +1,46 @@
+# serviciipublice.gov2.ro
+
+Director de servicii și platforme oferite de administrația publică. [serviciipublice.gov.ro](https://serviciipublice.gov.ro/) and beyond.
+
+Starts with data from [serviciipublice.gov.ro](https://serviciipublice.gov.ro/), adds to it, enhances list of [org.gov2.ro](https://org.gov2.ro/).
+
+Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/awesome-civtech-ro](https://github.com/gov2-ro/awesome-civtech-ro/). Local folder: `~/devbox/gov2/awesome-civetch/`
+
+
+## Roadmap
+- [ ] see how one could ingest data from _serviciipublice.gov.ro_.
+    - [ ] scraping recipe - check midas like projects, rtdb, fomo gobbler etc. See also `~/xdev/t/scraping/argus` [pax/argus](https://github.com/pax/argus)
+    - [x] does it have apis? No public API; scrape the server-rendered HTML. Brief: `docs/briefs/scrape-cnsp.md`
+    - [ ] build list
+- [ ] check other existing platforms not in the list
+- [x] create MCP, find serviciu public in natural language (Romanian). See "MCP server".
+
+## How to run
+1. Install [uv](https://docs.astral.sh/uv/). Run `uv sync` once.
+2. `uv run scripts/scrape.py fetch` downloads the site to `cache/` (1 request each second, about 70 minutes).
+3. `uv run scripts/scrape.py parse` reads only `cache/` and writes `data/` (JSON, CSV, `meta.json`).
+4. Add `--limit 3` to `fetch` for a short test, `--refresh` to download again, `--debug` for verbose logs.
+5. Brief and design: `docs/briefs/scrape-cnsp.md`. Open items: `docs/backlog.md`.
+
+## Database and MCP server
+- `uv run scripts/build_db.py` builds `data/cnsp.sqlite` from `data/` (offline, not in git). `uv run python -m unittest discover -s tests` runs the offline tests.
+- Register the server in Claude Code: `claude mcp add cnsp-services -- uv run ~/xdev/g2/serviciipublice.gov2.ro/scripts/mcp_server.py` (stdio, read-only).
+- Example question: "cum îmi fac pașaport" (tool `find_services`). `uv run scripts/mcp_client_demo.py` runs 3 questions against the server.
+- `uv run scripts/eval_search.py` measures the search on `data/eval/gold.csv`. Brief: `docs/briefs/db-and-mcp.md`.
+
+## Platforms
+- `data/platforms.csv` lists the public platforms (hosts). `uv run scripts/platforms.py seed` fills it from the CNSP links; the owner adds others with `add`.
+- `check <url>` says if a host is known (no network). `add <url>` adds a `manual` row. `profile <host>` runs Periplus and writes `data/platforms/<host>.json`.
+- In a Claude Code session, `/platform <url>` runs check, add and profile, and gives a summary.
+- Periplus reads its contact from its own `periplus.toml`. Brief: `docs/briefs/platforms.md`.
+
+## Data source and reuse
+
+Source: [Catalogul Național al Serviciilor Publice](https://serviciipublice.gov.ro/) (CNSP), Autoritatea pentru Digitalizarea României. The site states no licence.
+Reuse of public-sector documents is free and without conditions under Law 179/2022 (art. 9 and 11). We name the source. The data is for orientation only; check the official page.
+
+## Listă Instituții publice
+
+local repo: ~/devbox/gov2/institutii-publice
+remote: https://github.com/gov2-ro/institutii-publice
+public: https://org.gov2.ro/

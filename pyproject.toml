@@ -1,0 +1,9 @@
+[project]
+name = "serviciipublice-gov2"
+version = "0.1.0"
+description = "Mirror of the CNSP catalogue (serviciipublice.gov.ro)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp==2.3.0",
+    "selectolax>=0.3",
+]

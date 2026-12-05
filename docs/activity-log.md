@@ -1,0 +1,122 @@
+# Activity log
+
+## Ingest
+
+### 2026-12-05 — Source survey and scraper brief
+
+**Done**
+- Surveyed serviciipublice.gov.ro (CNSP, by ADR). Wrote the brief `docs/briefs/scrape-cnsp.md` and the backlog.
+- Measured: 3,354 services (168 list pages × 20), 568 institutions (19 pages × 30), about 160 domains (88 with 0 services).
+
+**Hard**
+- The site is a Next.js app with a private NestJS backend. The JS bundles show no data endpoint. Only the HTML and the RSC payload carry the data.
+
+**Decided**
+- Parse HTML, with a raw-page cache, so the parser can re-run offline. Alternative: a headless browser; it costs more and gives no more data, because the pages are server-rendered.
+- A standalone script, not Argus or the proposed scraper core (`ciulei/docs/consolidation/proposals/scraper-core.md`).
+  Reason: one site, a fixed structure, about 4,150 requests. Cost of the alternative: we would depend on an engine that is still in change.
+- 1 request per second, about 70 minutes for a full run. ciulei uses 1 request each 2 seconds; this site serves static pages, so 1/s is still polite.
+- The source gives no CUI for institutions. The crosswalk to org.gov2.ro will match by name and parent, in ciulei (advice from the zeus-command-center-setup session).
+
+### 2026-12-05 — CNSP scraper built and run
+
+**Done**
+- Wrote `scripts/scrape.py` (`fetch`, `parse`; flags `--limit`, `--refresh`, `--debug`) and `pyproject.toml`. Parsing library: `selectolax` (lexbor backend).
+  Reason: CSS selectors on 3,900 pages of 80 KB to 2 MB; `html.parser` has no selectors and is slow. Only one dependency.
+- Full fetch: 3,961 requests in 4,182 s (70 min), 0 failed URLs, 48 retries after a 5xx or a timeout (no URL failed in the end). A second pass added 79 requests (81 s). A test run before the full run added 18. Cache: 350 MB, 4011 files.
+- Output in `data/`: `services.json` (6.9 MB), `services.csv`, `institutions.csv`, `domains.csv`, `life_events.csv`, `business_events.csv`, `meta.json`.
+- Counts: services 3,350 (site: 3,354, minus 0.12 %); institutions 568 (site 568); domains 73 (the filter in the RSC payload); life events 45; business events 37.
+  Every service has an `institution_id` that exists in `institutions.csv` (0 unknown). 0 duplicate IDs. Sum of `services_count` over institutions = 3,354.
+- Field coverage on the 3,082 services with their own detail page (share not empty): id, slug, url, name, institution, digitisation_level, beneficiaries, who_can_apply, fee, fee_free, last_updated 100 %;
+  categories 99.9 %; short_description 99.6 %; steps 99.6 %; legal_basis 98.6 %; result 95.4 %; domain 95.9 %; channels 92.0 %; term_max_days 73.8 %; term_text 75.0 %;
+  term_average_days 40.1 %; required_documents 34.3 %; access_url 20.8 %; info_url 0.5 %; life_events and business_events 0 %.
+- "Vezi pașii în detaliu" and "Vezi locații": the full content is in the page HTML. CSS cuts the height and the button expands it. No other URL.
+
+**Hard**
+- The service ID is not in the HTML. It is the React key of each `<tr>` in the RSC payload. The list parser reads both and checks that the counts match.
+- The list order is unstable for services with equal names. Two fetches of page 26 gave different orders. A row can move to the next page: 5 IDs appeared twice, 5 were missing.
+  Recovery passes (fetch the pages around repeated IDs again, `&r=N`) found 1 of the 5. 4 IDs are still missing (0.12 %).
+- Equal names give equal slugs. 61 slugs serve 332 list rows, and `/serviciu/<id>` returns 404. The page serves one service; its ID is the `serviceId` in the RSC payload.
+  268 services have no detail page of their own. They keep the list fields (name, institution, level, domain) and `detail_available=false`, `shared_slug_owner_id`. Their `institution_id` comes from an exact match of the institution name (the names are unique).
+- All 82 events show "0 de servicii", so `life_events` and `business_events` are empty. The event files hold slug, name and group.
+- Observed channels: `ghiseu` 3,097, `online` 574, `onlinerecomandat` 94. Only 20.8 % of the services give an `access_url`. The source truncates some text (example: a step ends with "progra").
+
+**Decided**
+- Detail data of a shared page goes only to the service that owns it (by `serviceId`). Alternative: copy the page to all services with that slug; it would give 268 wrong records.
+- Coverage is measured on services with their own detail page, not on all 3,350. Alternative: all services; it would hide the real field coverage under the 268 list-only records.
+- `institutions.csv` has one extra column, `parent_name`, beside the brief columns. Reason: 73 institutions have no parent link but the name helps the later crosswalk. (Checked: 495 of 568 have `parent_id`.)
+- `domain` comes from the list column, not from 73 domain filter pages. Cost of the alternative: about 500 more requests.
+- Log files go to `logs/` (gitignored); `.venv/` is gitignored too.
+
+**Review fixes (2026-12-05, offline, from cache)**
+- The parser now reads the service ID, slug, name and level from each institution page (React key of each `<li>`). It adds the services that the list never showed: 906, 908, 1727, 1994 (`list_source="institution_page"`). Total: 3,354 services, as on the site.
+- Cross-check list against institution pages: 4 IDs only on institution pages, 0 only in the list, 0 slug differences. Of the 4 added rows, 1 has its own detail page; 3 have `detail_available=false` (their slugs are shared and the page is not in the cache; 3 `services_missing_detail`).
+- Items with no letter or digit ("|||", ".", "-") are dropped from list fields. On services with a detail page (3,083): required_documents 34.3 % to 33.9 %; steps 99.6 % to 98.8 %; result 95.4 % to 95.0 %; other fields unchanged.
+- Channel `onlinerecomandat` (93 rows) is two labels ("Online", "Recomandat"). It is now `type: "online"` with `recommended: true`. The DOM shows no other joined labels: `ghiseu` 2,831, `online` 548, `online` + recommended 93.
+
+### 2026-12-05 — Platform register (seed, check, add; profile blocked)
+
+**Done**
+- Wrote `scripts/platforms.py` (`seed`, `check`, `add`, `profile`), `data/platforms.csv` and the skill `.claude/skills/platform/SKILL.md`.
+- `seed`: 93 hosts from 1,297 link values in `access_url`, `info_url` and `channels[].url`. The brief says about 95 (raw count, before cleaning joined `www.` and dirty forms). 3 hosts have no `institution_id` (no institution owns more than half). A second run: 0 new, 0 changed.
+- Cleaning fixed 17 dirty values: trailing `,` `;` `)` and `),`, and one `user@host` typo (`https://www.admitere.master@afahc.ro` gives host `afahc.ro`).
+- `check` and `add` tested on portal.rna.ro (446 services), cna.ro (28), edirect.e-guvernare.ro (5); `add` on a new and on a known host (a test row was removed again).
+
+**Hard**
+- `profile` fails on the first call: `~/xdev/t/scraping/periplus/periplus.toml` does not exist (only `periplus.example.toml`), and `contact` is required. Stopped as brief section 6 says. No contact was passed or invented.
+- A comma is legal inside a URL path (`.../Decizie-nr-320-din-29-mai-2012,5314.html`). The first regex cut it. Now only a trailing `,` `.` `;` `)` is stripped.
+
+**Decided**
+- Host key: lower case, no `www.`, no port, no user info. A host with a port keeps one row per host name. Alternative (keep the port): two rows for one site.
+- A `cnsp` row has an empty `name`; `seed` keeps a name that the owner typed in. `seed` drops a `cnsp` row that is no longer in the data; a `manual` row stays (only `cnsp_services` is updated).
+- `profile` runs Periplus with its own folder as working directory, so it reads its own `periplus.toml`. Override the folder with `PERIPLUS_DIR`.
+
+### 2026-12-05 — SQLite database, search and MCP server
+
+**Done**
+- `scripts/build_db.py` builds `data/cnsp.sqlite` (9.2 MB, about 2 s, temporary file then rename, deterministic: two builds give the same `.dump`). Rows: services 3,354; service_categories 3,081; service_documents 2,403; service_steps 4,331; service_channels 3,472; institutions 568; domains 73; events 82; meta 11; services_fts 3,354. `PRAGMA integrity_check` = ok; counts match `meta.json`.
+- `is_placeholder` in `scripts/scrape.py parse` (whole-word rule "test" / "exemplu", checked against the known list 2294, 2312, 2743, 2814; a log warning if the rule and the list differ). `parse` ran offline from `cache/`; only `data/institutions.csv` changed (new last column). The MCP tools hide the 4 rows.
+- `scripts/search.py` (fold, stop words, prefix terms joined by OR, `bm25()` with column weights), `scripts/mcp_server.py` (5 tools, all `readOnlyHint`, stdio, database opened with `mode=ro`), `scripts/mcp_client_demo.py`, `scripts/eval_search.py`, `data/eval/gold.csv`, `tests/test_db_search.py` (16 offline tests, OK).
+- `mcp==2.3.0` added to `pyproject.toml`. API checked with Context7 (docs of v2.3.0): `Server(name, on_list_tools=, on_call_tool=)`, handlers `(ctx, params)`, `CallToolResult(content=, structured_content=, is_error=)`, `stdio_server()` + `server.run(...)`. Same as Baby INA; no change needed.
+- Evaluation, 30 questions, top 10 (10 domains or more; 5 without diacritics, 3 typos):
+
+| stemmer | weights | hit@1 | hit@5 | MRR |
+|---|---|---|---|---|
+| exact | A | 0.533 | 0.767 | 0.615 |
+| exact | B | 0.500 | 0.767 | 0.616 |
+| prefix5 | A | 0.667 | 0.900 | 0.759 |
+| prefix5 | B | 0.700 | 0.900 | 0.787 |
+| prefix6 | A | 0.667 | 0.900 | 0.757 |
+| prefix6 | B | 0.700 | 0.900 | 0.786 |
+| suffix | A | 0.600 | 0.800 | 0.678 |
+| suffix | B | 0.600 | 0.833 | 0.702 |
+
+  Weights A: name 10, categories 4, short_description 2, institution_name 3, domain 2, result 1. Weights B: 10, 6, 3, 1, 1, 2. Chosen: `prefix5` with B (best hit@5, then best MRR; `prefix6` is equal on hit@5 and 0.001 lower on MRR).
+
+**Hard**
+- The builder wrote the gold set, so the scores can be optimistic. The owner can review `data/eval/gold.csv`. The builder had seen the top results of two questions ("pașaport", "înmatriculare") before the final weights; no weights were tuned on single questions.
+- Three misses at hit@5: "vreau să înmatriculez o mașină second hand" (the query says "mașină", the service says "vehicul": needs a synonym); "permis de port armă de vânătoare" (gold at rank 8); "pasaport pentru pisica ..." (the service says "animale de companie").
+- Services with one name in many counties (14 environment agencies) fill the top results. The gold lists all of them for "autorizație de mediu".
+- 271 services have `detail_available=false`. Their `url` shows another service. The tools add `url_warning` to each such service.
+
+**Decided**
+- Weights B and `prefix5`: measured, see the table. Alternative `suffix` (my own short suffix list) measured lower: hit@5 0.833, MRR 0.702. `exact` is lowest (hit@5 0.767).
+- Institution search is a Python word-prefix match on the folded name (568 rows), not a second FTS table. Reason: less code, same result for names. Cost: a scan of 568 rows for each call.
+- The database keeps the placeholder rows; the tools hide them (`is_placeholder = 0`).
+- Test framework: `unittest` (standard library), so that the only dependency stays `mcp`.
+
+### 2026-12-05 — Review, data licence, Periplus profile, crosswalk request
+
+**Done**
+- Opus reviewed the DB and MCP build: 16 tests pass. 10 questions outside the gold set showed four weak points (see `docs/briefs/search-v2.md`).
+- Created `~/xdev/t/scraping/periplus/periplus.toml` (gitignored there) from the example, with `contact = "https://gov2.ro"`. `profile` ran on 3 hosts: all `active`. The exports hold no contact of the owner.
+- Sent the crosswalk request to the org.gov2.ro session (institutii-publice-3a), and a status to Zeus-0512.
+
+**Hard**
+- The brief said that `periplus.toml` existed. Opus had read `periplus.example.toml` by mistake. The builder stopped correctly.
+
+**Decided**
+- Data licence: CNSP states no licence. Law 179/2022 on open data and the reuse of public-sector information: art. 9(1) "Reutilizarea documentelor este gratuită";
+  art. 11(1) reuse "nu este supusă unor condiții" unless they are justified; art. 11(4) recommends CC BY 4.0 or CC0. So we reuse the data and name the source
+  (Catalogul Național al Serviciilor Publice, ADR). This is our reading, not legal advice. Cost of the alternative (ask ADR for a licence first): weeks of delay for data that is already public.
+- The Periplus contact is a project URL, not the owner's email. Reason: the contact goes into the User-Agent of every request to a third-party site.

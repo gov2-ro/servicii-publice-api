@@ -1,0 +1,33 @@
+_OBSOLETE*
+tmp
+*.code-workspace
+__pycache__/
+.DS_Store
+cache/
+lab/
+node_modules/
+site/dist/
+site/node_modules/
+site/.astro/
+graphify-out/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# Output of the drafting command, when someone tests it in this repo
+digerati-artifacts/
+digerati-sources/
+digerati-draft-*.md
+digerati-answers.md
+
+# Tool indexes and logs
+.codegraph/
+*.log
+.venv/
+logs/
+
+# Built database
+data/*.sqlite
+data/*.sqlite.tmp

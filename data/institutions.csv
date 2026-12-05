@@ -1,0 +1,569 @@
+id,name,type,parent_id,services_count,url,parent_name,is_placeholder
+2271,Ministerul Muncii si Solidaritatii Sociale,Instituție publică,,9,https://serviciipublice.gov.ro/institutii/2271,,False
+2272,Ministerul Agriculturii si Dezvoltarii Rurale,Instituție publică,,30,https://serviciipublice.gov.ro/institutii/2272,,False
+2273,Ministerul Justitiei,Instituție publică,,49,https://serviciipublice.gov.ro/institutii/2273,,False
+2274,Ministerul Culturii,Instituție publică,,2,https://serviciipublice.gov.ro/institutii/2274,,False
+2275,"Ministerul Economiei, Antreprenoriatului si Turismului",Instituție publică,,3,https://serviciipublice.gov.ro/institutii/2275,,False
+2276,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",Instituție publică,,6,https://serviciipublice.gov.ro/institutii/2276,,False
+2277,Secretariatul General al Guvernului,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2277,,False
+2278,Ministerul Tineretului si Sportului,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2278,,False
+2279,Oficiul National al Registrului Comertului,Instituție publică,,10,https://serviciipublice.gov.ro/institutii/2279,,False
+2280,Ministerul Afacerilor Externe,Instituție publică,,13,https://serviciipublice.gov.ro/institutii/2280,,False
+2281,Ministerul Finantelor,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2281,,False
+2282,Serviciul de Telecomunicatii Speciale,Instituție publică,,4,https://serviciipublice.gov.ro/institutii/2282,,False
+2283,Ministerul Transporturilor si Infrastructurii,Instituție publică,,5,https://serviciipublice.gov.ro/institutii/2283,,False
+2284,Ministerul Apararii Nationale,Instituție publică,,4,https://serviciipublice.gov.ro/institutii/2284,,False
+2285,"Ministerul Mediului, Apelor si Padurilor",Instituție publică,,6,https://serviciipublice.gov.ro/institutii/2285,,False
+2286,Ministerul Educatiei,Instituție publică,,18,https://serviciipublice.gov.ro/institutii/2286,,False
+2287,Directoratul National de Securitate Cibernetica,Instituție publică,,11,https://serviciipublice.gov.ro/institutii/2287,,False
+2288,Ministerul Afacerilor Interne,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2288,,False
+2289,"Ministerul Cercetarii, Inovarii si Digitalizarii",Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2289,,False
+2290,Ministerul Energiei,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2290,,False
+2291,Ministerul Sanatatii,Instituție publică,,36,https://serviciipublice.gov.ro/institutii/2291,,False
+2292,Ministerul Investitiilor si Proiectelor Europene,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2292,,False
+2293,Serviciul Roman de Informatii,Instituție publică,,32,https://serviciipublice.gov.ro/institutii/2293,,False
+2294,Institutie centrala exemplu,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2294,,True
+2295,Avocatul Poporului,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2295,,False
+2296,Consiliul Legislativ,Instituție publică,,5,https://serviciipublice.gov.ro/institutii/2296,,False
+2297,Agentia Nationala de presa AGERPRES,Instituție publică,,4,https://serviciipublice.gov.ro/institutii/2297,,False
+2298,Serviciul de Protectie si Paza,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2298,,False
+2299,Autoritatea de Supraveghere Financiara,Instituție publică,,8,https://serviciipublice.gov.ro/institutii/2299,,False
+2300,Consiliul National pentru Combaterea Discriminarii,Instituție publică,,3,https://serviciipublice.gov.ro/institutii/2300,,False
+2301,Societatea Romana de Televiziune,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2301,,False
+2302,Autoritatea Nationala pentru Administrare si Reglementare in Comunicatii,Instituție publică,,5,https://serviciipublice.gov.ro/institutii/2302,,False
+2303,Casa Nationala de Asigurari de Sanatate,Instituție publică,,7,https://serviciipublice.gov.ro/institutii/2303,,False
+2304,Consiliul National al Audiovizualului,Instituție publică,,32,https://serviciipublice.gov.ro/institutii/2304,,False
+2305,Societatea Romana de Radiodifuziune,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2305,,False
+2306,Consiliul National pentru Studierea Arhivelor Securitatii,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2306,,False
+2307,Consiliul Concurentei,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2307,,False
+2308,"Ministerul Familiei, Tineretului si Egalitatii de Sanse",Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2308,,False
+2309,Ministerul Antreprenoriatului si Tursimului,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2309,,False
+2310,Agentia Nationala pentru Sport,Instituție publică,,39,https://serviciipublice.gov.ro/institutii/2310,,False
+2311,Consiliul Superior al Magistraturii,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2311,,False
+2312,Institutie test,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2312,,True
+2313,Consiliul National de Solutionare a Contestatiilor,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2313,,False
+2314,Uniunea Nationala a Executorilor Judecatoresti,Instituție publică,,2,https://serviciipublice.gov.ro/institutii/2314,,False
+2315,Federatia Romana de Sah,Instituție publică,,6,https://serviciipublice.gov.ro/institutii/2315,,False
+2316,Curtea de Conturi a Romaniei,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2316,,False
+2317,Serviciul de Informatii Externe,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2317,,False
+2318,Consiliul National al Rectorilor,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2318,,False
+2319,HUB-ul IA,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2319,,False
+2320,Institutii ce vor avea atributii in implementarea Data Governance Act si Data Act,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2320,,False
+2321,Autoritatea Națională de Supraveghere IA,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2321,,False
+2322,Reteaua DIH urilor,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2322,,False
+2323,"Structurile asociative ale autoritatilor administratiei publice ( UNCJR, AMR, AOR, ACOR)",Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2323,,False
+2324,MAI-Departamentul pentru Situatii de Urgenta,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2324,,False
+2325,MCID-Autoritatea pentru Digitalizarea Romaniei,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2325,,False
+2326,MDLPA-Agentiile de Dezvoltare Regionala,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2326,,False
+2327,MDLPA-Institutul National de Administratie,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2327,,False
+2328,ME-Asociatia de Standardizare din Romania,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2328,,False
+2329,MEc-OSIM/ORDA,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2329,,False
+2330,MEd-UEFISCDI,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2330,,False
+2331,Autoritatea Nationala de Reglementare in Domeniul Energiei,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2331,,False
+2332,Autoritatea pentru Digitalizarea României (Radarul de Inovare),Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2332,,False
+2333,Cancelaria Primului Ministru,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2333,,False
+2334,SGG-Institutul National de Statistica,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2334,,False
+2335,MF-Autoritatea Navala Romana,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2335,,False
+2336,MF-Agentia Nationala de Administrare Fiscala,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2336,,False
+2337,MS-Casa Nationala de Asigurari de Sanatate,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2337,,False
+2338,MF-Agenția Națională pentru Achiziții Publice,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2338,,False
+2339,MMSS-Agenția Națională pentru Ocuparea Forței de Muncă,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2339,,False
+2340,Camera de Comert si Industrie a Municipiului Bucuresti,Instituție publică,,3,https://serviciipublice.gov.ro/institutii/2340,,False
+2341,Camera Notarilor Publici Bucuresti,Instituție publică,,0,https://serviciipublice.gov.ro/institutii/2341,,False
+2342,Uniunea Națională a Barourilor din România,Instituție publică,,3,https://serviciipublice.gov.ro/institutii/2342,,False
+2343,Inspectia Muncii,Instituție publică,2271,21,https://serviciipublice.gov.ro/institutii/2343,Ministerul Muncii si Solidaritatii Sociale,False
+2344,Directia pentru Agricultura Judeteana,Instituție publică,2272,45,https://serviciipublice.gov.ro/institutii/2344,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2345,Agentia Nationala a Zonei Montane,Instituție publică,2272,3,https://serviciipublice.gov.ro/institutii/2345,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2346,Autoritatea pentru Administrarea Sistemului National Antigrindina si de Crestere a Precipitatiilor,Instituție publică,2272,1,https://serviciipublice.gov.ro/institutii/2346,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2347,Institutul de Stat pentru Testarea si Inregistrarea Soiurilor,Instituție publică,2272,3,https://serviciipublice.gov.ro/institutii/2347,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2348,Agentia de Plati si Interventie pentru Agricultura,Instituție publică,2272,5,https://serviciipublice.gov.ro/institutii/2348,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2349,Laboratorul Central pentru Controlul Calitatii si Igienei Vinului,Instituție publică,2272,2,https://serviciipublice.gov.ro/institutii/2349,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2350,Laboratorul Central pentru Calitatea Semintelor si a Materialului Saditor,Instituție publică,2272,12,https://serviciipublice.gov.ro/institutii/2350,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2351,Autoritatea Nationala Fitosanitara,Instituție publică,2272,23,https://serviciipublice.gov.ro/institutii/2351,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2352,Agentia Nationala pentru Pescuit si Acvacultura,Instituție publică,2272,23,https://serviciipublice.gov.ro/institutii/2352,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2353,Agentia Nationala de Imbunatatiri Funciare,Instituție publică,2272,12,https://serviciipublice.gov.ro/institutii/2353,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2354,Inspectoratul Teritorial pentru Calitatea Semintelor si Materialului Saditor,Instituție publică,2272,11,https://serviciipublice.gov.ro/institutii/2354,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2355,Oficiul pentru Studii Pedologice si Agrochimice,Instituție publică,2272,11,https://serviciipublice.gov.ro/institutii/2355,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2356,Academia de Stiinte Agricole si Silvice,Instituție publică,2272,1,https://serviciipublice.gov.ro/institutii/2356,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2357,Agentia Nationala pentru Zootehnie,Instituție publică,2272,37,https://serviciipublice.gov.ro/institutii/2357,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2358,Autoritatea Nationala pentru Cetatenie,Instituție publică,2273,1,https://serviciipublice.gov.ro/institutii/2358,Ministerul Justitiei,False
+2359,Biblioteca Nationala a Romaniei,Instituție publică,2274,14,https://serviciipublice.gov.ro/institutii/2359,Ministerul Culturii,False
+2360,Agentia Nationala de Cadastru si Publicitate Imobiliara,Instituție publică,2276,4,https://serviciipublice.gov.ro/institutii/2360,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",False
+2361,Inspectoratul de Stat in Constructii,Instituție publică,2276,5,https://serviciipublice.gov.ro/institutii/2361,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",False
+2362,Autoritatea Nationala de Reglementare pentru Serviciile Comunitare de Utilitati Publice,Instituție publică,2276,1,https://serviciipublice.gov.ro/institutii/2362,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",False
+2363,Ministerul Transporturilor si Infrstructurii,Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2363,Ministerul Transporturilor si Infrastructurii,False
+2364,Agentia Romana de Asigurare a Calitatii in Invatamantul Preuniversitar,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2364,Ministerul Educatiei,False
+2365,Centrul National de Recunoastere si Echivalare a Diplomelor,Instituție publică,2286,7,https://serviciipublice.gov.ro/institutii/2365,Ministerul Educatiei,False
+2366,Compania Nationala de Administrare a Infrastructurii Rutiere,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2366,Ministerul Transporturilor si Infrastructurii,False
+2367,Societatea Nationala a Cailor Ferate Romane,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2367,Ministerul Transporturilor si Infrastructurii,False
+2368,Spitalul General Cai Ferate Drobeta Turnu Severin,Instituție publică,2283,2,https://serviciipublice.gov.ro/institutii/2368,Ministerul Transporturilor si Infrastructurii,False
+2369,Regia Autonomă ”Administrația Canalului Navigabil Bega” Timiș,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2369,Ministerul Transporturilor si Infrastructurii,False
+2370,Autoritatea Navala Romana,Instituție publică,2283,494,https://serviciipublice.gov.ro/institutii/2370,Ministerul Transporturilor si Infrastructurii,False
+2371,Registrul Auto Roman,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2371,Ministerul Transporturilor si Infrastructurii,False
+2372,Compania Nationala Aeroporturi Bucuresti,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2372,Ministerul Transporturilor si Infrastructurii,False
+2373,Spitalul General Cai Ferate Galati,Instituție publică,2283,4,https://serviciipublice.gov.ro/institutii/2373,Ministerul Transporturilor si Infrastructurii,False
+2374,Spitalul Universitar de Urgență Militar Central ”Dr. Carol Davila”,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2374,Ministerul Apararii Nationale,False
+2375,Spitalul General Cai Ferate Brasov,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2375,Ministerul Transporturilor si Infrastructurii,False
+2376,Spitalul Clinic Cai Ferate nr. 2 Bucuresti,Instituție publică,2283,11,https://serviciipublice.gov.ro/institutii/2376,Ministerul Transporturilor si Infrastructurii,False
+2377,Spital Clinic Cai Ferate Timisoara,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2377,Ministerul Transporturilor si Infrastructurii,False
+2378,"Institutul Naţional de Medicina Aeronautica şi Spatiala ""General doctor aviator Victor Anastasiu""",Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2378,Ministerul Apararii Nationale,False
+2379,Spitalul Clinic Căi Ferate Iasi,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2379,Ministerul Transporturilor si Infrastructurii,False
+2380,"Spitalul Militar de Urgenta ""Dr. Aristide Serfioti"" Galați",Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2380,Ministerul Apararii Nationale,False
+2381,Spitalul General Cai Ferate Ploiesti,Instituție publică,2283,2,https://serviciipublice.gov.ro/institutii/2381,Ministerul Transporturilor si Infrastructurii,False
+2382,Spitalul Clinic Cai Ferate Craiova,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2382,Ministerul Transporturilor si Infrastructurii,False
+2383,Spitalul General Cai Ferate Simeria,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2383,Ministerul Transporturilor si Infrastructurii,False
+2384,Centrul de Transfuzie Sanguină al M.Ap.N.,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2384,Ministerul Apararii Nationale,False
+2385,Autoritatea Feroviara Romana,Instituție publică,2283,40,https://serviciipublice.gov.ro/institutii/2385,Ministerul Transporturilor si Infrastructurii,False
+2386,"Spitalul Clinic Militar de Urgenta ""Dr. Iacob Czihac"" Iasi",Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2386,Ministerul Apararii Nationale,False
+2387,Aeroclubul Romaniei,Instituție publică,2283,11,https://serviciipublice.gov.ro/institutii/2387,Ministerul Transporturilor si Infrastructurii,False
+2388,Spitalul Militar de Urgenta' Dr.Alexandru Popescu' Focsani,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2388,Ministerul Apararii Nationale,False
+2389,Societatea Nationala de Transport Feroviar de Calatori,Instituție publică,2283,2,https://serviciipublice.gov.ro/institutii/2389,Ministerul Transporturilor si Infrastructurii,False
+2390,Centrul National de Calificare si Instruire Feroviara - CENAFER,Instituție publică,2283,4,https://serviciipublice.gov.ro/institutii/2390,Ministerul Transporturilor si Infrastructurii,False
+2391,"Spitalul Clinic Militar de Urgenta ""Dr. Constantin Papilian Cluj-Napoca""",Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2391,Ministerul Apararii Nationale,False
+2392,Spitalul Clinic Nr. 1 Cai Ferate Witting,Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2392,Ministerul Transporturilor si Infrastructurii,False
+2393,Spitalul Clinic Cai Ferate Cluj Napoca,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2393,Ministerul Transporturilor si Infrastructurii,False
+2394,"Spitalul Militar de Urgenta ""Dr. Ion Jianu""- Pitesti",Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2394,Ministerul Apararii Nationale,False
+2395,Autoritatea de Investigatii si Analiza pentru Siguranta Aviatiei Civile (AIAS),Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2395,Ministerul Transporturilor si Infrastructurii,False
+2396,Compania Nationala de Cai Ferate,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2396,Ministerul Transporturilor si Infrastructurii,False
+2397,Regia Autonoma Autoritatea Aeronautica Civila Romana,Instituție publică,2283,190,https://serviciipublice.gov.ro/institutii/2397,Ministerul Transporturilor si Infrastructurii,False
+2398,Societatea Nationala de Transport Feroviar de Marfa CFR Marfa SA,Instituție publică,2283,2,https://serviciipublice.gov.ro/institutii/2398,Ministerul Transporturilor si Infrastructurii,False
+2399,Compania Nationala Administratia Porturilor Maritime SA Constanta,Instituție publică,2283,4,https://serviciipublice.gov.ro/institutii/2399,Ministerul Transporturilor si Infrastructurii,False
+2400,Spitalul General Cai Ferate Sibiu,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2400,Ministerul Transporturilor si Infrastructurii,False
+2401,"Spitalul Militar de Urgenta ""Regina Maria"" Brasov",Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2401,Ministerul Apararii Nationale,False
+2402,"Scoala Militara de maistri Militari si Subofiteri pentru Comunicatii, Tehnologia Informatiei si Aparare Cibernetica",Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2402,Ministerul Apararii Nationale,False
+2403,Spitalul Clinic de Urgență Militar ”Dr. Ștefan Odobleja” Craiova,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2403,Ministerul Apararii Nationale,False
+2404,Centrul 346 Comunicații și Tehnologia Informației,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2404,Ministerul Apararii Nationale,False
+2405,Centrul 54 Comunicații și Tehnologia Informației / Cercul Militar Oradea,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2405,Ministerul Apararii Nationale,False
+2406,"Academia Forțelor Terestre ""Nicolae Bălcescu"" din Sibiu",Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2406,Ministerul Apararii Nationale,False
+2407,Arhivele Militare Naționale Române,Instituție publică,2284,6,https://serviciipublice.gov.ro/institutii/2407,Ministerul Apararii Nationale,False
+2408,Agenția de informații geospațiale a apărării,Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2408,Ministerul Apararii Nationale,False
+2409,Directia Hidrografica Maritima,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2409,Ministerul Apararii Nationale,False
+2410,Centrul de Scafandri UM 02145,Instituție publică,2284,5,https://serviciipublice.gov.ro/institutii/2410,Ministerul Apararii Nationale,False
+2411,Biroul național de codificare,Instituție publică,2284,8,https://serviciipublice.gov.ro/institutii/2411,Ministerul Apararii Nationale,False
+2412,Centrul de Medicina Navala,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2412,Ministerul Apararii Nationale,False
+2413,Agentia de Credite si Burse de Studii,Instituție publică,2286,2,https://serviciipublice.gov.ro/institutii/2413,Ministerul Educatiei,False
+2414,Universitatea Nationala de Educatie Fizica si Sport Bucuresti,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2414,Ministerul Educatiei,False
+2415,Universitatea Transilvania din Brasov,Instituție publică,2286,33,https://serviciipublice.gov.ro/institutii/2415,Ministerul Educatiei,False
+2416,Agentia Nationala pentru Programe Comunitare in Domeniul Educatiei si Formarii Profesionale,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2416,Ministerul Educatiei,False
+2417,"Biblioteca Centrala Universitara (Bucuresti, Cluj-Napoca, Iasi, Timisoara)",Instituție publică,2286,15,https://serviciipublice.gov.ro/institutii/2417,Ministerul Educatiei,False
+2418,Universitatea de Stiinte Agricole si Medicina Veterinara Cluj-Napoca,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2418,Ministerul Educatiei,False
+2419,Universitatea de Medicina si Farmacie Grigore T. Popa din Iasi,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2419,Ministerul Educatiei,False
+2420,Universitatea din Petrosani,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2420,Ministerul Educatiei,False
+2421,Institutul National de Cercetare-Dezvoltare pentru Inginerie Electrica ICPE-CA,Instituție publică,2289,2,https://serviciipublice.gov.ro/institutii/2421,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2422,Autoritatea pentru Digitalizarea Romaniei,Instituție publică,2289,15,https://serviciipublice.gov.ro/institutii/2422,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2423,"Institutul National pentru Fizica Laserilor, Plasmei si Radiatiei",Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2423,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2424,Institutul National de Cercetare-Dezvoltare pentru Protectia Muncii ”Alexandru Darabont”,Instituție publică,2289,9,https://serviciipublice.gov.ro/institutii/2424,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2425,Institutul National de Cercetare-Dezvoltare in Sudura si Incercari de Materiale,Instituție publică,2289,10,https://serviciipublice.gov.ro/institutii/2425,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2426,"Institutul National de Cercetare-Dezvoltare ""Delta Dunarii""",Instituție publică,2289,5,https://serviciipublice.gov.ro/institutii/2426,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2427,Institutul de Fizica Atomica,Instituție publică,2289,1,https://serviciipublice.gov.ro/institutii/2427,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2428,Institutul National pentru Fizica Pamantului,Instituție publică,2289,1,https://serviciipublice.gov.ro/institutii/2428,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2429,Institutul National de Cercetare-Dezvoltare pentru Metale si Resurse Radioactive,Instituție publică,2289,26,https://serviciipublice.gov.ro/institutii/2429,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2430,"Institutul National de Cercetare-Dezvoltare in Domeniul Patologiei si Stiintelor Biomedicale ""Victor Babes""",Instituție publică,2289,1,https://serviciipublice.gov.ro/institutii/2430,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2431,"Institutul National de Cercetare-Dezvoltare pentru Bioresurse Alimentare - IBA Bucuresti / Serviciul National pentru Plante Medicinale, Aromatice si Produse ale Stupului",Instituție publică,2289,1,https://serviciipublice.gov.ro/institutii/2431,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2432,Agentia Nationala pentru Protectia Mediului,Instituție publică,2285,44,https://serviciipublice.gov.ro/institutii/2432,"Ministerul Mediului, Apelor si Padurilor",False
+2433,Garda Forestiera Rm. Valcea,Instituție publică,2285,1,https://serviciipublice.gov.ro/institutii/2433,"Ministerul Mediului, Apelor si Padurilor",False
+2434,Garda Forestiera Bucuresti,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2434,"Ministerul Mediului, Apelor si Padurilor",False
+2435,Garda Forestiera Cluj,Instituție publică,2285,3,https://serviciipublice.gov.ro/institutii/2435,"Ministerul Mediului, Apelor si Padurilor",False
+2436,Garda Forestiera Timisoara,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2436,"Ministerul Mediului, Apelor si Padurilor",False
+2437,Regia Nationala a Padurilor - Romsilva,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2437,"Ministerul Mediului, Apelor si Padurilor",False
+2438,Administratia Rezervatiei Biosferei Delta Dunarii,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2438,"Ministerul Mediului, Apelor si Padurilor",False
+2439,Garda Forestiera Focsani,Instituție publică,2285,1,https://serviciipublice.gov.ro/institutii/2439,"Ministerul Mediului, Apelor si Padurilor",False
+2440,Administratia Nationala de Meteorologie,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2440,"Ministerul Mediului, Apelor si Padurilor",False
+2441,"Administratia Nationala ”Apele Romane”, Administratiile Bazinale de Apa, Sistemele de Gospodarire a Apelor",Instituție publică,2285,1,https://serviciipublice.gov.ro/institutii/2441,"Ministerul Mediului, Apelor si Padurilor",False
+2442,Garda Forestiera Brasov,Instituție publică,2285,17,https://serviciipublice.gov.ro/institutii/2442,"Ministerul Mediului, Apelor si Padurilor",False
+2443,Agentia pentru Protectia Mediului Hunedoara,Instituție publică,2285,1,https://serviciipublice.gov.ro/institutii/2443,"Ministerul Mediului, Apelor si Padurilor",False
+2444,Agentia pentru Protectia Mediului Vaslui,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2444,"Ministerul Mediului, Apelor si Padurilor",False
+2445,Agentia pentru Protectia Mediului Neamt,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2445,"Ministerul Mediului, Apelor si Padurilor",False
+2446,Agentia pentru Protectia Mediului Harghita,Instituție publică,2285,13,https://serviciipublice.gov.ro/institutii/2446,"Ministerul Mediului, Apelor si Padurilor",False
+2447,Agentia pentru Protectia Mediului Tulcea,Instituție publică,2285,1,https://serviciipublice.gov.ro/institutii/2447,"Ministerul Mediului, Apelor si Padurilor",False
+2448,Agentia pentru Protectia Mediului Bacau,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2448,"Ministerul Mediului, Apelor si Padurilor",False
+2449,Agentia pentru Protectia Mediului Sibiu,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2449,"Ministerul Mediului, Apelor si Padurilor",False
+2450,Agentia pentru Protectia Mediului Calarasi,Instituție publică,2285,16,https://serviciipublice.gov.ro/institutii/2450,"Ministerul Mediului, Apelor si Padurilor",False
+2451,Agentia pentru Protectia Mediului Iasi,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2451,"Ministerul Mediului, Apelor si Padurilor",False
+2452,Garda Nationala de Mediu,Instituție publică,2285,2,https://serviciipublice.gov.ro/institutii/2452,"Ministerul Mediului, Apelor si Padurilor",False
+2453,Agentia pentru Protectia Mediului Prahova,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2453,"Ministerul Mediului, Apelor si Padurilor",False
+2454,Agentia pentru Protectia Mediului Buzau,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2454,"Ministerul Mediului, Apelor si Padurilor",False
+2455,Universitatea „1 Decembrie 1918” din Alba Iulia,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2455,Ministerul Educatiei,False
+2456,Universitatea „Alexandru Ioan Cuza” din Iasi,Instituție publică,2286,69,https://serviciipublice.gov.ro/institutii/2456,Ministerul Educatiei,False
+2457,Universitatea „Dunarea de Jos” din Galati,Instituție publică,2286,23,https://serviciipublice.gov.ro/institutii/2457,Ministerul Educatiei,False
+2458,Universitatea Babes-Bolyai,Instituție publică,2286,5,https://serviciipublice.gov.ro/institutii/2458,Ministerul Educatiei,False
+2459,Inspectoratul Scolar Judetean Giurgiu,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2459,Ministerul Educatiei,False
+2460,Universitatea de Medicina si Farmacie „Iuliu Hatieganu” din Cluj-Napoca,Instituție publică,2286,3,https://serviciipublice.gov.ro/institutii/2460,Ministerul Educatiei,False
+2461,Universitatea Politehnica din Bucuresti,Instituție publică,2286,0,https://serviciipublice.gov.ro/institutii/2461,Ministerul Educatiei,False
+2462,Editura Universitara „Carol Davila” Bucuresti,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2462,Ministerul Educatiei,False
+2463,"Universitatea de Medicina, Farmacie, Stiinte si Tehnologie „George Emil Palade"" din Targu Mures",Instituție publică,2286,5,https://serviciipublice.gov.ro/institutii/2463,Ministerul Educatiei,False
+2464,Universitatea Petrol-Gaze din Ploiesti,Instituție publică,2286,13,https://serviciipublice.gov.ro/institutii/2464,Ministerul Educatiei,False
+2465,Inspectoratul Scolar Judetean Brasov,Instituție publică,2286,5,https://serviciipublice.gov.ro/institutii/2465,Ministerul Educatiei,False
+2466,Universitatea din Craiova,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2466,Ministerul Educatiei,False
+2467,Centrul pentru Formarea Continua in Limba Germana,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2467,Ministerul Educatiei,False
+2468,"Unitatea Executiva pentru Finantarea Invatamantului Superior, a Cercetarii, Dezvoltarii si Inovarii",Instituție publică,2286,9,https://serviciipublice.gov.ro/institutii/2468,Ministerul Educatiei,False
+2469,Centrul National de Dezvoltare a Invatamantului Profesional si Tehnic,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2469,Ministerul Educatiei,False
+2470,Academia de Studii Economice din Bucuresti,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2470,Ministerul Educatiei,False
+2471,"Universitatea Nationala de Arta Teatrala si Cinematografica ""I. L. Caragiale"" Bucuresti",Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2471,Ministerul Educatiei,False
+2472,Universitatea Tehnica de Constructii Bucuresti,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2472,Ministerul Educatiei,False
+2473,Universitatea „Ovidius” din Constanta,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2473,Ministerul Educatiei,False
+2474,Universitatea de Arhitectura si Urbanism „Ion Mincu” - Bucuresti,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2474,Ministerul Educatiei,False
+2475,Cluburi sportive si cluburi ale copiilor,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2475,Ministerul Educatiei,False
+2476,Centrul Judetean pentru Resurse si Asistenta Educationala,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2476,Ministerul Educatiei,False
+2477,Casa Corpului Didactic,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2477,Ministerul Educatiei,False
+2478,Universitatea de Stiinte Agronomice si Medicina Veterinara din Bucuresti,Instituție publică,2286,1,https://serviciipublice.gov.ro/institutii/2478,Ministerul Educatiei,False
+2479,Oficiul Roman pentru Drepturile de Autor,Instituție publică,2274,5,https://serviciipublice.gov.ro/institutii/2479,Ministerul Culturii,False
+2480,Institutul Național de Sănătate Publică,Instituție publică,2291,65,https://serviciipublice.gov.ro/institutii/2480,Ministerul Sanatatii,False
+2481,Agenția Națională a Medicamentului și a Dispozitivelor Medicale din România,Instituție publică,2291,33,https://serviciipublice.gov.ro/institutii/2481,Ministerul Sanatatii,False
+2482,Agenția Națională de Transplant,Instituție publică,2291,10,https://serviciipublice.gov.ro/institutii/2482,Ministerul Sanatatii,False
+2483,Registrul Național al Donatorilor Voluntari de Celule Stem Hematopoietice,Instituție publică,2291,1,https://serviciipublice.gov.ro/institutii/2483,Ministerul Sanatatii,False
+2484,Centrul National al Cinematografiei,Instituție publică,2274,9,https://serviciipublice.gov.ro/institutii/2484,Ministerul Culturii,False
+2485,Institutul National pentru Cercetare si Formare Culturala,Instituție publică,2274,1,https://serviciipublice.gov.ro/institutii/2485,Ministerul Culturii,False
+2486,Institutul National al Patrimoniului,Instituție publică,2274,1,https://serviciipublice.gov.ro/institutii/2486,Ministerul Culturii,False
+2487,Administratia Fondului Cultural National,Instituție publică,2274,1,https://serviciipublice.gov.ro/institutii/2487,Ministerul Culturii,False
+2488,Agenția pentru Finanțarea Investițiilor Rurale,Instituție publică,2272,1,https://serviciipublice.gov.ro/institutii/2488,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2489,Agentia Nationala pentru Plati si Inspectie Sociala,Instituție publică,2271,13,https://serviciipublice.gov.ro/institutii/2489,Ministerul Muncii si Solidaritatii Sociale,False
+2490,Autoritatea Națională pentru Protecția Drepturilor Copilului și Adopție,Instituție publică,2308,3,https://serviciipublice.gov.ro/institutii/2490,"Ministerul Familiei, Tineretului si Egalitatii de Sanse",False
+2491,Casa Națională de Pensii Publice,Instituție publică,2271,12,https://serviciipublice.gov.ro/institutii/2491,Ministerul Muncii si Solidaritatii Sociale,False
+2492,Agenția Natională pentru Ocuparea Forței de Muncă,Instituție publică,2271,36,https://serviciipublice.gov.ro/institutii/2492,Ministerul Muncii si Solidaritatii Sociale,False
+2493,Agenția Națională pentru Egalitatea de Șanse între Femei și Bărbați,Instituție publică,2308,1,https://serviciipublice.gov.ro/institutii/2493,"Ministerul Familiei, Tineretului si Egalitatii de Sanse",False
+2494,Institutul Naţional de Cercetare-Dezvoltare pentru Optoelectronica INOE-2000 Magurele,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2494,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2495,Agenția Națională pentru Arii Naturale Protejate,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2495,"Ministerul Mediului, Apelor si Padurilor",False
+2496,Directii pentru cultura,Instituție publică,2274,2,https://serviciipublice.gov.ro/institutii/2496,Ministerul Culturii,False
+2497,Institutul National de Cercetare- Dezvoltare Turbomotoare-COMOTI Bucuresti,Instituție publică,2289,14,https://serviciipublice.gov.ro/institutii/2497,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2498,"Institutul National de Cercetare-Dezvoltare in domeniul Geologiei, Geofizicii, Geochimiei si Teledetectiei - I.G.R. Bucuresti",Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2498,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2499,Institutul National de Cercetare-Dezvoltare pentru Textile si Pielarie - INCDTP Bucuresti,Instituție publică,2289,2,https://serviciipublice.gov.ro/institutii/2499,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2500,Institutul National de Cercetare-Dezvoltare pentru Masini si Instalatii destinate Agriculturii si Industriei Alimentare - INMA Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2500,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2501,Institutul National de Cercetare-Dezvoltare pentru Fizica si Inginerie Nucleara ”Horia Hulubei” - IFIN-HH Magurele,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2501,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2502,Institutul National de Cercetare-Dezvoltare pentru Fizica Tehnica - IFT Iasi,Instituție publică,2289,4,https://serviciipublice.gov.ro/institutii/2502,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2503,Institutul National de Cercetare-Dezvoltare pentru Fizica Materialelor - INCDFM Magurele,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2503,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2504,Institutul National de Cercetare-Dezvoltare Chimico-Farmaceutica – INCDCF-ICCF Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2504,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2505,Institutul National de Cercetare-Dezvoltare pentru Electrochimie si Materie Condensata - INCEMC Timisoara,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2505,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2506,Institutul National de Cercetare-Dezvoltare pentru Geologie si Geoecologie Marina - GEOECOMAR Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2506,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2507,Institutul National de Cercetare-Dezvoltare pentru Stiinte Biologice INCDSB Bucuresti,Instituție publică,2289,1,https://serviciipublice.gov.ro/institutii/2507,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2508,Institutul National de Cercetare-Dezvoltare pentru Microtehnologie - IMT Bucuresti,Instituție publică,2289,8,https://serviciipublice.gov.ro/institutii/2508,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2509,Institutul National de Cercetare-Dezvoltare pentru Tehnologii Criogenice si Izotopice –INC- DTCI-ICSI Ramnicu Valcea,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2509,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2510,Institutul National de Cercetare-Dezvoltare pentru Tehnologii Izotopice si Moleculare – INCDTIM Cluj-Napoca,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2510,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2511,Institutul National de Cercetare-Dezvoltare Aerospatiala-INCAS Bucuresti,Instituție publică,2289,1,https://serviciipublice.gov.ro/institutii/2511,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2512,Institutul National de Cercetare-Dezvoltare pentru Mecatronica si Tehnica Masurarii - INCDMTM Bucuresti,Instituție publică,2289,2,https://serviciipublice.gov.ro/institutii/2512,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2513,Institutul National de Cercetare-Dezvoltare si Incercari pentru Electrotehnica-ICMET Craiova,Instituție publică,2289,13,https://serviciipublice.gov.ro/institutii/2513,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2514,Institutul National de Cercetare-Dezvoltare pentru Ecologie Industriala-ECOIND Bucuresti,Instituție publică,2289,2,https://serviciipublice.gov.ro/institutii/2514,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2515,Institutul National de Cercetare-Dezvoltare pentru Chimie si Petrochimie-ICECHIM Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2515,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2516,Institutul National de Cercetare-Dezvoltare pentru Metale Neferoase si Rare-INCDMNR Pantelimon,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2516,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2517,Institutul National de Cercetare-Dezvoltare pentru Securitate Miniera si Protectie Antiexploziva-INSEMEX Petrosani,Instituție publică,2289,99,https://serviciipublice.gov.ro/institutii/2517,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2518,Institutul National de Cercetare-Dezvoltare pentru Energie ICEMENERG Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2518,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2519,Institutul National de Cercetare-Dezvoltare in Constructii Urbanism si Dezvoltare Teritoriala Durabila URBAN-INCERC Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2519,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2520,Institutul National de Cercetare-Dezvoltare in Turism - INCDT Bucuresti,Instituție publică,2289,2,https://serviciipublice.gov.ro/institutii/2520,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2521,Institutul National de Cercetare-Dezvoltare pentru Protectia Mediului- Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2521,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2522,"Institutul National de Cercetare – Dezvoltare Marina ""Grigore Antipa"" - I.N.C.D.M. Constanta",Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2522,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2523,Institutul National de Cercetare-Dezvoltare Agricola Fundulea-INCDA Fundulea,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2523,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2524,Institutul National de Cercetare-Dezvoltare pentru Biologie si Nutritie Animala-INCDBNA Balotesti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2524,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2525,Institutul National de Cercetare-Dezvoltare pentru Cartof si Sfecla de Zahar INCDCSZ Brasov,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2525,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2526,"Institutul National de Cercetare-Dezvoltare pentru Pedologie, Agrochimie si Protectia Mediului-ICPA Bucuresti",Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2526,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2527,Institutul National de Cercetare-Dezvoltare în Silvicultura “Marin Dracea”,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2527,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2528,Agentia Spatiala Romana ASR Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2528,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2529,Compania Nationala Posta Romana S.A.,Instituție publică,2289,6,https://serviciipublice.gov.ro/institutii/2529,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2530,S.C Institutul de Cercetari in Transporturi-INCERTRANS S.A. Bucuresti,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2530,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2531,S.N. Radiocomunicatii S.A.,Instituție publică,2289,0,https://serviciipublice.gov.ro/institutii/2531,"Ministerul Cercetarii, Inovarii si Digitalizarii",False
+2532,"Inspecția de Stat pentru Controlul Cazanelor, Recipientelor sub Presiune și Instalațiilor de Ridicat - ISCIR",Instituție publică,2275,9,https://serviciipublice.gov.ro/institutii/2532,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2533,Biroul Român de Metrologie Legală - BRML,Instituție publică,2275,6,https://serviciipublice.gov.ro/institutii/2533,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2534,Oficiul de Stat pentru Invenţii şi Mărci - OSIM,Instituție publică,2275,10,https://serviciipublice.gov.ro/institutii/2534,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2535,Autoritatea Națională pentru Protecția Consumatorilor - ANPC,Instituție publică,2275,18,https://serviciipublice.gov.ro/institutii/2535,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2536,Centrul de Pregătire pentru Personalul din Industrie - CPPI,Instituție publică,2275,1,https://serviciipublice.gov.ro/institutii/2536,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2537,Asociația de Standardizare din România - ASRO,Instituție publică,2275,3,https://serviciipublice.gov.ro/institutii/2537,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2538,Asociația de Acreditare din România - RENAR,Instituție publică,2275,1,https://serviciipublice.gov.ro/institutii/2538,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2539,Oficiul de Compensare pentru Achiziții de Tehnică Specială - OCATS,Instituție publică,2275,1,https://serviciipublice.gov.ro/institutii/2539,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2540,Autoritatea pentru Administrarea Activelor Statului - AAAS,Instituție publică,2275,3,https://serviciipublice.gov.ro/institutii/2540,"Ministerul Economiei, Antreprenoriatului si Turismului",False
+2541,Statul Major al Apararii,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2541,Ministerul Apararii Nationale,False
+2542,Centrul Național de Management al Apei Grele,Instituție publică,2290,0,https://serviciipublice.gov.ro/institutii/2542,Ministerul Energiei,False
+2543,Agenția Nucleară și pentru Deșeuri Radioactive,Instituție publică,2290,0,https://serviciipublice.gov.ro/institutii/2543,Ministerul Energiei,False
+2544,Direcţia pentru Sport şi Tineret a Municipiului Bucureşti,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2544,Ministerul Tineretului si Sportului,False
+2545,Direcţia Judeţeană pentru Sport şi Tineret Alba,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2545,Agentia Nationala pentru Sport,False
+2546,Direcţia Județeană pentru Sport şi Tineret Arad,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2546,Agentia Nationala pentru Sport,False
+2547,Direcţia Judeţeană pentru Sport şi Tineret Argeş,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2547,Agentia Nationala pentru Sport,False
+2548,Direcţia Judeţeană pentru Sport şi Tineret Bacău,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2548,Agentia Nationala pentru Sport,False
+2549,Direcţia Judeţeană pentru Sport şi Tineret Bihor,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2549,Agentia Nationala pentru Sport,False
+2550,Direcţia Judeţeană pentru Sport şi Tineret Bistriţa - Năsăud,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2550,Agentia Nationala pentru Sport,False
+2551,Direcţia Judeţeană pentru Sport şi Tineret Botoşani,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2551,Agentia Nationala pentru Sport,False
+2552,Direcţia Judeţeană pentru Sport şi Tineret Brăila,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2552,Agentia Nationala pentru Sport,False
+2553,Comisia Națională de Strategie și Prognoză,Instituție publică,2277,1,https://serviciipublice.gov.ro/institutii/2553,Secretariatul General al Guvernului,False
+2554,Direcţia Judeţeană pentru Sport şi Tineret Braşov,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2554,Agentia Nationala pentru Sport,False
+2555,Cancelaria Prim-ministrului,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2555,Secretariatul General al Guvernului,False
+2556,Departamentul pentru Românii de Pretutindeni,Instituție publică,2277,2,https://serviciipublice.gov.ro/institutii/2556,Secretariatul General al Guvernului,False
+2557,Departamentul pentru relația cu Republica Moldova,Instituție publică,2277,1,https://serviciipublice.gov.ro/institutii/2557,Secretariatul General al Guvernului,False
+2558,Corpul de Control al Prim-Ministrului,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2558,Secretariatul General al Guvernului,False
+2559,Departamentul pentru Relaţii Interetnice,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2559,Secretariatul General al Guvernului,False
+2560,Departamentul pentru Dezvoltare Durabilă,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2560,Secretariatul General al Guvernului,False
+2561,Departamentul pentru Luptă Antifraudă,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2561,Secretariatul General al Guvernului,False
+2562,Institutul Naţional de Statistică,Instituție publică,2277,4,https://serviciipublice.gov.ro/institutii/2562,Secretariatul General al Guvernului,False
+2563,Agenţia Naţională pentru Romi,Instituție publică,2277,1,https://serviciipublice.gov.ro/institutii/2563,Secretariatul General al Guvernului,False
+2564,Comisia Naţională pentru Controlul Activităţilor Nucleare,Instituție publică,2277,43,https://serviciipublice.gov.ro/institutii/2564,Secretariatul General al Guvernului,False
+2565,Autoritatea Naţională de Management al Calităţii în Sănătate,Instituție publică,2277,3,https://serviciipublice.gov.ro/institutii/2565,Secretariatul General al Guvernului,False
+2566,Secretariatul de Stat pentru Culte,Instituție publică,2277,9,https://serviciipublice.gov.ro/institutii/2566,Secretariatul General al Guvernului,False
+2567,Institutul Naţional pentru Studierea Holocaustului din România „Elie Wiesel”,Instituție publică,2277,1,https://serviciipublice.gov.ro/institutii/2567,Secretariatul General al Guvernului,False
+2568,Institutul de Investigare a Crimelor Comunismului şi Memoria Exilului Românesc,Instituție publică,2277,3,https://serviciipublice.gov.ro/institutii/2568,Secretariatul General al Guvernului,False
+2569,Autoritatea Competentă de Reglementare a Operaţiunilor Petroliere Offshore la Marea Neagră,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2569,Secretariatul General al Guvernului,False
+2570,Agenția Națională pentru Achiziții Publice,Instituție publică,2277,6,https://serviciipublice.gov.ro/institutii/2570,Secretariatul General al Guvernului,False
+2571,Institutul Național de Cercetare - Dezvoltare în Informatică,Instituție publică,2277,3,https://serviciipublice.gov.ro/institutii/2571,Secretariatul General al Guvernului,False
+2572,Autoritatea Naţională pentru Restituirea Proprietăţilor,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2572,Secretariatul General al Guvernului,False
+2573,Autoritatea Naţională Sanitară Veterinară şi pentru Siguranţa Alimentelor,Instituție publică,2277,48,https://serviciipublice.gov.ro/institutii/2573,Secretariatul General al Guvernului,False
+2574,Departamentul pentru relația cu Parlamentul,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2574,Secretariatul General al Guvernului,False
+2575,Direcţia Judeţeană pentru Sport şi Tineret Buzău,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2575,Agentia Nationala pentru Sport,False
+2576,Direcţia Judeţeană pentru Sport şi Tineret Călăraşi,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2576,Agentia Nationala pentru Sport,False
+2577,Direcţia Judeţeană pentru Sport şi Tineret Caraş-Severin,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2577,Agentia Nationala pentru Sport,False
+2578,Direcţia Judeţeană pentru Sport şi Tineret Cluj,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2578,Agentia Nationala pentru Sport,False
+2579,Direcţia Judeţeană pentru Sport şi Tineret Constanţa,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2579,Agentia Nationala pentru Sport,False
+2580,Direcţia Judeţeană pentru Sport şi Tineret Covasna,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2580,Agentia Nationala pentru Sport,False
+2581,Direcţia Judeţeană pentru Sport şi Tineret Dâmboviţa,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2581,Agentia Nationala pentru Sport,False
+2582,Direcţia Judeţeană pentru Sport şi Tineret Dolj,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2582,Agentia Nationala pentru Sport,False
+2583,Direcţia Judeţeană pentru Sport şi Tineret Galaţi,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2583,Agentia Nationala pentru Sport,False
+2584,Direcţia Judeţeană pentru Sport şi Tineret Giurgiu,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2584,Agentia Nationala pentru Sport,False
+2585,Direcţia Judeţeană pentru Sport şi Tineret Gorj,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2585,Agentia Nationala pentru Sport,False
+2586,Direcţia Judeţeană pentru Sport şi Tineret Harghita,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2586,Agentia Nationala pentru Sport,False
+2587,Direcţia Judeţeană pentru Sport şi Tineret Hunedoara,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2587,Agentia Nationala pentru Sport,False
+2588,Direcţia Judeţeană pentru Sport şi Tineret Ialomiţa,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2588,Agentia Nationala pentru Sport,False
+2589,Direcţia Judeţeană pentru Sport şi Tineret Iaşi,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2589,Agentia Nationala pentru Sport,False
+2590,Direcţia Judeţeană pentru Sport şi Tineret Ilfov,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2590,Agentia Nationala pentru Sport,False
+2591,Direcţia Judeţeană pentru Sport şi Tineret Maramureş,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2591,Agentia Nationala pentru Sport,False
+2592,Direcţia Judeţeană pentru Sport şi Tineret Mehedinţi,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2592,Agentia Nationala pentru Sport,False
+2593,Direcţia Judeţeană pentru Sport şi Tineret Mureş,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2593,Agentia Nationala pentru Sport,False
+2594,Direcţia Judeţeană pentru Sport şi Tineret Neamţ,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2594,Agentia Nationala pentru Sport,False
+2595,Direcţia Judeţeană pentru Sport şi Tineret Olt,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2595,Agentia Nationala pentru Sport,False
+2596,Direcţia Judeţeană pentru Sport şi Tineret Prahova,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2596,Agentia Nationala pentru Sport,False
+2597,Direcţia Judeţeană pentru Sport şi Tineret Sălaj,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2597,Agentia Nationala pentru Sport,False
+2598,Direcţia Judeţeană pentru Sport şi Tineret Satu-Mare,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2598,Agentia Nationala pentru Sport,False
+2599,Direcţia Judeţeană pentru Sport şi Tineret Sibiu,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2599,Agentia Nationala pentru Sport,False
+2600,Direcţia Judeţeană pentru Sport şi Tineret Suceava,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2600,Agentia Nationala pentru Sport,False
+2601,Direcţia Judeţeană pentru Sport şi Tineret Teleorman,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2601,Agentia Nationala pentru Sport,False
+2602,Direcţia Judeţeană pentru Sport şi Tineret Timiş,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2602,Agentia Nationala pentru Sport,False
+2603,Direcţia Judeţeană pentru Sport şi Tineret Tulcea,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2603,Agentia Nationala pentru Sport,False
+2604,Direcţia Judeţeană pentru Sport şi Tineret Vâlcea,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2604,Agentia Nationala pentru Sport,False
+2605,Direcţia Judeţeană pentru Sport şi Tineret Vaslui,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2605,Agentia Nationala pentru Sport,False
+2606,Direcţia Judeţeană pentru Sport şi Tineret Vrancea,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2606,Agentia Nationala pentru Sport,False
+2607,Direcţia Generală Management Resurse Umane,Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2607,Ministerul Afacerilor Interne,False
+2608,Directia Generala pentru Relatiile cu Institutiile Prefectului,Instituție publică,2288,0,https://serviciipublice.gov.ro/institutii/2608,Ministerul Afacerilor Interne,False
+2609,Direcția Generală Logistică,Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2609,Ministerul Afacerilor Interne,False
+2610,Direcția Generală Logistică - Direcția Asigurare Logistică Integrată,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2610,Ministerul Afacerilor Interne,False
+2611,Centrul Național SIS,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2611,Ministerul Afacerilor Interne,False
+2612,Academia de Politie „Alexandru Ioan Cuza”,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2612,Ministerul Afacerilor Interne,False
+2613,Arhivele Naționale,Instituție publică,2288,8,https://serviciipublice.gov.ro/institutii/2613,Ministerul Afacerilor Interne,False
+2614,Agenția Națională Antidrog,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2614,Ministerul Afacerilor Interne,False
+2615,Direcția Regim Permise de Conducere și Înmatriculare a Vehiculelor,Instituție publică,2288,9,https://serviciipublice.gov.ro/institutii/2615,Ministerul Afacerilor Interne,False
+2616,Direcția pentru Evidența Persoanelor și Administrarea Bazelor de Date,Instituție publică,2288,16,https://serviciipublice.gov.ro/institutii/2616,Ministerul Afacerilor Interne,False
+2617,Inspectoratul General pentru Imigrări,Instituție publică,2288,7,https://serviciipublice.gov.ro/institutii/2617,Ministerul Afacerilor Interne,False
+2618,Inspectoratul General pentru Situații de Urgență,Instituție publică,2288,8,https://serviciipublice.gov.ro/institutii/2618,Ministerul Afacerilor Interne,False
+2619,Poliția de Frontieră Română,Instituție publică,2288,8,https://serviciipublice.gov.ro/institutii/2619,Ministerul Afacerilor Interne,False
+2620,Jandarmeria Romana,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2620,Ministerul Afacerilor Interne,False
+2621,Poliția Română - Direcția Rutieră (DR),Instituție publică,2288,2,https://serviciipublice.gov.ro/institutii/2621,Ministerul Afacerilor Interne,False
+2622,Complexul Sportiv Naţional Bascov,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2622,Ministerul Tineretului si Sportului,False
+2623,Complexul Sportiv Naţional Poiana Braşov,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2623,Ministerul Tineretului si Sportului,False
+2624,"Complexul Sportiv Naţional ""Lia Manoliu"" Bucureşti",Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2624,Ministerul Tineretului si Sportului,False
+2625,Complexul Sportiv Naţional Sala Polivalentă Bucureşti,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2625,Ministerul Tineretului si Sportului,False
+2626,Complexul Sportiv Naţional Izvorul Mureşului,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2626,Ministerul Tineretului si Sportului,False
+2627,"Complexul Sportiv Naţional ""Nicolae Navasart"" Snagov",Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2627,Ministerul Tineretului si Sportului,False
+2628,Complexul Sportiv Naţional Snagov,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2628,Ministerul Tineretului si Sportului,False
+2629,Complexul Sportiv Naţional Orşova,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2629,Ministerul Tineretului si Sportului,False
+2630,Complexul Sportiv Naţional Piatra Arsă,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2630,Ministerul Tineretului si Sportului,False
+2631,"Complexul Sportiv Național ""Lascăr Pană""",Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2631,Ministerul Tineretului si Sportului,False
+2632,CASA DE CULTURĂ A STUDENŢILOR ALBA IULIA,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2632,Ministerul Tineretului si Sportului,False
+2633,CASA DE CULTURĂ A STUDENŢILOR PITEŞTI,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2633,Ministerul Tineretului si Sportului,False
+2634,CASA DE CULTURĂ A STUDENŢILOR BRAŞOV,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2634,Ministerul Tineretului si Sportului,False
+2635,CASA DE CULTURĂ A STUDENŢILOR BUCUREŞTI,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2635,Ministerul Tineretului si Sportului,False
+2636,CASA DE CULTURĂ A STUDENŢILOR REŞIŢA,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2636,Ministerul Tineretului si Sportului,False
+2637,CASA DE CULTURĂ A STUDENŢILOR CLUJ NAPOCA,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2637,Ministerul Tineretului si Sportului,False
+2638,CASA DE CULTURĂ A STUDENŢILOR CRAIOVA,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2638,Ministerul Tineretului si Sportului,False
+2639,CASA DE CULTURĂ A STUDENŢILOR GALAŢI,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2639,Ministerul Tineretului si Sportului,False
+2640,CASA DE CULTURĂ A STUDENŢILOR PETROŞANI,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2640,Ministerul Tineretului si Sportului,False
+2641,CASA DE CULTURĂ A STUDENŢILOR IAŞI,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2641,Ministerul Tineretului si Sportului,False
+2642,CASA DE CULTURĂ A STUDENŢILOR TG. MUREŞ,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2642,Ministerul Tineretului si Sportului,False
+2643,Casa de Cultura a Studentilor Ploiesti,Instituție publică,2310,1,https://serviciipublice.gov.ro/institutii/2643,Agentia Nationala pentru Sport,False
+2644,CASA DE CULTURĂ A STUDENŢILOR SIBIU,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2644,Ministerul Tineretului si Sportului,False
+2645,CASA DE CULTURĂ A STUDENŢILOR TIMIŞOARA,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2645,Ministerul Tineretului si Sportului,False
+2646,Complexul Cultural Sportiv Studențesc Tei,Instituție publică,2310,1,https://serviciipublice.gov.ro/institutii/2646,Agentia Nationala pentru Sport,False
+2647,Institutul National de Cercetare pentru Sport,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2647,Ministerul Tineretului si Sportului,False
+2648,Muzeul Sportului,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2648,Ministerul Tineretului si Sportului,False
+2649,Centrul Național de Formare și Perfecționare a Antrenorilor,Instituție publică,2310,8,https://serviciipublice.gov.ro/institutii/2649,Agentia Nationala pentru Sport,False
+2650,Clubul Sportiv Unirea Alba-Iulia,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2650,Agentia Nationala pentru Sport,False
+2651,Clubul Sportiv Municipal Arad,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2651,Agentia Nationala pentru Sport,False
+2652,Sport Club Muscel Câmpulung,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2652,Ministerul Tineretului si Sportului,False
+2653,Clubul Sportiv Municipal Piteşti,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2653,Agentia Nationala pentru Sport,False
+2654,Clubul Sportiv Municipal Oneşti,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2654,Agentia Nationala pentru Sport,False
+2655,Sport Club Municipal Bacău,Instituție publică,2310,1,https://serviciipublice.gov.ro/institutii/2655,Agentia Nationala pentru Sport,False
+2656,Clubul Sportiv Crişul Oradea,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2656,Agentia Nationala pentru Sport,False
+2657,Clubul Sportiv Municipal Bistriţa,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2657,Agentia Nationala pentru Sport,False
+2658,Clubul Sportiv Botoşani,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2658,Agentia Nationala pentru Sport,False
+2659,Clubul Sportiv Municipal Brăila,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2659,Agentia Nationala pentru Sport,False
+2660,Clubul Sportiv Municipal Braşov,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2660,Agentia Nationala pentru Sport,False
+2661,Spital Clinic Cai Ferate Constanta,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2661,Ministerul Transporturilor si Infrastructurii,False
+2662,Spitalul General Cai Ferate Paşcani,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2662,Ministerul Transporturilor si Infrastructurii,False
+2663,Spitalul Clinic Cai Ferate Oradea,Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2663,Ministerul Transporturilor si Infrastructurii,False
+2664,Centrul Român pentru Pregătirea și Perfecționarea Personalului din Transporturi Navale - CERONAV,Instituție publică,2283,4,https://serviciipublice.gov.ro/institutii/2664,Ministerul Transporturilor si Infrastructurii,False
+2665,Inspectoratul de Stat pentru Controlul în Transportul Rutier,Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2665,Ministerul Transporturilor si Infrastructurii,False
+2666,Autoritatea pentru Reforma Feroviară,Instituție publică,2283,1,https://serviciipublice.gov.ro/institutii/2666,Ministerul Transporturilor si Infrastructurii,False
+2667,Agenţia de Investigare Feroviară Română - AGIFER,Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2667,Ministerul Transporturilor si Infrastructurii,False
+2668,"Societatea Națională ""Aeroportul Internațional M. Kogălniceanu Constanța"" - S.A.",Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2668,Ministerul Transporturilor si Infrastructurii,False
+2669,"Regia Autonomă ""Administrația Română a Serviciilor de Trafic Aerian - ROMATSA""",Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2669,Ministerul Transporturilor si Infrastructurii,False
+2670,"Regia Autonomă ""Administrația Fluvială a Dunării de Jos Galați"" - RA",Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2670,Ministerul Transporturilor si Infrastructurii,False
+2671,"Compania Națională ""Administrația Porturilor Dunării Maritime"" S.A. Galați",Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2671,Ministerul Transporturilor si Infrastructurii,False
+2672,"Societatea Comercială ""Telecomunicații C.F.R."" S.A.",Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2672,Ministerul Transporturilor si Infrastructurii,False
+2673,Clubul Sportiv Olimpia Bucureşti,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2673,Agentia Nationala pentru Sport,False
+2674,"Clubul Sportiv Scoalar ""Triumf"" Bucuresti",Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2674,Agentia Nationala pentru Sport,False
+2675,Clubul Central de Şah Bucureşti,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2675,Ministerul Tineretului si Sportului,False
+2676,Clubul Sporturilor Tehnico Aplicative Bucureşti,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2676,Ministerul Tineretului si Sportului,False
+2677,Clubul Sportiv Municipal Buzău,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2677,Agentia Nationala pentru Sport,False
+2678,Clubul Sportiv Municipal Călăraşi,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2678,Agentia Nationala pentru Sport,False
+2679,Clubul Sportiv Municipal Reşiţa,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2679,Agentia Nationala pentru Sport,False
+2680,Clubul Sportiv Municipal Cluj-Napoca,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2680,Agentia Nationala pentru Sport,False
+2681,Clubul Sportiv Farul Constanţa,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2681,Agentia Nationala pentru Sport,False
+2682,Clubul Sportiv Municipal Sfântu Gheorghe,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2682,Agentia Nationala pentru Sport,False
+2683,Clubul Sportiv Târgoviște,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2683,Agentia Nationala pentru Sport,False
+2684,Clubul Sportiv Municipal Craiova,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2684,Agentia Nationala pentru Sport,False
+2685,Clubul Sportiv Municipal Dunărea Galaţi,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2685,Agentia Nationala pentru Sport,False
+2686,Clubul Sportiv Municipal Giurgiu,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2686,Agentia Nationala pentru Sport,False
+2687,Clubul Sportiv Pandurii Târgu Jiu,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2687,Agentia Nationala pentru Sport,False
+2688,Sport Club Miercurea Ciuc,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2688,Ministerul Tineretului si Sportului,False
+2689,Clubul Sportiv Municipal Deva,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2689,Agentia Nationala pentru Sport,False
+2690,Clubul Sportiv Municipal Iaşi,Instituție publică,2310,1,https://serviciipublice.gov.ro/institutii/2690,Agentia Nationala pentru Sport,False
+2691,Clubul Sportiv Municipal Baia Mare,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2691,Agentia Nationala pentru Sport,False
+2692,Clubul Sportiv Mureşul Târgu Mureş,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2692,Agentia Nationala pentru Sport,False
+2693,Clubul Sportiv Ceahlăul Piatra Neamţ,Instituție publică,2310,1,https://serviciipublice.gov.ro/institutii/2693,Agentia Nationala pentru Sport,False
+2694,Club Atletic Roman,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2694,Ministerul Tineretului si Sportului,False
+2695,Clubul Sportiv Petrolul Ploieşti,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2695,Agentia Nationala pentru Sport,False
+2696,Clubul Sportiv Orăşenesc Sinaia,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2696,Agentia Nationala pentru Sport,False
+2697,Clubul Sportiv Municipal Zalău,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2697,Agentia Nationala pentru Sport,False
+2698,Clubul Sportiv Satu Mare,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2698,Agentia Nationala pentru Sport,False
+2699,Clubul Sportiv Municipal Sibiu,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2699,Agentia Nationala pentru Sport,False
+2700,Clubul Sportiv Municipal Suceava,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2700,Agentia Nationala pentru Sport,False
+2701,Clubul Sporturilor Tehnico Aplicative Suceava,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2701,Ministerul Tineretului si Sportului,False
+2702,Clubul Sporturilor de Iarnă Vatra Dornei,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2702,Ministerul Tineretului si Sportului,False
+2703,Clubul Sportiv Teleorman Alexandria,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2703,Agentia Nationala pentru Sport,False
+2704,Clubul Sportiv Municipal Timişoara,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2704,Agentia Nationala pentru Sport,False
+2705,Clubul Sportiv Municipal Danubiana Tulcea,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2705,Agentia Nationala pentru Sport,False
+2706,Clubul Sportiv Chimia Râmnicu Vâlcea,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2706,Agentia Nationala pentru Sport,False
+2707,Clubul Sportiv Viitorul Vaslui,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2707,Agentia Nationala pentru Sport,False
+2708,Clubul Sportiv Unirea Focşani,Instituție publică,2310,0,https://serviciipublice.gov.ro/institutii/2708,Agentia Nationala pentru Sport,False
+2709,Club Sportiv Municipal Drobeta Turnu-Severin,Instituție publică,2278,0,https://serviciipublice.gov.ro/institutii/2709,Ministerul Tineretului si Sportului,False
+2710,Centrul de Resurse Umane în Sănătate Publică,Instituție publică,2291,0,https://serviciipublice.gov.ro/institutii/2710,Ministerul Sanatatii,False
+2711,Comandamentul comunicatiilor si informaticii,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2711,Ministerul Apararii Nationale,False
+2712,Direcția operații,Instituție publică,2284,0,https://serviciipublice.gov.ro/institutii/2712,Ministerul Apararii Nationale,False
+2713,Centrul National Militar de Comandă - nucleu,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2713,Ministerul Apararii Nationale,False
+2714,Serviciul avizare vanzare cumparare terenuri agricole,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2714,Ministerul Apararii Nationale,False
+2715,Baza 48 comunicații și tehnologia informației,Instituție publică,2284,0,https://serviciipublice.gov.ro/institutii/2715,Ministerul Apararii Nationale,False
+2716,"Spitalul Militar de Urgenta ,,dr. Alexandru Gafencu"" Constanta",Instituție publică,2284,4,https://serviciipublice.gov.ro/institutii/2716,Ministerul Apararii Nationale,False
+2717,"Spitalul Militar de Urgenta ,,dr. Alexandru Augustin"" Sibiu",Instituție publică,2284,4,https://serviciipublice.gov.ro/institutii/2717,Ministerul Apararii Nationale,False
+2718,"Spitalul Clinic Militar de Urgenta ,,dr. Victor Popescu"" Timisoara",Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2718,Ministerul Apararii Nationale,False
+2719,"Sanatoriul de Balneofizioterapie și recuperare medicala ,,dr. Dimitrie Cantemir"" Baltatesti",Instituție publică,2284,0,https://serviciipublice.gov.ro/institutii/2719,Ministerul Apararii Nationale,False
+2720,Institutul National de Cercetare Dezvoltare Medico-Militara Cantacuzino,Instituție publică,2284,121,https://serviciipublice.gov.ro/institutii/2720,Ministerul Apararii Nationale,False
+2721,Directiile de Sanatate Publica Judetene,Instituție publică,2291,20,https://serviciipublice.gov.ro/institutii/2721,Ministerul Sanatatii,False
+2722,Societatea Telecomunicatii CFR,Instituție publică,2283,3,https://serviciipublice.gov.ro/institutii/2722,Ministerul Transporturilor si Infrastructurii,False
+2723,Institutul Național de Cercetare Științifică în Domeniul Muncii Și Protecției Sociale,Instituție publică,2271,0,https://serviciipublice.gov.ro/institutii/2723,Ministerul Muncii si Solidaritatii Sociale,False
+2724,Direcția Generală Dezvoltare Rurală AM PNDR (MADR),Instituție publică,2272,2,https://serviciipublice.gov.ro/institutii/2724,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2725,Agenția Națională Anti-Doping,Instituție publică,2277,10,https://serviciipublice.gov.ro/institutii/2725,Secretariatul General al Guvernului,False
+2726,Laboratorul Control Antidoping,Instituție publică,2277,0,https://serviciipublice.gov.ro/institutii/2726,Secretariatul General al Guvernului,False
+2727,Agenția Județeană pentru Protecția Mediului,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2727,"Ministerul Mediului, Apelor si Padurilor",False
+2728,Academia Forțelor Aeriene „Henri Coandă” din Braşov,Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2728,Ministerul Apararii Nationale,False
+2729,"Academia Navală ""Mircea cel Bătrân""",Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2729,Ministerul Apararii Nationale,False
+2730,Academia Tehnică Militară „Ferdinand I”,Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2730,Ministerul Apararii Nationale,False
+2731,Universitatea Națională de Apărare „Carol I”,Instituție publică,2284,6,https://serviciipublice.gov.ro/institutii/2731,Ministerul Apararii Nationale,False
+2732,Institutul Medico-Militar,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2732,Ministerul Apararii Nationale,False
+2733,Școala Militară de Maiștri Militari și Subofițeri a Forțelor Terestre,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2733,Ministerul Apararii Nationale,False
+2734,Școala Militară de Maiștri Militari și Subofițeri a Forțelor Aeriene,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2734,Ministerul Apararii Nationale,False
+2735,Școala Militară de Maiștri Militari a Forțelor Navale,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2735,Ministerul Apararii Nationale,False
+2736,Colegiul Național Militar „Dimitrie Cantemir”,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2736,Ministerul Apararii Nationale,False
+2737,"Colegiul Național Militar ""Mihai Viteazul""",Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2737,Ministerul Apararii Nationale,False
+2738,Colegiul Național Militar „Ștefan cel Mare”,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2738,Ministerul Apararii Nationale,False
+2739,Colegiul Național Militar „Tudor Vladimirescu”,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2739,Ministerul Apararii Nationale,False
+2740,"Colegiul Național Militar ,,Alexandru Ioan Cuza”",Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2740,Ministerul Apararii Nationale,False
+2741,Centrul Medical de Diagnostic şi Tratament Ambulatoriu „Academician Ştefan Milcu”,Instituție publică,2284,2,https://serviciipublice.gov.ro/institutii/2741,Ministerul Apararii Nationale,False
+2742,Centrul de Perfecționare Medico-Militară,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2742,Ministerul Apararii Nationale,False
+2743,Institutie subordonata exemplu,Instituție publică,2294,0,https://serviciipublice.gov.ro/institutii/2743,Institutie centrala exemplu,True
+2744,Departmentul Regional de Studii pentru Managementul Resurselor de Apărare,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2744,Ministerul Apararii Nationale,False
+2745,Muzeul Militar Național „Regele Ferdinand I”,Instituție publică,2284,3,https://serviciipublice.gov.ro/institutii/2745,Ministerul Apararii Nationale,False
+2746,Cercul Militar Național,Instituție publică,2284,0,https://serviciipublice.gov.ro/institutii/2746,Ministerul Apararii Nationale,False
+2747,Școala Militară de Maiștri Militari și Subofițeri de Logistică „Gheorghe Lazăr”,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2747,Ministerul Apararii Nationale,False
+2748,Oficiul National pentru Jocuri de Noroc,Instituție publică,2281,7,https://serviciipublice.gov.ro/institutii/2748,Ministerul Finantelor,False
+2749,Agentia pentru Protectia Mediului Ialomita,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2749,"Ministerul Mediului, Apelor si Padurilor",False
+2750,Agentia pentru Protectia Mediului Mures,Instituție publică,2285,4,https://serviciipublice.gov.ro/institutii/2750,"Ministerul Mediului, Apelor si Padurilor",False
+2751,Agentia pentru Protectia Mediului Constanta,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2751,"Ministerul Mediului, Apelor si Padurilor",False
+2752,Agentia pentru Protectia Mediului Braila,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2752,"Ministerul Mediului, Apelor si Padurilor",False
+2753,Agentia pentru Protectia Mediului Galati,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2753,"Ministerul Mediului, Apelor si Padurilor",False
+2754,Agentia pentru Protectia Mediului Botosani,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2754,"Ministerul Mediului, Apelor si Padurilor",False
+2755,Agentia pentru Protectia Mediului Suceava,Instituție publică,2285,14,https://serviciipublice.gov.ro/institutii/2755,"Ministerul Mediului, Apelor si Padurilor",False
+2756,Agentia pentru Protectia Mediului Vrancea,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2756,"Ministerul Mediului, Apelor si Padurilor",False
+2757,Agentia pentru Protectia Mediului Ilfov,Instituție publică,2285,7,https://serviciipublice.gov.ro/institutii/2757,"Ministerul Mediului, Apelor si Padurilor",False
+2758,Agentia pentru Protectia Mediului Giurgiu,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2758,"Ministerul Mediului, Apelor si Padurilor",False
+2759,Agentia pentru Protectia Mediului Covasna,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2759,"Ministerul Mediului, Apelor si Padurilor",False
+2760,Agentia pentru Protectia Mediului Maramures,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2760,"Ministerul Mediului, Apelor si Padurilor",False
+2761,Agentia pentru Protectia Mediului Bistrita,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2761,"Ministerul Mediului, Apelor si Padurilor",False
+2762,Agentia pentru Protectia Mediului Brasov,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2762,"Ministerul Mediului, Apelor si Padurilor",False
+2763,Agentia pentru Protectia Mediului Dambovita,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2763,"Ministerul Mediului, Apelor si Padurilor",False
+2764,Agentia pentru Protectia Mediului Arges,Instituție publică,2285,9,https://serviciipublice.gov.ro/institutii/2764,"Ministerul Mediului, Apelor si Padurilor",False
+2765,Agentia pentru Protectia Mediului Teleorman,Instituție publică,2285,29,https://serviciipublice.gov.ro/institutii/2765,"Ministerul Mediului, Apelor si Padurilor",False
+2766,Agentia pentru Protectia Mediului Olt,Instituție publică,2285,6,https://serviciipublice.gov.ro/institutii/2766,"Ministerul Mediului, Apelor si Padurilor",False
+2767,Agentia pentru Protectia Mediului Valcea,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2767,"Ministerul Mediului, Apelor si Padurilor",False
+2768,Agentia pentru Protectia Mediului Satu Mare,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2768,"Ministerul Mediului, Apelor si Padurilor",False
+2769,Agentia pentru Protectia Mediului Salaj,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2769,"Ministerul Mediului, Apelor si Padurilor",False
+2770,Agentia pentru Protectia Mediului Cluj,Instituție publică,2285,1,https://serviciipublice.gov.ro/institutii/2770,"Ministerul Mediului, Apelor si Padurilor",False
+2771,Agentia pentru Protectia Mediului Alba,Instituție publică,2285,8,https://serviciipublice.gov.ro/institutii/2771,"Ministerul Mediului, Apelor si Padurilor",False
+2772,Agentia pentru Protectia Mediului Gorj,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2772,"Ministerul Mediului, Apelor si Padurilor",False
+2773,Agentia pentru Protectia Mediului Dolj,Instituție publică,2285,5,https://serviciipublice.gov.ro/institutii/2773,"Ministerul Mediului, Apelor si Padurilor",False
+2774,Agentia pentru Protectia Mediului Mehedinti,Instituție publică,2285,11,https://serviciipublice.gov.ro/institutii/2774,"Ministerul Mediului, Apelor si Padurilor",False
+2775,Agentia pentru Protectia Mediului Caras-Severin,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2775,"Ministerul Mediului, Apelor si Padurilor",False
+2776,Agentia pentru Protectia Mediului Timis,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2776,"Ministerul Mediului, Apelor si Padurilor",False
+2777,Agentia pentru Protectia Mediului Arad,Instituție publică,2285,13,https://serviciipublice.gov.ro/institutii/2777,"Ministerul Mediului, Apelor si Padurilor",False
+2778,Agentia pentru Protectia Mediului Bihor,Instituție publică,2285,10,https://serviciipublice.gov.ro/institutii/2778,"Ministerul Mediului, Apelor si Padurilor",False
+2779,Agentia pentru Protectia Mediului Bucuresti,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2779,"Ministerul Mediului, Apelor si Padurilor",False
+2780,Autoritatea Nationala pentru Protectia Drepturilor Persoanelor cu Dizabilitati,Instituție publică,2308,3,https://serviciipublice.gov.ro/institutii/2780,"Ministerul Familiei, Tineretului si Egalitatii de Sanse",False
+2781,Agentia Nationala de Administrare Fiscala,Instituție publică,2281,65,https://serviciipublice.gov.ro/institutii/2781,Ministerul Finantelor,False
+2782,Politia Romana,Instituție publică,2288,57,https://serviciipublice.gov.ro/institutii/2782,Ministerul Afacerilor Interne,False
+2783,Poliţia Română - Direcția de Ordine Publică (D.O.P.),Instituție publică,2288,7,https://serviciipublice.gov.ro/institutii/2783,Ministerul Afacerilor Interne,False
+2784,Jandarmeria Română - Direcția Pază și Protecție Instituțională,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2784,Ministerul Afacerilor Interne,False
+2785,Direcţia Generală de Paşapoarte,Instituție publică,2288,6,https://serviciipublice.gov.ro/institutii/2785,Ministerul Afacerilor Interne,False
+2786,Direcţia pentru Evidenţa Persoanelor şi Administrarea Bazelor de DateServiciile publice comunitare judeţene/locale de evidenţă a persoanelor - aflate în coordonarea D.E.P.A.B.D.,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2786,Ministerul Afacerilor Interne,False
+2787,Direcția Generală pentru Relațiile cu Instituțiile Prefectului - Instituțiile Prefectului,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2787,Ministerul Afacerilor Interne,False
+2788,Direcţia Generală Management Resurse Umane - Direcția Inspecția Muncii,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2788,Ministerul Afacerilor Interne,False
+2789,Spitalul Prof. Dr. Constantin Angelescu,Instituție publică,2273,2,https://serviciipublice.gov.ro/institutii/2789,Ministerul Justitiei,False
+2790,Agentia Nationala de Cadastru si Publicitate Imobiliara - Centru Național de Cartografie,Instituție publică,2276,1,https://serviciipublice.gov.ro/institutii/2790,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",False
+2791,Biblioteca Centrala Universitara Cluj,Instituție publică,2286,2,https://serviciipublice.gov.ro/institutii/2791,Ministerul Educatiei,False
+2792,"Autoritatea Nationala de Reglementare în Domeniul Minier, Petrolier si al Stocării Geologice a Dioxidului de Carbon",Instituție publică,2277,12,https://serviciipublice.gov.ro/institutii/2792,Secretariatul General al Guvernului,False
+2793,Agentia Nationala pentru Locuinte,Instituție publică,2276,1,https://serviciipublice.gov.ro/institutii/2793,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",False
+2794,Directia Generala de Protectie Interna,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2794,Ministerul Afacerilor Interne,False
+2795,Electrocentrale Bucuresti SA,Instituție publică,2290,1,https://serviciipublice.gov.ro/institutii/2795,Ministerul Energiei,False
+2796,Garda Forestiera Nationala și cele 9 Gărzi Forestiere regionale,Instituție publică,2285,9,https://serviciipublice.gov.ro/institutii/2796,"Ministerul Mediului, Apelor si Padurilor",False
+2797,MMAP-Directii,Instituție publică,2285,0,https://serviciipublice.gov.ro/institutii/2797,"Ministerul Mediului, Apelor si Padurilor",False
+2798,Garda Forestiera Suceava,Instituție publică,2285,45,https://serviciipublice.gov.ro/institutii/2798,"Ministerul Mediului, Apelor si Padurilor",False
+2799,Midia Green Energy SA,Instituție publică,2290,0,https://serviciipublice.gov.ro/institutii/2799,Ministerul Energiei,False
+2800,Societatea Oil Terminal SA,Instituție publică,2290,0,https://serviciipublice.gov.ro/institutii/2800,Ministerul Energiei,False
+2801,SNGN Romgaz SA,Instituție publică,2290,0,https://serviciipublice.gov.ro/institutii/2801,Ministerul Energiei,False
+2802,SN Nuclearelectrica SA,Instituție publică,2290,0,https://serviciipublice.gov.ro/institutii/2802,Ministerul Energiei,False
+2803,Institutul National de Administratie,Instituție publică,2276,1,https://serviciipublice.gov.ro/institutii/2803,"Ministerul Dezvoltării, Lucrărilor Publice și Administrației",False
+2804,Autoritatea Rutiera Romana,Instituție publică,2283,0,https://serviciipublice.gov.ro/institutii/2804,Ministerul Transporturilor si Infrastructurii,False
+2805,Garda Forestiera Oradea,Instituție publică,2285,12,https://serviciipublice.gov.ro/institutii/2805,"Ministerul Mediului, Apelor si Padurilor",False
+2806,Garda Forestiera Ploiesti,Instituție publică,2285,2,https://serviciipublice.gov.ro/institutii/2806,"Ministerul Mediului, Apelor si Padurilor",False
+2807,Clubul Sportiv „Dinamo” Bucureşti,Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2807,Ministerul Afacerilor Interne,False
+2808,Directia Fonduri Externe Nerambursabile,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2808,Ministerul Afacerilor Interne,False
+2809,Directia Generala Anticoruptie,Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2809,Ministerul Afacerilor Interne,False
+2810,Directia Generala pentru Evidenta Persoanelor,Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2810,Ministerul Afacerilor Interne,False
+2811,Directia Medicala,Instituție publică,2288,2,https://serviciipublice.gov.ro/institutii/2811,Ministerul Afacerilor Interne,False
+2812,Direcţia Generală Permise de Conducere și Înmatriculări,Instituție publică,2288,5,https://serviciipublice.gov.ro/institutii/2812,Ministerul Afacerilor Interne,False
+2813,Direcția Generală Mangement Operațional,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2813,Ministerul Afacerilor Interne,False
+2814,Institutie subord test,Instituție publică,2312,0,https://serviciipublice.gov.ro/institutii/2814,Institutie test,True
+2815,Agenția Română pentru Investiții și Comerț Exterior,Instituție publică,2277,5,https://serviciipublice.gov.ro/institutii/2815,Secretariatul General al Guvernului,False
+2816,Departamentul pentru Situatii de Urgenta,Instituție publică,2288,0,https://serviciipublice.gov.ro/institutii/2816,Ministerul Afacerilor Interne,False
+2817,Autoritatea Vamala Romana,Instituție publică,2281,3,https://serviciipublice.gov.ro/institutii/2817,Ministerul Finantelor,False
+2818,Autoritatea Națională de Supraveghere IA (entitate ce va trebui definită/creată),Instituție publică,2321,0,https://serviciipublice.gov.ro/institutii/2818,Autoritatea Națională de Supraveghere IA,False
+2819,"Inspectoratul General al Politiei Romane prin Directia Cazier Judiciar, Statistica si Evidente Operative",Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2819,Ministerul Afacerilor Interne,False
+2820,Inspectoratul General al Jandarmeriei Romane – Directia Ordine si Siguranta Publica,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2820,Ministerul Afacerilor Interne,False
+2821,"Inspectoratul General al Poliției Române – Direcția Arme, Explozivi și Substanțe Periculoase",Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2821,Ministerul Afacerilor Interne,False
+2822,Directia Generala Financiara,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2822,Ministerul Afacerilor Interne,False
+2823,Spitalul de Urgență „Prof. Dr. Dimitrie Gerota” București,Instituție publică,2288,2,https://serviciipublice.gov.ro/institutii/2823,Ministerul Afacerilor Interne,False
+2824,Casa de Pensii Sectorială a Ministerului Afacerilor Interne,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2824,Ministerul Afacerilor Interne,False
+2825,Inspectoratul General pentru Situații de Urgență - Centrul Național pentru Securitate la Incendiu și Protecție Civilă,Instituție publică,2288,3,https://serviciipublice.gov.ro/institutii/2825,Ministerul Afacerilor Interne,False
+2826,Casa de pensii sectorială,Instituție publică,2284,6,https://serviciipublice.gov.ro/institutii/2826,Ministerul Apararii Nationale,False
+2827,Oficiul Registrului Național al Informațiilor Secrete de Stat,Instituție publică,2277,8,https://serviciipublice.gov.ro/institutii/2827,Secretariatul General al Guvernului,False
+2828,Directia generala management resurse umane (MApN),Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2828,Ministerul Apararii Nationale,False
+2829,Agentia Domeniile Statului,Instituție publică,2272,30,https://serviciipublice.gov.ro/institutii/2829,Ministerul Agriculturii si Dezvoltarii Rurale,False
+2830,Biblioteca Militară Națională,Instituție publică,2284,6,https://serviciipublice.gov.ro/institutii/2830,Ministerul Apararii Nationale,False
+2831,Institutia Prefectului Judetului Maramures,Instituție publică,2288,1,https://serviciipublice.gov.ro/institutii/2831,Ministerul Afacerilor Interne,False
+2832,Administratia Fondului pentru Mediu,Instituție publică,2285,2,https://serviciipublice.gov.ro/institutii/2832,"Ministerul Mediului, Apelor si Padurilor",False
+2833,Palatul National al Copiilor Bucuresti,Instituție publică,2286,0,https://serviciipublice.gov.ro/institutii/2833,Ministerul Educatiei,False
+2834,Oficiul National pentru Cultul Eroilor,Instituție publică,2284,0,https://serviciipublice.gov.ro/institutii/2834,Ministerul Apararii Nationale,False
+2835,Clubul Sportiv al Armatei ”Steaua Bucuresti”,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2835,Ministerul Apararii Nationale,False
+2836,Direcția comunicații și tehnologia informației,Instituție publică,2284,1,https://serviciipublice.gov.ro/institutii/2836,Ministerul Apararii Nationale,False
+2837,Ministerul Educației și Cercetării,Instituție publică,2286,0,https://serviciipublice.gov.ro/institutii/2837,Ministerul Educatiei,False
+2838,Ministerul Fondurilor Europene,Instituție publică,,1,https://serviciipublice.gov.ro/institutii/2838,,False

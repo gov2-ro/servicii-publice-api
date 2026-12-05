@@ -1,0 +1,65 @@
+{
+ "source": "https://serviciipublice.gov.ro",
+ "run_date": "2026-12-05",
+ "counts": {
+  "services": 3354,
+  "service_list_rows": 3354,
+  "institutions": 568,
+  "domains": 73,
+  "life_events": 45,
+  "business_events": 37,
+  "services_missing_detail": 3,
+  "services_without_own_detail_page": 268
+ },
+ "checks": {
+  "ids_only_on_institution_pages": [
+   906,
+   908,
+   1727,
+   1994
+  ],
+  "ids_only_in_list": [],
+  "slug_differs_list_vs_institution_page": [],
+  "duplicate_service_ids": 0,
+  "services_with_unknown_institution": 0,
+  "unknown_institution_service_ids": []
+ },
+ "last_fetch": {
+  "requests": 79,
+  "cache_hits": 3931,
+  "errors": 0,
+  "seconds": 81
+ },
+ "field_coverage": {
+  "id": 1.0,
+  "slug": 1.0,
+  "url": 1.0,
+  "name": 1.0,
+  "short_description": 0.996,
+  "institution_id": 1.0,
+  "institution_name": 1.0,
+  "digitisation_level": 1.0,
+  "domain": 0.958,
+  "categories": 0.999,
+  "beneficiaries": 1.0,
+  "who_can_apply": 1.0,
+  "fee_free": 1.0,
+  "fee": 1.0,
+  "legal_basis": 0.986,
+  "info_url": 0.005,
+  "access_url": 0.208,
+  "required_documents": 0.339,
+  "steps": 0.988,
+  "term_average_days": 0.401,
+  "term_max_days": 0.738,
+  "term_text": 0.75,
+  "channels": 0.92,
+  "result": 0.95,
+  "last_updated": 1.0,
+  "life_events": 0.0,
+  "business_events": 0.0,
+  "detail_available": 1.0,
+  "shared_slug_owner_id": 0.0,
+  "list_source": 1.0
+ }
+}
