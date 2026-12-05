@@ -1,0 +1,11 @@
+question,kind,gold_ids
+certificat de nastere duplicat,nodiac,277
+permis de conducere pierdut,plain,261
+carte de identitate,plain,281|282
+cazier judiciar,plain,310|311
+alocatie copil,nodiac,2498
+inregistrare firma,nodiac,2048|2052|2053
+pasaport simplu electronic,nodiac,291|575
+somaj indemnizatie,nodiac,2433
+autorizatie de construire,nodiac,none
+declaratie de avere,nodiac,none

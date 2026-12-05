@@ -26,7 +26,8 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - `uv run scripts/build_db.py` builds `data/cnsp.sqlite` from `data/` (offline, not in git). `uv run python -m unittest discover -s tests` runs the offline tests.
 - Register the server in Claude Code: `claude mcp add cnsp-services -- uv run ~/xdev/g2/serviciipublice.gov2.ro/scripts/mcp_server.py` (stdio, read-only).
 - Example question: "cum îmi fac pașaport" (tool `find_services`). `uv run scripts/mcp_client_demo.py` runs 3 questions against the server.
-- `uv run scripts/eval_search.py` measures the search on `data/eval/gold.csv`. Brief: `docs/briefs/db-and-mcp.md`.
+- `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`.
+- `find_services` returns `confidence` (`high`/`low`), `scope_note` (when `low`) and `variants` / `variant_ids` (services with equal names are grouped).
 
 ## Platforms
 - `data/platforms.csv` lists the public platforms (hosts). `uv run scripts/platforms.py seed` fills it from the CNSP links; the owner adds others with `add`.

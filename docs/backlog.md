@@ -13,15 +13,19 @@
 - [~] Crosswalk of `data/institutions.csv` to org.gov2.ro (ciulei request XW-11, 2026-12-05). org.gov2.ro links first (columns `cnsp_ids`, `link_cnsp`),
       then ciulei writes `data/cnsp-org/crosswalk.csv`. ciulei measured on org v0.87.0: 340 rows match one record, 35 several, 193 none.
 - [x] Request sent to the org.gov2.ro session (institutii-publice-3a) by servpub1, 2026-12-05. Wait for its `cnsp_ids` / `link_cnsp` columns.
+      Accepted (owner approved): org brief `docs/briefs/anaf-relink-and-cnsp.md` (tag v0.92.0). Links to ANAF records only; unlinked rows go to their review queue. They report the version and counts after publish.
 - [x] Flag the placeholder institutions (`is_placeholder` in `data/institutions.csv`: 2294, 2312, 2743, 2814), 2026-12-05.
 - [x] Platform register and the `/platform` profile command (brief: `docs/briefs/platforms.md`). 93 hosts. `profile` tested on portal.rna.ro, cna.ro,
       edirect.e-guvernare.ro (all `active`), 2026-12-05. Periplus reads its own `periplus.toml` (contact: the URL https://gov2.ro, not a person).
 - [ ] Find other platforms that are not in the CNSP list (see civtech.gov2.ro / awesome-civtech-ro). Use the `/platform` command.
 - [x] MCP server: find a public service in natural language (Romanian) (brief: `docs/briefs/db-and-mcp.md`, stdio only). `scripts/mcp_server.py`, 2026-12-05.
 - [ ] Owner: review `data/eval/gold.csv` (30 questions, written by the builder; the scores can be optimistic).
-- [ ] Search v2: phrase boost, duplicate grouping, synonyms, confidence and scope note, held-out evaluation (brief: `docs/briefs/search-v2.md`). Review 2026-12-05: "carte de identitate" ranks boat documents first; no doubt signal for services that CNSP does not list.
-- [ ] Search: shared-name services from many counties (for example 14 environment agencies) crowd the top results. Consider grouping or a county filter.
+- [x] Search v2: phrase boost, duplicate grouping, synonyms, confidence and scope note, held-out evaluation (brief: `docs/briefs/search-v2.md`). Built 2026-12-05; dev hit@5 0.967, holdout hit@5 0.700 (target 0.8 not met, see the activity log).
+- [x] Search: shared-name services from many counties crowd the top results. Grouping by folded name (`variants`, `variant_ids`) done in search v2.
 - [x] Licence of the CNSP data: CNSP states none. Law 179/2022 applies (art. 9(1): reuse is free; art. 11(1): reuse has no conditions). We name the source. Decided 2026-12-05.
+- [ ] Search: two holdout questions still miss at hit@5 ("alocatie copil": "copil"/"copii" share no 5-letter prefix; "certificat de nastere duplicat": the gold service 277 does not say "duplicat"). Decide: add a synonym row "copil" -> "copii" (measured: holdout hit@5 0.8, dev unchanged), or a better stemmer.
+- [ ] Search: "autorizatie de construire" gets `high` confidence: boat services say "autorizatie de constructie" (same 5-letter prefix). A confidence check with 8-letter prefixes catches it but flags 6 more dev questions as `low` (measured, see the activity log).
+- [ ] Owner: review `data/eval/holdout.csv` (10 questions; the builder chose the answers by reading the data; "alocatie copil" is 2498, not `none` as the brief said).
 - [ ] Public MCP endpoint (HTTP, VPS), as Baby INA (`awesome-civetch/ina/deploy`). Needs the owner's yes and the licence.
 
 ## Verified limits

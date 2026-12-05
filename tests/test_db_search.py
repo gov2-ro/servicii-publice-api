@@ -86,6 +86,39 @@ class TestSearch(Base):
         r = search.find_services("pasaport", digitisation_level="La ghișeu", limit=25, conn=self.conn)
         self.assertTrue(r and all(x["digitisation_level"] == "La ghișeu" for x in r))
 
+    def test_phrase_boost_and_synonym_put_id_card_first(self):
+        top = self.top("carte de identitate", 3)
+        self.assertTrue({281, 282} & set(top))
+        self.assertFalse({1289, 1291, 1293} & set(top))  # boat documents
+
+    def test_synonym_adds_alternative(self):
+        self.assertIn(259, self.top("vreau să înmatriculez o mașină second hand"))
+        self.assertNotIn(259, self.top("vreau să înmatriculez o mașină second hand", synonyms=False))
+        self.assertLessEqual(len(search.SYNONYMS), 40)
+
+    def test_group_key_and_grouping(self):
+        self.assertEqual(search.group_key("Autorizatie integrata de mediu Suceava 5"), search.group_key("Autorizatie integrata de mediu - Cluj"))
+        rows = search.find_services("autorizatie de mediu", limit=10, conn=self.conn)
+        keys = [search.group_key(r["name"]) for r in rows]
+        self.assertEqual(len(keys), len(set(keys)))  # one result for each group
+        multi = [r for r in rows if r["variants"] > 1]
+        self.assertTrue(multi)
+        for r in rows:
+            self.assertEqual(r["variant_ids"][0], r["id"])
+            self.assertLessEqual(len(r["variant_ids"]), 10)
+            self.assertLessEqual(len(r["variant_ids"]), r["variants"])
+        flat = search.find_services("autorizatie de mediu", limit=10, conn=self.conn, group=False)
+        self.assertNotIn("variants", flat[0])
+
+    def test_confidence(self):
+        self.assertEqual(search.find_services("cum obtin cetatenia romana", conn=self.conn)[0]["confidence"], "high")
+        self.assertEqual(search.find_services("declaratie de avere", conn=self.conn)[0]["confidence"], "low")  # not in CNSP
+        self.assertEqual(search.find_services("impozit pe clădire și teren", conn=self.conn)[0]["confidence"], "low")  # local service
+        groups = search.query_groups("declaratie de avere", "prefix5")
+        self.assertEqual(search.confidence(groups, {"name": "Declaratie fiscala"}), "low")
+        self.assertEqual(search.confidence(groups, {"name": "Declaratie de avere"}), "high")
+        self.assertEqual(search.confidence([], {"name": "x"}), "low")
+
     def test_empty_query(self):
         self.assertEqual(search.find_services("de la si", conn=self.conn), [])
 
@@ -106,6 +139,16 @@ class TestTools(Base):
         self.assertEqual(r["snapshot_date"], self.src and json.loads((ROOT / "data/meta.json").read_text())["run_date"])
         self.assertIn("serviciipublice.gov.ro", r["source"])
         self.assertLessEqual(len(r["data"]["results"]), 3)
+
+    def test_confidence_and_scope_note(self):
+        low = self.svc.call("find_services", {"query": "declaratie de avere"})["data"]
+        self.assertEqual(low["confidence"], "low")
+        self.assertIn("primărie", low["scope_note"])
+        high = self.svc.call("find_services", {"query": "carte de identitate"})["data"]
+        self.assertEqual(high["confidence"], "high")
+        self.assertNotIn("scope_note", high)
+        self.assertIn("variants", high["results"][0])
+        self.assertIn("primărie", mcp_server.INSTRUCTIONS)
 
     def test_limits_and_errors(self):
         self.assertEqual(self.svc.call("find_services", {"query": "x" * 301})["status"], "error")

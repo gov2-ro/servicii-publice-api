@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import search  # noqa: E402
 
 SERVER_NAME = "cnsp-services"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 SOURCE = "Catalogul Național al Serviciilor Publice (serviciipublice.gov.ro), ADR"
 NOTE = ("Datele sunt orientative; verificați pe site-ul oficial. / The data is for orientation only; check the official site.")
 MAX_QUERY = 300
@@ -31,7 +31,12 @@ INSTRUCTIONS = (
     "RO: Caută servicii publice în catalogul CNSP. Rescrie întrebarea utilizatorului ca cuvinte-cheie în română (fără cuvinte de legătură). "
     "Verifică `detail_available`: dacă este false, serviciul are doar câmpurile din listă. Trimite utilizatorul la `url` oficial al serviciului.\n"
     "EN: Search public services in the CNSP catalogue. Rewrite the user's question as Romanian key words. "
-    "Check `detail_available`: when false, the service has list fields only. Send the user to the official `url` of the service."
+    "Check `detail_available`: when false, the service has list fields only. Send the user to the official `url` of the service.\n"
+    "RO: Verifică `confidence`. Dacă este `low`, răspunsul poate fi greșit; citește `scope_note` și spune utilizatorului. "
+    "Un rezultat cu `variants` > 1 reprezintă mai multe servicii cu același nume (de exemplu, câte unul pe județ); ids în `variant_ids`.\n"
+    "EN: Check `confidence`. When it is `low`, the answer can be wrong; read `scope_note` and tell the user. "
+    "A result with `variants` > 1 stands for several services with the same name (for example one for each county); their ids are in `variant_ids`.\n"
+    + search.SCOPE_NOTE
 )
 
 ANNOTATIONS = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}
@@ -115,14 +120,18 @@ class Service:
     # --- tools ---
     def tool_find_services(self, query, institution_id=None, digitisation_level=None, domain=None, limit=10):
         rows = search.find_services(query, institution_id, digitisation_level, domain, limit, conn=self.conn)
-        keep = ("id", "name", "institution_name", "digitisation_level", "domain", "url", "detail_available", "snippet")
+        keep = ("id", "name", "institution_name", "digitisation_level", "domain", "url", "detail_available", "snippet", "variants", "variant_ids")
         out = []
         for r in rows:
             d = {k: r[k] for k in keep}
             if not d["detail_available"]:
                 d["url_warning"] = URL_WARNING
             out.append(d)
-        return {"count": len(rows), "results": out}
+        conf = rows[0]["confidence"] if rows else "low"
+        res = {"count": len(rows), "confidence": conf, "results": out}
+        if conf == "low":
+            res["scope_note"] = search.SCOPE_NOTE
+        return res
 
     def _chain(self, inst_id):
         chain, seen = [], set()

@@ -15,6 +15,9 @@ from mcp.client.stdio import stdio_client
 SERVER = str(Path(__file__).resolve().parent / "mcp_server.py")
 CALLS = [("find_services", {"query": "cum îmi fac pașaport", "limit": 3}),
          ("find_services", {"query": "autorizație de mediu pentru o fermă", "limit": 3}),
+         ("find_services", {"query": "carte de identitate", "limit": 3}),
+         ("find_services", {"query": "autorizatie de construire", "limit": 3}),
+         ("find_services", {"query": "declaratie de avere", "limit": 3}),
          ("find_institutions", {"query": "agentia nationala fiscala", "limit": 3}),
          ("get_service", {"id": 8}),
          ("get_institution", {"id": 2781}),
@@ -33,8 +36,11 @@ async def main():
                 env = res.structured_content or json.loads(res.content[0].text)
                 print(f"\n{name} {args} -> {env['status']}")
                 data = env.get("data", env)
+                if "confidence" in data:
+                    print("   confidence:", data["confidence"], "| scope_note:", "scope_note" in data)
                 for r in data.get("results", []):
-                    print("  ", r["id"], r["name"][:80], "|", r.get("institution_name") or r.get("parent_name"))
+                    print("  ", r["id"], r["name"][:80], "|", r.get("institution_name") or r.get("parent_name"),
+                          f"(+{r['variants'] - 1} variants)" if r.get("variants", 1) > 1 else "")
                 if "results" not in data:
                     print(json.dumps(data, ensure_ascii=False)[:300])
 
