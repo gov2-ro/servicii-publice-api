@@ -180,6 +180,8 @@ class Service:
         if r is None:
             raise ToolError("No such institution.")
         rec = {k: r[k] for k in ("id", "name", "type", "parent_id", "parent_name", "services_count", "url")}
+        org = self.conn.execute("SELECT org_id, org_name, cif, org_url FROM org_links WHERE cnsp_id = ? AND status = 'linked'", (id,)).fetchone()
+        rec["org_gov2"] = dict(org) if org else None  # org.gov2.ro record, through the ciulei crosswalk; `linked` rows only
         children = [dict(x) for x in self.conn.execute(
             "SELECT id, name, services_count FROM institutions WHERE parent_id = ? AND is_placeholder = 0 ORDER BY name, id", (id,))]
         total = self.conn.execute("SELECT count(*) FROM services WHERE institution_id = ?", (id,)).fetchone()[0]

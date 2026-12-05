@@ -15,7 +15,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-BUILD_VERSION = 1
+BUILD_VERSION = 2
+# The CNSP -> org.gov2.ro crosswalk lives in ciulei (contract: only status `linked` counts). Read it in place; do not copy it here.
+ORG_CROSSWALK = Path(os.environ.get("CNSP_ORG_CROSSWALK", Path.home() / "devbox/gov2/ciulei/data/cnsp-org/crosswalk.csv"))
 
 SCHEMA = """
 CREATE TABLE services (
@@ -35,6 +37,7 @@ CREATE TABLE institutions (
 CREATE TABLE domains (id INTEGER PRIMARY KEY, slug TEXT, name TEXT, services_count INTEGER, description TEXT);
 CREATE TABLE events (kind TEXT NOT NULL, slug TEXT NOT NULL, name TEXT, "group" TEXT, services_count INTEGER);
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE org_links (cnsp_id INTEGER PRIMARY KEY, status TEXT NOT NULL, org_id TEXT, org_name TEXT, cif TEXT, link_tier TEXT, org_url TEXT);
 CREATE VIRTUAL TABLE services_fts USING fts5(
   name, categories, short_description, institution_name, domain, result,
   tokenize = "unicode61 remove_diacritics 2");
@@ -99,7 +102,16 @@ def build(out: Path):
     for kind, fn in (("life", "life_events.csv"), ("business", "business_events.csv")):
         for r in csv_rows(fn):
             db.execute('INSERT INTO events VALUES (?,?,?,?,?)', (kind, r["slug"], r["name"], r["group"], to_int(r["services_count"])))
-    info = {"source": meta["source"], "run_date": meta["run_date"], "build_version": str(BUILD_VERSION)}
+    links = 0
+    if ORG_CROSSWALK.is_file():
+        with ORG_CROSSWALK.open(encoding="utf-8", newline="") as f:
+            rows = [(int(r["cnsp_id"]), r["status"], r["org_id"] or None, r["org_name"] or None, r["cif"] or None, r["link_tier"] or None,
+                     r["org_url"] or None) for r in csv.DictReader(f)]
+        db.executemany("INSERT INTO org_links VALUES (?,?,?,?,?,?,?)", rows)
+        links = sum(1 for r in rows if r[1] == "linked")
+    else:
+        print(f"warning: no org crosswalk at {ORG_CROSSWALK}; org_links stays empty", file=sys.stderr)
+    info = {"source": meta["source"], "run_date": meta["run_date"], "build_version": str(BUILD_VERSION), "org_links_linked": str(links)}
     info.update({f"count_{k}": str(v) for k, v in meta["counts"].items()})
     db.executemany("INSERT INTO meta VALUES (?,?)", sorted(info.items()))
     db.commit()

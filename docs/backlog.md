@@ -10,7 +10,10 @@
 - [x] Export to SQLite for the explorer and the MCP server (brief: `docs/briefs/db-and-mcp.md`). `scripts/build_db.py` builds `data/cnsp.sqlite`, 2026-12-05.
 
 ## Link and extend
-- [~] Crosswalk of `data/institutions.csv` to org.gov2.ro (ciulei request XW-11, 2026-12-05). org.gov2.ro links first (columns `cnsp_ids`, `link_cnsp`),
+- [x] Crosswalk of `data/institutions.csv` to org.gov2.ro (ciulei request XW-11, 2026-12-05). org.gov2.ro links first (columns `cnsp_ids`, `link_cnsp`),
+      Done 2026-12-06: ciulei `data/cnsp-org/crosswalk.csv` (ciulei 3280429, org v0.93.0): linked 317, linked_no_cif 59, unmatched 188, placeholder 4.
+      `build_db.py` reads it in place (`CNSP_ORG_CROSSWALK`) into `org_links`; `get_institution` shows `org_gov2` for `linked` rows only.
+- [ ] Ask ciulei if `linked_no_cif` rows (59, e.g. 2278 Ministerul Tineretului si Sportului) may count as links. Ministry 2271 (Muncii) is unmatched; reported to ciulei.
       then ciulei writes `data/cnsp-org/crosswalk.csv`. ciulei measured on org v0.87.0: 340 rows match one record, 35 several, 193 none.
 - [x] Request sent to the org.gov2.ro session (institutii-publice-3a) by servpub1, 2026-12-05. Wait for its `cnsp_ids` / `link_cnsp` columns.
       Accepted (owner approved): org brief `docs/briefs/anaf-relink-and-cnsp.md` (tag v0.92.0). Links to ANAF records only; unlinked rows go to their review queue. They report the version and counts after publish.
