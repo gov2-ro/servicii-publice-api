@@ -1,0 +1,1821 @@
+{
+  "entity_id": "bnp.ici.ro",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "bnp.ici.ro",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://bnp.ici.ro/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://bnp.ici.ro/",
+      "rooted": true,
+      "signals": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "activity.latest": {
+          "state": "found",
+          "value": "2025-09-23",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            504
+          ],
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "value": "sitemap.latest",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            504
+          ],
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "value": {
+            "height": 64,
+            "path": "bnp_ici_ro/26/icon.webp",
+            "source_url": "https://bnp.ici.ro/webp/logo-ici.webp",
+            "width": 64
+          },
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            657
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/webp/logo-ici.webp"
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "193.230.3.32"
+          ],
+          "observed_at": "2026-12-05T23:45:27Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:45:27Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:47Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            508,
+            517,
+            526,
+            531,
+            540,
+            545,
+            553,
+            559
+          ],
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:47Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            508,
+            517,
+            526,
+            531,
+            540,
+            545,
+            553,
+            559
+          ],
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:13Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            637
+          ],
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:13Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            637
+          ],
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "value": 1116,
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "http.final_url": {
+          "state": "found",
+          "value": "https://bnp.ici.ro/",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "ok",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "http.server": {
+          "state": "found",
+          "value": "nginx",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "http.status": {
+          "state": "found",
+          "value": 200,
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            591
+          ],
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            573
+          ],
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            567
+          ],
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "value": "en",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "value": "Biblioteca Națională de Programe",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "value": 314,
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "value": {
+            "contact": "https://bnp.ici.ro/contact",
+            "cookies": "https://bnp.ici.ro/cookie-policy",
+            "privacy": "https://bnp.ici.ro/gdpr-policy",
+            "terms": "https://bnp.ici.ro/terms-and-conditions"
+          },
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "pages@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            494
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/robots.txt"
+        },
+        "robots.disallow_all": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            494
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/robots.txt"
+        },
+        "robots.present": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            494
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/robots.txt"
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            494
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/robots.txt"
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            579,
+            585
+          ],
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            579,
+            585
+          ],
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "found",
+          "value": "2025-09-23",
+          "observed_at": "2026-12-05T23:45:30Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            504
+          ],
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "found",
+          "value": 23,
+          "observed_at": "2026-12-05T23:45:30Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            504
+          ],
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "found",
+          "value": [
+            "https://bnp.ici.ro/sitemap.xml"
+          ],
+          "observed_at": "2026-12-05T23:45:30Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            504
+          ],
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/"
+        },
+        "status": {
+          "state": "found",
+          "value": "active",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "value": [
+            {
+              "category": "server",
+              "evidence": [
+                "header server"
+              ],
+              "name": "Nginx"
+            }
+          ],
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            498
+          ],
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "SSL2BUY EMEA LLC",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-05-05",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:16Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            644
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:16Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            644
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:16Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            644
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 162,
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            651,
+            656
+          ],
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            598
+          ],
+          "capture": [],
+          "evidence_url": "https://bnp.ici.ro/wp-json/"
+        }
+      },
+      "site_rules": {
+        "summary": {
+          "ai_training_reserved": null,
+          "captured_against_robots": false,
+          "consent_manager": null,
+          "has_cookie_policy": true,
+          "has_privacy": true,
+          "has_terms": true,
+          "noai": null,
+          "own_agent_allowed": null,
+          "robots_disallow_all": null,
+          "tdm_reserved": null,
+          "terms_forbid_automated": null,
+          "terms_forbid_tdm": null
+        },
+        "signals": {
+          "legal.clauses": {
+            "state": "found",
+            "value": [
+              {
+                "clause": "reproduction",
+                "lang": "ro",
+                "page": "terms",
+                "quote": "Este interzisă copierea, modificarea, afișarea, distribuirea, transmiterea, publicarea, comercializarea, licențierea, crearea unor materiale derivate sau utilizarea conținutului site-ului în orice scop fără acordul scris din partea ICI București."
+              }
+            ],
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              616,
+              619,
+              623
+            ],
+            "capture": []
+          },
+          "legal.cookies": {
+            "state": "found",
+            "value": {
+              "chars": 5873,
+              "lang": "en",
+              "response_id": 623,
+              "sha256": "e0674901195778fc1d3d3eed723ef89219ba450ed770b736345e262722a303db",
+              "status": 200,
+              "url": "https://bnp.ici.ro/cookie-policy"
+            },
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              623
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/cookie-policy"
+          },
+          "legal.imprint": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.privacy": {
+            "state": "found",
+            "value": {
+              "chars": 15032,
+              "lang": "en",
+              "response_id": 619,
+              "sha256": "a0f960f2f52ffa82940c31810a6ef86f9104ad397d2b51b881f33b7aacf28e65",
+              "status": 200,
+              "url": "https://bnp.ici.ro/gdpr-policy"
+            },
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              619
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/gdpr-policy"
+          },
+          "legal.terms": {
+            "state": "found",
+            "value": {
+              "chars": 8183,
+              "lang": "en",
+              "response_id": 616,
+              "sha256": "98eecfb2c7610789b3c03a96c67a9fceb83cd494e3202ffe4bd4449b78b8a00c",
+              "status": 200,
+              "url": "https://bnp.ici.ro/terms-and-conditions"
+            },
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              616
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/terms-and-conditions"
+          },
+          "privacy.consent": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "privacy.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "privacy.trackers": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:07Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "rules.ai_txt": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:04Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              611
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/ai.txt"
+          },
+          "rules.content_usage_header": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:04Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "rules.copyright": {
+            "state": "found",
+            "value": "Copyright ICI Bucharest. All Rights Reserved",
+            "observed_at": "2026-12-05T23:46:04Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "rules.license": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:04Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "rules.meta_robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:04Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/"
+          },
+          "rules.robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:45:59Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              494
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/robots.txt"
+          },
+          "rules.robots_ai": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:45:59Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              494
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/robots.txt"
+          },
+          "rules.tdmrep": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:46:04Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              498,
+              604
+            ],
+            "capture": [],
+            "evidence_url": "https://bnp.ici.ro/.well-known/tdmrep.json"
+          }
+        }
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": false
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:27Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:27Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:13Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:13Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.final_url": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.server": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:04Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:04Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:04Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:04Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:04Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:04Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:07Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:29Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:16Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:16Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:46:16Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:46:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:45:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {
+        "icon": "bnp_ici_ro/26/icon.webp"
+      }
+    }
+  ],
+  "note": "Clause matches are hints for a person to read. They are not legal advice."
+}

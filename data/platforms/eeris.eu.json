@@ -1,0 +1,1775 @@
+{
+  "entity_id": "eeris.eu",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "eeris.eu",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://eeris.eu/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://eeris.eu/",
+      "rooted": true,
+      "signals": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "activity.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:51Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:51Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            1335,
+            1337
+          ],
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "84.247.22.108"
+          ],
+          "observed_at": "2026-12-05T23:49:09Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:49:09Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:22Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1213,
+            1218,
+            1227,
+            1234,
+            1239,
+            1244,
+            1249,
+            1255
+          ],
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:22Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1213,
+            1218,
+            1227,
+            1234,
+            1239,
+            1244,
+            1249,
+            1255
+          ],
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:44Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1321
+          ],
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:44Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1321
+          ],
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "value": 1347,
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "http.final_url": {
+          "state": "found",
+          "value": "https://eeris.eu/",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "ok",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "http.server": {
+          "state": "found",
+          "value": "nginx/1.20.1",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "http.status": {
+          "state": "found",
+          "value": 200,
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1282
+          ],
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1266
+          ],
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1261
+          ],
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.lang": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "found",
+          "value": "EERIS",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "value": "EERIS: Home",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "value": 195,
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "value": {
+            "about": "https://eeris.eu/?we=module.org.erris.app.aboutUs&wtok=96b77de56525248b84a0bfd901536639e7b2f3a6&wtkps=VY7BDcIwDEV3yQAlsZM6NRdGQGKCKHGgoqWoAXpA7E5aTtxsv++nH9jxuzCwOhS1L2w1K4AcgEwgJG1aLdliBp+73CXAmLBzJAIxr/n18aX2PUNdHKvlcR02EVYSUbuWsBNvnLFeozhnPAUTJVVbu+YMsUrpfjuedhYIAC3pH6hN/i/VuMg2GFbjlJ6DNNN8bmSe+9JcprHCzxc=&wchk=03a00445938375a2530ae199cdc1f6e17cf2e89b",
+            "contact": "https://eeris.eu/?we=module.org.erris.app.contact&wtok=96b77de56525248b84a0bfd901536639e7b2f3a6&wtkps=VY7BDcIwDEV3yQAlsZM6NRdGQGKCKHGgoqWoAXpA7E5aTtxsv++nH9jxuzCwOhS1L2w1K4AcgEwgJG1aLdliBp+73CXAmLBzJAIxr/n18aX2PUNdHKvlcR02EVYSUbuWsBNvnLFeozhnPAUTJVVbu+YMsUrpfjuedhYIAC3pH6hN/i/VuMg2GFbjlJ6DNNN8bmSe+9JcprHCzxc=&wchk=1400293b57bc83e1909e2ccd5800f2e3a7f3a684",
+            "terms": "https://eeris.eu/?we=module.org.erris.app.termsAndConditions&wtok=96b77de56525248b84a0bfd901536639e7b2f3a6&wtkps=VY7BDcIwDEV3yQAlsZM6NRdGQGKCKHGgoqWoAXpA7E5aTtxsv++nH9jxuzCwOhS1L2w1K4AcgEwgJG1aLdliBp+73CXAmLBzJAIxr/n18aX2PUNdHKvlcR02EVYSUbuWsBNvnLFeozhnPAUTJVVbu+YMsUrpfjuedhYIAC3pH6hN/i/VuMg2GFbjlJ6DNNN8bmSe+9JcprHCzxc=&wchk=ca9aee454f0f94a43932eb5f71706a1f94214938"
+          },
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "pages@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1201
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/robots.txt"
+        },
+        "robots.disallow_all": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1201
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/robots.txt"
+        },
+        "robots.present": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1201
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/robots.txt"
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1201
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/robots.txt"
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            1271,
+            1276
+          ],
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1271,
+            1276
+          ],
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:12Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1210
+          ],
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:12Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1210
+          ],
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:12Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1210
+          ],
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/"
+        },
+        "status": {
+          "state": "found",
+          "value": "active",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "value": [
+            {
+              "category": "server",
+              "evidence": [
+                "header server"
+              ],
+              "name": "Nginx"
+            }
+          ],
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1205
+          ],
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "Let's Encrypt",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-01-29",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:45Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1323
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:45Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1323
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:45Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1323
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 1,
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1327,
+            1334
+          ],
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1288
+          ],
+          "capture": [],
+          "evidence_url": "https://eeris.eu/wp-json/"
+        }
+      },
+      "site_rules": {
+        "summary": {
+          "ai_training_reserved": null,
+          "captured_against_robots": false,
+          "consent_manager": null,
+          "has_cookie_policy": false,
+          "has_privacy": false,
+          "has_terms": true,
+          "noai": null,
+          "own_agent_allowed": null,
+          "robots_disallow_all": null,
+          "tdm_reserved": null,
+          "terms_forbid_automated": null,
+          "terms_forbid_tdm": null
+        },
+        "signals": {
+          "legal.clauses": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1303
+            ],
+            "capture": []
+          },
+          "legal.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.imprint": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.privacy": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.terms": {
+            "state": "found",
+            "value": {
+              "chars": 4831,
+              "lang": null,
+              "response_id": 1303,
+              "sha256": "a30093ab2d78ad3b51fbd02757a922ecdd424c387c909c7a5d198993a1f800cb",
+              "status": 200,
+              "url": "https://eeris.eu/?we=module.org.erris.app.termsAndConditions&wtok=96b77de56525248b84a0bfd901536639e7b2f3a6&wtkps=VY7BDcIwDEV3yQAlsZM6NRdGQGKCKHGgoqWoAXpA7E5aTtxsv++nH9jxuzCwOhS1L2w1K4AcgEwgJG1aLdliBp+73CXAmLBzJAIxr/n18aX2PUNdHKvlcR02EVYSUbuWsBNvnLFeozhnPAUTJVVbu+YMsUrpfjuedhYIAC3pH6hN/i/VuMg2GFbjlJ6DNNN8bmSe+9JcprHCzxc=&wchk=ca9aee454f0f94a43932eb5f71706a1f94214938"
+            },
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1303
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/?we=module.org.erris.app.termsAndConditions&wtok=96b77de56525248b84a0bfd901536639e7b2f3a6&wtkps=VY7BDcIwDEV3yQAlsZM6NRdGQGKCKHGgoqWoAXpA7E5aTtxsv++nH9jxuzCwOhS1L2w1K4AcgEwgJG1aLdliBp+73CXAmLBzJAIxr/n18aX2PUNdHKvlcR02EVYSUbuWsBNvnLFeozhnPAUTJVVbu+YMsUrpfjuedhYIAC3pH6hN/i/VuMg2GFbjlJ6DNNN8bmSe+9JcprHCzxc=&wchk=ca9aee454f0f94a43932eb5f71706a1f94214938"
+          },
+          "privacy.consent": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "privacy.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "privacy.trackers": {
+            "state": "found",
+            "value": [
+              {
+                "category": "tag-manager",
+                "evidence": "iframe: https://www.googletagmanager.com/ns.html",
+                "name": "Google Tag Manager"
+              }
+            ],
+            "observed_at": "2026-12-05T23:49:35Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "rules.ai_txt": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:33Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1298
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/ai.txt"
+          },
+          "rules.content_usage_header": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:33Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "rules.copyright": {
+            "state": "found",
+            "value": "© 2026 UEFISCDI Loading Infrastructure [T: 0.2257, O: 44] Notification! EERTIS has replaced eeris. From now on, all updates and account activities will be on EERTIS . However, you can still migrate yo",
+            "observed_at": "2026-12-05T23:49:33Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "rules.license": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:33Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "rules.meta_robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:33Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/"
+          },
+          "rules.robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:30Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              1201
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/robots.txt"
+          },
+          "rules.robots_ai": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:30Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              1201
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/robots.txt"
+          },
+          "rules.tdmrep": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:33Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1205,
+              1294
+            ],
+            "capture": [],
+            "evidence_url": "https://eeris.eu/.well-known/tdmrep.json"
+          }
+        }
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": false
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:51Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:51Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:51Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:51Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:09Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:09Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:22Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:22Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:44Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:44Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.final_url": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.server": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:33Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:33Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:33Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:33Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:33Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:33Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:12Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:12Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:12Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:11Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:45Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:45Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:45Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {}
+    }
+  ]
+}

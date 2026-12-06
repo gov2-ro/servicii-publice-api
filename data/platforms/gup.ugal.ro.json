@@ -1,0 +1,1753 @@
+{
+  "entity_id": "gup.ugal.ro",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "gup.ugal.ro",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://gup.ugal.ro/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://gup.ugal.ro/",
+      "rooted": true,
+      "signals": {
+        "activity.last_modified": {
+          "state": "found",
+          "value": "2026-11-23",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "activity.latest": {
+          "state": "found",
+          "value": "2026-11-23",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "value": "activity.last_modified",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:49Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:49Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            1550,
+            1553
+          ],
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "193.231.148.230"
+          ],
+          "observed_at": "2026-12-05T23:50:23Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:50:23Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:34Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1462,
+            1465,
+            1470,
+            1475,
+            1482,
+            1486,
+            1491,
+            1495
+          ],
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:34Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1462,
+            1465,
+            1470,
+            1475,
+            1482,
+            1486,
+            1491,
+            1495
+          ],
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1547
+          ],
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1547
+          ],
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "value": 1092,
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "http.final_url": {
+          "state": "found",
+          "value": "https://gup.ugal.ro/",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "ok",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "http.server": {
+          "state": "found",
+          "value": "Apache",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "http.status": {
+          "state": "found",
+          "value": 200,
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1518
+          ],
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1505
+          ],
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1499
+          ],
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "found",
+          "value": 2026,
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "value": "en",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "value": "gup.ugal.ro — Domain welcome page for",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "value": 99,
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "pages": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "pages@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1447
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/robots.txt"
+        },
+        "robots.disallow_all": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1447
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/robots.txt"
+        },
+        "robots.present": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1447
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/robots.txt"
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1447
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/robots.txt"
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            1509,
+            1513
+          ],
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1509,
+            1513
+          ],
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:25Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1457
+          ],
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:25Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1457
+          ],
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:25Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1457
+          ],
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/"
+        },
+        "status": {
+          "state": "found",
+          "value": "active",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "value": [
+            {
+              "category": "server",
+              "evidence": [
+                "header server"
+              ],
+              "name": "Apache"
+            }
+          ],
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1450
+          ],
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "Let's Encrypt",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-01-02",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1549
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1549
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1549
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 91,
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            636,
+            640
+          ],
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1525
+          ],
+          "capture": [],
+          "evidence_url": "https://gup.ugal.ro/wp-json/"
+        }
+      },
+      "site_rules": {
+        "summary": {
+          "ai_training_reserved": null,
+          "captured_against_robots": false,
+          "consent_manager": null,
+          "has_cookie_policy": false,
+          "has_privacy": false,
+          "has_terms": false,
+          "noai": null,
+          "own_agent_allowed": null,
+          "robots_disallow_all": null,
+          "tdm_reserved": null,
+          "terms_forbid_automated": null,
+          "terms_forbid_tdm": null
+        },
+        "signals": {
+          "legal.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.imprint": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.privacy": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.terms": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "privacy.consent": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "privacy.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "privacy.trackers": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "rules.ai_txt": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1534
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/ai.txt"
+          },
+          "rules.content_usage_header": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "rules.copyright": {
+            "state": "found",
+            "value": "© 2005–2026 Resources Documentation Download Forum Support Shop About Company Contact This page is not delivered by Virtualmin. For questions about your account or a disabled site, please contact your",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "rules.license": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "rules.meta_robots": {
+            "state": "found",
+            "value": [
+              "noindex",
+              "follow"
+            ],
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/"
+          },
+          "rules.robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:41Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              1447
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/robots.txt"
+          },
+          "rules.robots_ai": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:41Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              1447
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/robots.txt"
+          },
+          "rules.tdmrep": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:50:43Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1450,
+              1529
+            ],
+            "capture": [],
+            "evidence_url": "https://gup.ugal.ro/.well-known/tdmrep.json"
+          }
+        }
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": false
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:49Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:49Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:23Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:23Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.final_url": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.server": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": "no legal page",
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:25Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:25Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:25Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:43Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:24Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:41Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {}
+    }
+  ]
+}

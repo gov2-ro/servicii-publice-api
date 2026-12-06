@@ -39,6 +39,7 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - `check <url>` says if a host is known (no network). `add <url>` adds a `manual` row. `profile <host>` runs Periplus and writes `data/platforms/<host>.json`.
 - In a Claude Code session, `/platform <url>` runs check, add and profile, and gives a summary.
 - Periplus reads its contact from its own `periplus.toml`. Brief: `docs/briefs/platforms.md`.
+- Now 110 hosts (93 `cnsp`, 17 `manual`), all profiled: 78 active, 11 no-dns, 9 blocked, 9 offline, 2 moved, 1 unknown. See `docs/platforms-summary.md`.
 
 ## Data source and reuse
 

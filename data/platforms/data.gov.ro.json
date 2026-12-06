@@ -1,0 +1,1966 @@
+{
+  "entity_id": "data.gov.ro",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "data.gov.ro",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://data.gov.ro/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://data.gov.ro/",
+      "rooted": true,
+      "signals": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "activity.latest": {
+          "state": "found",
+          "value": "2017-05-20",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2760,
+            2761,
+            2762,
+            2763,
+            2764
+          ],
+          "capture": [],
+          "evidence_url": "https://github.com/govro/datagovro"
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "value": "github.stats.last_commit",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2760,
+            2761,
+            2762,
+            2763,
+            2764
+          ],
+          "capture": [],
+          "evidence_url": "https://github.com/govro/datagovro"
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-06T00:00:42Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "value": {
+            "height": 64,
+            "path": "data_gov_ro/40/icon.webp",
+            "source_url": "https://data.gov.ro/base/images/ckan.ico",
+            "width": 64
+          },
+          "observed_at": "2026-12-06T00:00:42Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            2766,
+            2767,
+            2771
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/base/images/ckan.ico"
+        },
+        "code_links": {
+          "state": "found",
+          "value": [
+            "https://github.com/govro"
+          ],
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "85.120.75.35"
+          ],
+          "observed_at": "2026-12-05T23:47:34Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:47:34Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "github.repo": {
+          "state": "found",
+          "value": "govro/datagovro",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2760,
+            2761,
+            2762,
+            2763,
+            2764
+          ],
+          "capture": [],
+          "evidence_url": "https://github.com/govro/datagovro"
+        },
+        "github.stats": {
+          "state": "found",
+          "value": {
+            "archived": false,
+            "commits": 154,
+            "contributors": 3,
+            "created": "2015-04-23",
+            "forks": 4,
+            "language": "Shell",
+            "last_commit": "2017-05-20",
+            "license": null,
+            "open_issues": 9,
+            "stars": 20
+          },
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2760,
+            2761,
+            2762,
+            2763,
+            2764
+          ],
+          "capture": [],
+          "evidence_url": "https://github.com/govro/datagovro"
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "value": 1548,
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "http.final_url": {
+          "state": "found",
+          "value": "https://data.gov.ro/",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "ok",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "http.server": {
+          "state": "found",
+          "value": "nginx",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "http.status": {
+          "state": "found",
+          "value": 200,
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.generator": {
+          "state": "found",
+          "value": "ckan 2.8.3",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "value": "ro",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "value": "Bine ai venit - data.gov.ro",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "value": 382,
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "value": {
+            "about": "https://data.gov.ro/about",
+            "contact": "https://data.gov.ro/contact",
+            "cookies": "https://data.gov.ro/cookie.html",
+            "terms": "https://data.gov.ro/termeni.html"
+          },
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "check": "pages@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            943
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/robots.txt"
+        },
+        "robots.disallow_all": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            943
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/robots.txt"
+        },
+        "robots.present": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            943
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/robots.txt"
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            943
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/robots.txt"
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": [],
+          "evidence_url": "https://data.gov.ro/"
+        },
+        "status": {
+          "state": "found",
+          "value": "active",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "value": [
+            {
+              "category": "server",
+              "evidence": [
+                "header server"
+              ],
+              "name": "Nginx"
+            }
+          ],
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            947
+          ],
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "DigiCert Inc",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-04-21",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2765
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "found",
+          "value": "Q97098010",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2765
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "found",
+          "value": "Data.Gov.Ro",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            2765
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 688,
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            114,
+            121
+          ],
+          "capture": []
+        }
+      },
+      "site_rules": {
+        "summary": {
+          "ai_training_reserved": null,
+          "captured_against_robots": false,
+          "consent_manager": null,
+          "has_cookie_policy": true,
+          "has_privacy": false,
+          "has_terms": true,
+          "noai": null,
+          "own_agent_allowed": true,
+          "robots_disallow_all": false,
+          "tdm_reserved": null,
+          "terms_forbid_automated": null,
+          "terms_forbid_tdm": null
+        },
+        "evidence": {
+          "own_agent_allowed": [
+            {
+              "agent": "*",
+              "directive": "Disallow: /dataset/rate/",
+              "excerpt": "Disallow: /dataset/rate/",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/dataset/rate/",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /revision/",
+              "excerpt": "Disallow: /revision/",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/revision/",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /dataset/*/history",
+              "excerpt": "Disallow: /dataset/*/history",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/dataset/*/history",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /api/",
+              "excerpt": "Disallow: /api/",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/api/",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            }
+          ],
+          "robots_disallow_all": [
+            {
+              "agent": "*",
+              "directive": "Disallow: /dataset/rate/",
+              "excerpt": "Disallow: /dataset/rate/",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/dataset/rate/",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /revision/",
+              "excerpt": "Disallow: /revision/",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/revision/",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /dataset/*/history",
+              "excerpt": "Disallow: /dataset/*/history",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/dataset/*/history",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /api/",
+              "excerpt": "Disallow: /api/",
+              "kind": "directive",
+              "response_id": 943,
+              "scope": "/api/",
+              "source": "robots.txt",
+              "url": "https://data.gov.ro/robots.txt"
+            }
+          ]
+        },
+        "signals": {
+          "legal.clauses": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              2758,
+              2759
+            ],
+            "capture": []
+          },
+          "legal.cookies": {
+            "state": "found",
+            "value": {
+              "chars": 6268,
+              "lang": "ro",
+              "response_id": 2759,
+              "sha256": "e6684d02f4a31f85a99bcc91b851763088c154e63661668e63c4f40e890bf4c1",
+              "status": 200,
+              "url": "https://data.gov.ro/cookie.html"
+            },
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              2759
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/cookie.html"
+          },
+          "legal.imprint": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.privacy": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.terms": {
+            "state": "found",
+            "value": {
+              "chars": 1982,
+              "lang": "ro",
+              "response_id": 2758,
+              "sha256": "9f9877a4edc2e76da4c713f2791face45030940ff62d51b2828b351159e62509",
+              "status": 200,
+              "url": "https://data.gov.ro/termeni.html"
+            },
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              2758
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/termeni.html"
+          },
+          "privacy.consent": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "privacy.cookies": {
+            "state": "found",
+            "value": [
+              {
+                "domain": "data.gov.ro",
+                "first_party": true,
+                "http_only": false,
+                "max_age_s": null,
+                "name": "ckan",
+                "path": "/",
+                "same_site": null,
+                "secure": false
+              }
+            ],
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "privacy.trackers": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:40Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "rules.content_usage_header": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:38Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "rules.copyright": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:38Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "rules.license": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:38Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "rules.meta_robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:59:38Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              947
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/"
+          },
+          "rules.robots": {
+            "state": "found",
+            "value": {
+              "content_signals": {},
+              "groups": [
+                {
+                  "agents": [
+                    "*"
+                  ],
+                  "allow": [],
+                  "content_usage": [],
+                  "crawl_delay": 10.0,
+                  "disallow": [
+                    "/dataset/rate/",
+                    "/revision/",
+                    "/dataset/*/history",
+                    "/api/"
+                  ]
+                }
+              ]
+            },
+            "observed_at": "2026-12-05T23:58:14Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              943
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/robots.txt"
+          },
+          "rules.robots_ai": {
+            "state": "found",
+            "value": {
+              "*": "partial",
+              "AGI Agent": "partial",
+              "AI2Bot": "partial",
+              "AI2Bot-DeepResearchEval": "partial",
+              "AIWebIndex": "partial",
+              "AddSearchBot": "partial",
+              "AgentDataBot": "partial",
+              "AgentTimes": "partial",
+              "Ai2Bot-Dolma": "partial",
+              "AmazonBuyForMe": "partial",
+              "Amazonbot": "partial",
+              "Amzn-SearchBot": "partial",
+              "Amzn-User": "partial",
+              "Andibot": "partial",
+              "Anomura": "partial",
+              "ApifyBot": "partial",
+              "ApifyWebsiteContentCrawler": "partial",
+              "Applebot": "partial",
+              "Applebot-Extended": "partial",
+              "Aranet-SearchBot": "partial",
+              "Awario": "partial",
+              "AzureAI-SearchBot": "partial",
+              "BixelBot": "partial",
+              "Bravebot": "partial",
+              "Brightbot": "partial",
+              "Brightbot 1.0": "partial",
+              "BuddyBot": "partial",
+              "Bytespider": "partial",
+              "CCBot": "partial",
+              "CartAI Agentic Commerce": "partial",
+              "Channel3Bot": "partial",
+              "ChatGLM-Spider": "partial",
+              "ChatGPT Agent": "partial",
+              "ChatGPT-User": "partial",
+              "Claude-Agent": "partial",
+              "Claude-Code": "partial",
+              "Claude-SearchBot": "partial",
+              "Claude-User": "partial",
+              "Claude-Web": "partial",
+              "ClaudeBot": "partial",
+              "CledaraBot": "partial",
+              "CloudVertexBot": "partial",
+              "Cloudflare-AutoRAG": "partial",
+              "CloudflareBrowserRenderingCrawler": "partial",
+              "Code": "partial",
+              "Codex": "partial",
+              "Cotoyogi": "partial",
+              "CragCrawler": "partial",
+              "Crawl4AI": "partial",
+              "Crawlspace": "partial",
+              "Cursor": "partial",
+              "Datenbank Crawler": "partial",
+              "DeepSeekBot": "partial",
+              "Devin": "partial",
+              "Diffbot": "partial",
+              "Diffbot-User": "partial",
+              "Dot": "partial",
+              "DoubaoBot": "partial",
+              "DuckAssistBot": "partial",
+              "ERNIEBot": "partial",
+              "Echobot Bot": "partial",
+              "EchoboxBot": "partial",
+              "ElevenlabsBot": "partial",
+              "ElevenlabsCrawler": "partial",
+              "ExaBot": "partial",
+              "ExaSearchBot": "partial",
+              "ExaUser": "partial",
+              "FacebookBot": "partial",
+              "Factset_spyderbot": "partial",
+              "FirecrawlAgent": "partial",
+              "FriendlyCrawler": "partial",
+              "GPTBot": "partial",
+              "GeistHaus-PageFetcher": "partial",
+              "Gemini-Deep-Research": "partial",
+              "GeneralRetrievalBot": "partial",
+              "Google-Agent": "partial",
+              "Google-CloudVertexBot": "partial",
+              "Google-Extended": "partial",
+              "Google-Firebase": "partial",
+              "Google-Gemini-CLI": "partial",
+              "Google-GeminiNotebook": "partial",
+              "Google-NotebookLM": "partial",
+              "GoogleAgent-Mariner": "partial",
+              "GoogleAgent-URLContext": "partial",
+              "GoogleOther": "partial",
+              "GoogleOther-Image": "partial",
+              "GoogleOther-Video": "partial",
+              "Grok Bot": "partial",
+              "GrokAppAndroid": "partial",
+              "GrokBot": "partial",
+              "Haiku-SearchBot": "partial",
+              "HarkBot": "partial",
+              "HatchFeed": "partial",
+              "HenkBot": "partial",
+              "Hunyuan": "partial",
+              "ICC-Crawler": "partial",
+              "ISSCyberRiskCrawler": "partial",
+              "ImagesiftBot": "partial",
+              "Instinct": "partial",
+              "Kangaroo Bot": "partial",
+              "KeenableBot": "partial",
+              "Kimi-Agent": "partial",
+              "Kimi-SearchBot": "partial",
+              "Kimi-User": "partial",
+              "KimiBot": "partial",
+              "KlaviyoAIBot": "partial",
+              "KunatoCrawler": "partial",
+              "LAIONDownloader": "partial",
+              "LCC": "partial",
+              "Lightpanda": "partial",
+              "Liner-User": "partial",
+              "LinerBot": "partial",
+              "Linguee Bot": "partial",
+              "LinkupBot": "partial",
+              "Manus-User": "partial",
+              "Meta-ExternalAgent": "partial",
+              "Meta-ExternalFetcher": "partial",
+              "MiniMaxAgent": "partial",
+              "MistralAI-Index": "partial",
+              "MistralAI-Training": "partial",
+              "MistralAI-User": "partial",
+              "MistralAI-User/1.0": "partial",
+              "MoonshotBot": "partial",
+              "Mozilla-Tabstack": "partial",
+              "Muse": "partial",
+              "MyCentralAIScraperBot": "partial",
+              "NagetBot": "partial",
+              "NotebookLM": "partial",
+              "NovaAct": "partial",
+              "OAI-AdsBot": "partial",
+              "OAI-SearchBot": "partial",
+              "OpenAI": "partial",
+              "Operator": "partial",
+              "PanguBot": "partial",
+              "Panscient": "partial",
+              "Payhawk Invoice Fetching Agent": "partial",
+              "Perplexity-User": "partial",
+              "PerplexityBot": "partial",
+              "PetalBot": "partial",
+              "PhindBot": "partial",
+              "Poggio-Citations": "partial",
+              "Poseidon Research Crawler": "partial",
+              "QualifiedBot": "partial",
+              "Querit-SearchBot": "partial",
+              "QueritBot": "partial",
+              "QuillBot": "partial",
+              "QwenBot": "partial",
+              "Reflectionbot": "partial",
+              "SBIntuitionsBot": "partial",
+              "Scrapy": "partial",
+              "ScryBot": "partial",
+              "SemrushBot-OCOB": "partial",
+              "SemrushBot-SWA": "partial",
+              "Shap-User": "partial",
+              "ShapBot": "partial",
+              "Sidetrade indexer bot": "partial",
+              "Spider": "partial",
+              "TavilyBot": "partial",
+              "Terra Cotta": "partial",
+              "TerraCotta": "partial",
+              "Thinkbot": "partial",
+              "TikTokSpider": "partial",
+              "Timpibot": "partial",
+              "TongyiBot": "partial",
+              "Trae": "partial",
+              "TwinAgent": "partial",
+              "UseAI": "partial",
+              "VelenPublicWebCrawler": "partial",
+              "WARDBot": "partial",
+              "WRTNBot": "partial",
+              "Webzio-Extended": "partial",
+              "YaK": "partial",
+              "YandexAdditional": "partial",
+              "YandexAdditionalBot": "partial",
+              "YiBot": "partial",
+              "YiyanBot": "partial",
+              "YouBot": "partial",
+              "ZanistaBot": "partial",
+              "aiHitBot": "partial",
+              "amazon-QBusiness": "partial",
+              "amazon-kendra": "partial",
+              "anthropic-ai": "partial",
+              "atlassian-bot": "partial",
+              "bedrockbot": "partial",
+              "bigsur.ai": "partial",
+              "cohere-ai": "partial",
+              "cohere-training-data-crawler": "partial",
+              "facebookexternalhit": "partial",
+              "iAskBot": "partial",
+              "iaskspider": "partial",
+              "iaskspider/2.0": "partial",
+              "imageSpider": "partial",
+              "img2dataset": "partial",
+              "kagi-fetcher": "partial",
+              "laion-huggingface-processor": "partial",
+              "meta-externalagent": "partial",
+              "meta-externalfetcher": "partial",
+              "meta-webindexer": "partial",
+              "nbot": "partial",
+              "netEstate Imprint Crawler": "partial",
+              "newsai": "partial",
+              "omgili": "partial",
+              "omgilibot": "partial",
+              "opencode": "partial",
+              "panscient.com": "partial",
+              "periplus": "partial",
+              "qodercli": "partial",
+              "quillbot.com": "partial",
+              "webzio-extended": "partial",
+              "wpbot": "partial",
+              "xAI-Grok": "partial"
+            },
+            "observed_at": "2026-12-05T23:58:14Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              943
+            ],
+            "capture": [],
+            "evidence_url": "https://data.gov.ro/robots.txt"
+          }
+        }
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": false
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": "wp.rest unknown",
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-06T00:00:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "observed_at": "2026-12-06T00:00:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-06T00:00:42Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-06T00:00:42Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:53:59Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:53:59Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.final_url": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.redirects": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.server": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "humans_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": null,
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:38Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:38Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:48:18Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:48:18Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:48:18Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:40Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:47:36Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:59:47Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:58:14Z",
+          "run_id": 2,
+          "error": "timeout: ReadTimeout: The read operation timed out",
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {
+        "icon": "data_gov_ro/40/icon.webp"
+      }
+    }
+  ]
+}

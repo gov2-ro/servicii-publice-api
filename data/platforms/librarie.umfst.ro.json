@@ -1,0 +1,877 @@
+{
+  "entity_id": "librarie.umfst.ro",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "librarie.umfst.ro",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://librarie.umfst.ro/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://librarie.umfst.ro/",
+      "rooted": true,
+      "signals": {
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "85.121.32.79"
+          ],
+          "observed_at": "2026-12-05T23:51:38Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:51:38Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "robots",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": false,
+          "response_ids": [
+            1730
+          ],
+          "capture": [
+            "against_robots"
+          ],
+          "evidence_url": "https://librarie.umfst.ro/"
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "Hellenic Academic and Research Institutions CA",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-05-31",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1736
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1736
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1736
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 15,
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1119,
+            1123
+          ],
+          "capture": []
+        }
+      },
+      "site_rules": {
+        "signals": {}
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": true
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "no date; unknown: feed.latest, sitemap.latest, activity.wp_latest, activity.last_modified, github.stats.last_commit",
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "no date; unknown: feed.latest, sitemap.latest, activity.wp_latest, activity.last_modified, github.stats.last_commit",
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "robots: robots.txt disallows / for periplus",
+          "check": "home@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "http.final_url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "robots: robots.txt disallows / for periplus",
+          "check": "home@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "http.redirects": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "robots: robots.txt disallows / for periplus",
+          "check": "home@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "http.server": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "robots: robots.txt disallows / for periplus",
+          "check": "home@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "http.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "robots: robots.txt disallows / for periplus",
+          "check": "home@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "humans_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "pages: site offline",
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "pages: site offline",
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "pages: site offline",
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "pages: site offline",
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "pages: site offline",
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "no response: robots",
+          "check": "status@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "status.reason": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "no response: robots",
+          "check": "status@1",
+          "capture": [
+            "against_robots"
+          ]
+        },
+        "tech.cdn": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:51:46Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:51:39Z",
+          "run_id": 2,
+          "error": "site offline",
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {}
+    }
+  ]
+}

@@ -20,7 +20,10 @@
 - [x] Flag the placeholder institutions (`is_placeholder` in `data/institutions.csv`: 2294, 2312, 2743, 2814), 2026-12-05.
 - [x] Platform register and the `/platform` profile command (brief: `docs/briefs/platforms.md`). 93 hosts. `profile` tested on portal.rna.ro, cna.ro,
       edirect.e-guvernare.ro (all `active`), 2026-12-05. Periplus reads its own `periplus.toml` (contact: the URL https://gov2.ro, not a person).
-- [ ] Find other platforms that are not in the CNSP list (see civtech.gov2.ro / awesome-civtech-ro). Use the `/platform` command.
+- [x] Find other platforms that are not in the CNSP list. Round 2, 2026-12-06: 17 manual hosts added (4 guessed hosts with no DNS removed); all 110 hosts profiled (brief: `docs/briefs/platforms-round2.md`, summary: `docs/platforms-summary.md`).
+- [ ] Platforms: find the real hosts of the ONRC portal, CNAS PIAS, aici.gov.ro and the ANCPI geoportal, and add them.
+- [ ] Platforms: run the 11 `no-dns` and 9 `offline` hosts again from another network, and check `pfinternet.anaf.ro` (404 on root) for the real SPV login path.
+- [ ] Platforms: find more candidates (the civtech catalogue lists almost only NGO projects; public-body ones came from our own list).
 - [x] MCP server: find a public service in natural language (Romanian) (brief: `docs/briefs/db-and-mcp.md`, stdio only). `scripts/mcp_server.py`, 2026-12-05.
 - [ ] Owner: review `data/eval/gold.csv` (30 questions, written by the builder; the scores can be optimistic).
 - [x] Search v2: phrase boost, duplicate grouping, synonyms, confidence and scope note, held-out evaluation (brief: `docs/briefs/search-v2.md`). Built 2026-12-05; dev hit@5 0.967, holdout hit@5 0.700 (target 0.8 not met, see the activity log).

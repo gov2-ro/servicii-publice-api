@@ -1,0 +1,2475 @@
+{
+  "entity_id": "e-nformation.ro",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "e-nformation.ro",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://e-nformation.ro/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://e-nformation.ro/",
+      "rooted": true,
+      "signals": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/"
+        },
+        "activity.latest": {
+          "state": "found",
+          "value": "2026-12-04",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1150,
+            1154,
+            1158,
+            1162,
+            1165,
+            1169,
+            1172,
+            1175,
+            1178,
+            1181,
+            1184,
+            1187,
+            1192,
+            1198,
+            1203,
+            1207,
+            1211,
+            1214,
+            1220,
+            1228,
+            1235
+          ],
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "value": "sitemap.latest",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1150,
+            1154,
+            1158,
+            1162,
+            1165,
+            1169,
+            1172,
+            1175,
+            1178,
+            1181,
+            1184,
+            1187,
+            1192,
+            1198,
+            1203,
+            1207,
+            1211,
+            1214,
+            1220,
+            1228,
+            1235
+          ],
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:05Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "value": {
+            "height": 64,
+            "path": "e-nformation_ro/46/icon.webp",
+            "source_url": "https://www.e-nformation.ro/wp-content/uploads/2015/06/favicon.ico",
+            "width": 64
+          },
+          "observed_at": "2026-12-05T23:50:05Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1379,
+            1383,
+            1387
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/wp-content/uploads/2015/06/favicon.ico"
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/"
+        },
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "95.217.21.94"
+          ],
+          "observed_at": "2026-12-05T23:48:45Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:48:45Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "found",
+          "value": "2026-10-29",
+          "observed_at": "2026-12-05T23:49:20Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1240,
+            1245
+          ],
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "found",
+          "value": [
+            "https://www.e-nformation.ro/feed",
+            "https://www.e-nformation.ro/homepage/feed"
+          ],
+          "observed_at": "2026-12-05T23:49:20Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1240,
+            1245
+          ],
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:58Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1363
+          ],
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:58Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1363
+          ],
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "value": 1504,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://e-nformation.ro/"
+        },
+        "http.final_url": {
+          "state": "found",
+          "value": "https://www.e-nformation.ro/",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://e-nformation.ro/"
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "ok",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://e-nformation.ro/"
+        },
+        "http.redirects": {
+          "state": "found",
+          "value": [
+            {
+              "status": 301,
+              "url": "https://e-nformation.ro/"
+            }
+          ],
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://e-nformation.ro/"
+        },
+        "http.server": {
+          "state": "found",
+          "value": "Apache/2.4.52 (Ubuntu)",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://e-nformation.ro/"
+        },
+        "http.status": {
+          "state": "found",
+          "value": 200,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://e-nformation.ro/"
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1283
+          ],
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "found",
+          "value": {
+            "address": null,
+            "founding_date": null,
+            "legal_name": null,
+            "logo": "http://www.e-nformation.ro/wp-content/uploads/2015/07/id_enformation_rgb_158x35.png",
+            "name": "Enformation",
+            "url": "https://www.e-nformation.ro/"
+          },
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/"
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/"
+        },
+        "jsonld.types": {
+          "state": "found",
+          "value": [
+            "WebSite",
+            "Organization"
+          ],
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/"
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1262
+          ],
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1253
+          ],
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "found",
+          "value": 2022,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.description": {
+          "state": "found",
+          "value": "Toate Resursele Relevante pentru Cercetarea Științifică din România. Conținut Unic. Campanii Premii. Conferințe și Workshopuri Enformation. Hai să vezi!",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.generator": {
+          "state": "found",
+          "value": "Event Espresso Version 4.6.18.p",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "value": "ro-RO",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "found",
+          "value": "Acces resurse științifice Enformation",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "found",
+          "value": "Enformation",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "value": "Acces resurse științifice Enformation",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "value": 732,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "value": {
+            "about": "https://www.e-nformation.ro/despre-integrity",
+            "contact": "https://www.e-nformation.ro/contact",
+            "imprint": "https://www.e-nformation.ro/date-de-identificare",
+            "privacy": "https://www.e-nformation.ro/politica-de-confidentialitate",
+            "team": "https://www.e-nformation.ro/echipa",
+            "terms": "https://www.e-nformation.ro/termeni-de-utilizare-site"
+          },
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "pages@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1136
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/robots.txt"
+        },
+        "robots.disallow_all": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1136
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/robots.txt"
+        },
+        "robots.present": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1136
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/robots.txt"
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1136
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/robots.txt"
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            1268,
+            1275
+          ],
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1268,
+            1275
+          ],
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "found",
+          "value": "2026-12-04",
+          "observed_at": "2026-12-05T23:49:17Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1150,
+            1154,
+            1158,
+            1162,
+            1165,
+            1169,
+            1172,
+            1175,
+            1178,
+            1181,
+            1184,
+            1187,
+            1192,
+            1198,
+            1203,
+            1207,
+            1211,
+            1214,
+            1220,
+            1228,
+            1235
+          ],
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "found",
+          "value": 6496,
+          "observed_at": "2026-12-05T23:49:17Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1150,
+            1154,
+            1158,
+            1162,
+            1165,
+            1169,
+            1172,
+            1175,
+            1178,
+            1181,
+            1184,
+            1187,
+            1192,
+            1198,
+            1203,
+            1207,
+            1211,
+            1214,
+            1220,
+            1228,
+            1235
+          ],
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "found",
+          "value": [
+            "https://www.e-nformation.ro/sitemap_index.xml"
+          ],
+          "observed_at": "2026-12-05T23:49:17Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1150,
+            1154,
+            1158,
+            1162,
+            1165,
+            1169,
+            1172,
+            1175,
+            1178,
+            1181,
+            1184,
+            1187,
+            1192,
+            1198,
+            1203,
+            1207,
+            1211,
+            1214,
+            1220,
+            1228,
+            1235
+          ],
+          "capture": []
+        },
+        "social": {
+          "state": "found",
+          "value": {
+            "facebook": "https://www.facebook.com/Enformation.ro"
+          },
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/"
+        },
+        "status": {
+          "state": "found",
+          "value": "active",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140
+          ],
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "value": [
+            {
+              "category": "cms",
+              "evidence": [
+                "header x-pingback",
+                "html",
+                "script_src"
+              ],
+              "name": "WordPress"
+            },
+            {
+              "category": "server",
+              "evidence": [
+                "header server"
+              ],
+              "name": "Apache"
+            }
+          ],
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1140,
+            1287
+          ],
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "Let's Encrypt",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-02-14",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:59Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1369
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:59Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1369
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:59Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1369
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 3,
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            1373,
+            1377
+          ],
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            1287
+          ],
+          "capture": [],
+          "evidence_url": "https://www.e-nformation.ro/wp-json/"
+        }
+      },
+      "site_rules": {
+        "summary": {
+          "ai_training_reserved": null,
+          "captured_against_robots": false,
+          "consent_manager": null,
+          "has_cookie_policy": false,
+          "has_privacy": true,
+          "has_terms": true,
+          "noai": null,
+          "own_agent_allowed": true,
+          "robots_disallow_all": false,
+          "tdm_reserved": null,
+          "terms_forbid_automated": null,
+          "terms_forbid_tdm": null
+        },
+        "evidence": {
+          "own_agent_allowed": [
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~posterboard/",
+              "excerpt": "Disallow: /calendar/action~posterboard/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~posterboard/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~agenda/",
+              "excerpt": "Disallow: /calendar/action~agenda/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~agenda/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~oneday/",
+              "excerpt": "Disallow: /calendar/action~oneday/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~oneday/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~month/",
+              "excerpt": "Disallow: /calendar/action~month/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~month/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~week/",
+              "excerpt": "Disallow: /calendar/action~week/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~week/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~stream/",
+              "excerpt": "Disallow: /calendar/action~stream/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~stream/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~posterboard/",
+              "excerpt": "Disallow: /evenimente/action~posterboard/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~posterboard/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~agenda/",
+              "excerpt": "Disallow: /evenimente/action~agenda/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~agenda/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~oneday/",
+              "excerpt": "Disallow: /evenimente/action~oneday/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~oneday/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~month/",
+              "excerpt": "Disallow: /evenimente/action~month/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~month/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~week/",
+              "excerpt": "Disallow: /evenimente/action~week/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~week/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~stream/",
+              "excerpt": "Disallow: /evenimente/action~stream/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~stream/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            }
+          ],
+          "robots_disallow_all": [
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~posterboard/",
+              "excerpt": "Disallow: /calendar/action~posterboard/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~posterboard/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~agenda/",
+              "excerpt": "Disallow: /calendar/action~agenda/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~agenda/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~oneday/",
+              "excerpt": "Disallow: /calendar/action~oneday/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~oneday/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~month/",
+              "excerpt": "Disallow: /calendar/action~month/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~month/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~week/",
+              "excerpt": "Disallow: /calendar/action~week/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~week/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /calendar/action~stream/",
+              "excerpt": "Disallow: /calendar/action~stream/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/calendar/action~stream/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~posterboard/",
+              "excerpt": "Disallow: /evenimente/action~posterboard/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~posterboard/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~agenda/",
+              "excerpt": "Disallow: /evenimente/action~agenda/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~agenda/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~oneday/",
+              "excerpt": "Disallow: /evenimente/action~oneday/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~oneday/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~month/",
+              "excerpt": "Disallow: /evenimente/action~month/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~month/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~week/",
+              "excerpt": "Disallow: /evenimente/action~week/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~week/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evenimente/action~stream/",
+              "excerpt": "Disallow: /evenimente/action~stream/",
+              "kind": "directive",
+              "response_id": 1136,
+              "scope": "/evenimente/action~stream/",
+              "source": "robots.txt",
+              "url": "https://www.e-nformation.ro/robots.txt"
+            }
+          ]
+        },
+        "signals": {
+          "legal.clauses": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1305,
+              1309,
+              1312
+            ],
+            "capture": []
+          },
+          "legal.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.imprint": {
+            "state": "found",
+            "value": {
+              "chars": 979,
+              "lang": "ro-RO",
+              "response_id": 1312,
+              "sha256": "9db4b648df8cf3fffd9134b95d6659120dabb15b7d43f2ba1669adf23c878102",
+              "status": 200,
+              "url": "https://www.e-nformation.ro/date-de-identificare"
+            },
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1312
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/date-de-identificare"
+          },
+          "legal.privacy": {
+            "state": "found",
+            "value": {
+              "chars": 23651,
+              "lang": "ro-RO",
+              "response_id": 1309,
+              "sha256": "7e178463396956d2e3c47fe623e41c783b0df83d6f9df2b48c268c0764c239b2",
+              "status": 200,
+              "url": "https://www.e-nformation.ro/politica-de-confidentialitate"
+            },
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1309
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/politica-de-confidentialitate"
+          },
+          "legal.terms": {
+            "state": "found",
+            "value": {
+              "chars": 29127,
+              "lang": "ro-RO",
+              "response_id": 1305,
+              "sha256": "5eac506cec24a1ab8a82dd3664fbdbcf2549249fa293dbefb388a178e1df2e70",
+              "status": 200,
+              "url": "https://www.e-nformation.ro/termeni-de-utilizare-site"
+            },
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1305
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/termeni-de-utilizare-site"
+          },
+          "privacy.consent": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "privacy.cookies": {
+            "state": "found",
+            "value": [
+              {
+                "domain": "www.e-nformation.ro",
+                "first_party": true,
+                "http_only": false,
+                "max_age_s": 1440,
+                "name": "nf_wp_session",
+                "path": "/",
+                "same_site": null,
+                "secure": false
+              },
+              {
+                "domain": "www.e-nformation.ro",
+                "first_party": true,
+                "http_only": false,
+                "max_age_s": null,
+                "name": "PHPSESSID",
+                "path": "/",
+                "same_site": null,
+                "secure": false
+              }
+            ],
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "privacy.trackers": {
+            "state": "found",
+            "value": [
+              {
+                "category": "analytics",
+                "evidence": "script: https://www.googletagmanager.com/gtag/js",
+                "name": "Google Analytics"
+              },
+              {
+                "category": "advertising",
+                "evidence": "script: https://www.googleadservices.com/pagead/conversion.js",
+                "name": "Google Ads"
+              },
+              {
+                "category": "advertising",
+                "evidence": "img: https://www.facebook.com/tr",
+                "name": "Meta Pixel"
+              }
+            ],
+            "observed_at": "2026-12-05T23:49:38Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "rules.ai_txt": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:34Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1301
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/ai.txt"
+          },
+          "rules.content_usage_header": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:34Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "rules.copyright": {
+            "state": "found",
+            "value": "Copyright 2022 Enformation | All Rights Reserved",
+            "observed_at": "2026-12-05T23:49:34Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "rules.license": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:34Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "rules.meta_robots": {
+            "state": "found",
+            "value": [
+              "noodp"
+            ],
+            "observed_at": "2026-12-05T23:49:34Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/"
+          },
+          "rules.robots": {
+            "state": "found",
+            "value": {
+              "content_signals": {},
+              "groups": [
+                {
+                  "agents": [
+                    "*"
+                  ],
+                  "allow": [],
+                  "content_usage": [],
+                  "crawl_delay": null,
+                  "disallow": [
+                    "/calendar/action~posterboard/",
+                    "/calendar/action~agenda/",
+                    "/calendar/action~oneday/",
+                    "/calendar/action~month/",
+                    "/calendar/action~week/",
+                    "/calendar/action~stream/",
+                    "/evenimente/action~posterboard/",
+                    "/evenimente/action~agenda/",
+                    "/evenimente/action~oneday/",
+                    "/evenimente/action~month/",
+                    "/evenimente/action~week/",
+                    "/evenimente/action~stream/"
+                  ]
+                }
+              ]
+            },
+            "observed_at": "2026-12-05T23:49:30Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              1136
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/robots.txt"
+          },
+          "rules.robots_ai": {
+            "state": "found",
+            "value": {
+              "*": "partial",
+              "AGI Agent": "partial",
+              "AI2Bot": "partial",
+              "AI2Bot-DeepResearchEval": "partial",
+              "AIWebIndex": "partial",
+              "AddSearchBot": "partial",
+              "AgentDataBot": "partial",
+              "AgentTimes": "partial",
+              "Ai2Bot-Dolma": "partial",
+              "AmazonBuyForMe": "partial",
+              "Amazonbot": "partial",
+              "Amzn-SearchBot": "partial",
+              "Amzn-User": "partial",
+              "Andibot": "partial",
+              "Anomura": "partial",
+              "ApifyBot": "partial",
+              "ApifyWebsiteContentCrawler": "partial",
+              "Applebot": "partial",
+              "Applebot-Extended": "partial",
+              "Aranet-SearchBot": "partial",
+              "Awario": "partial",
+              "AzureAI-SearchBot": "partial",
+              "BixelBot": "partial",
+              "Bravebot": "partial",
+              "Brightbot": "partial",
+              "Brightbot 1.0": "partial",
+              "BuddyBot": "partial",
+              "Bytespider": "partial",
+              "CCBot": "partial",
+              "CartAI Agentic Commerce": "partial",
+              "Channel3Bot": "partial",
+              "ChatGLM-Spider": "partial",
+              "ChatGPT Agent": "partial",
+              "ChatGPT-User": "partial",
+              "Claude-Agent": "partial",
+              "Claude-Code": "partial",
+              "Claude-SearchBot": "partial",
+              "Claude-User": "partial",
+              "Claude-Web": "partial",
+              "ClaudeBot": "partial",
+              "CledaraBot": "partial",
+              "CloudVertexBot": "partial",
+              "Cloudflare-AutoRAG": "partial",
+              "CloudflareBrowserRenderingCrawler": "partial",
+              "Code": "partial",
+              "Codex": "partial",
+              "Cotoyogi": "partial",
+              "CragCrawler": "partial",
+              "Crawl4AI": "partial",
+              "Crawlspace": "partial",
+              "Cursor": "partial",
+              "Datenbank Crawler": "partial",
+              "DeepSeekBot": "partial",
+              "Devin": "partial",
+              "Diffbot": "partial",
+              "Diffbot-User": "partial",
+              "Dot": "partial",
+              "DoubaoBot": "partial",
+              "DuckAssistBot": "partial",
+              "ERNIEBot": "partial",
+              "Echobot Bot": "partial",
+              "EchoboxBot": "partial",
+              "ElevenlabsBot": "partial",
+              "ElevenlabsCrawler": "partial",
+              "ExaBot": "partial",
+              "ExaSearchBot": "partial",
+              "ExaUser": "partial",
+              "FacebookBot": "partial",
+              "Factset_spyderbot": "partial",
+              "FirecrawlAgent": "partial",
+              "FriendlyCrawler": "partial",
+              "GPTBot": "partial",
+              "GeistHaus-PageFetcher": "partial",
+              "Gemini-Deep-Research": "partial",
+              "GeneralRetrievalBot": "partial",
+              "Google-Agent": "partial",
+              "Google-CloudVertexBot": "partial",
+              "Google-Extended": "partial",
+              "Google-Firebase": "partial",
+              "Google-Gemini-CLI": "partial",
+              "Google-GeminiNotebook": "partial",
+              "Google-NotebookLM": "partial",
+              "GoogleAgent-Mariner": "partial",
+              "GoogleAgent-URLContext": "partial",
+              "GoogleOther": "partial",
+              "GoogleOther-Image": "partial",
+              "GoogleOther-Video": "partial",
+              "Grok Bot": "partial",
+              "GrokAppAndroid": "partial",
+              "GrokBot": "partial",
+              "Haiku-SearchBot": "partial",
+              "HarkBot": "partial",
+              "HatchFeed": "partial",
+              "HenkBot": "partial",
+              "Hunyuan": "partial",
+              "ICC-Crawler": "partial",
+              "ISSCyberRiskCrawler": "partial",
+              "ImagesiftBot": "partial",
+              "Instinct": "partial",
+              "Kangaroo Bot": "partial",
+              "KeenableBot": "partial",
+              "Kimi-Agent": "partial",
+              "Kimi-SearchBot": "partial",
+              "Kimi-User": "partial",
+              "KimiBot": "partial",
+              "KlaviyoAIBot": "partial",
+              "KunatoCrawler": "partial",
+              "LAIONDownloader": "partial",
+              "LCC": "partial",
+              "Lightpanda": "partial",
+              "Liner-User": "partial",
+              "LinerBot": "partial",
+              "Linguee Bot": "partial",
+              "LinkupBot": "partial",
+              "Manus-User": "partial",
+              "Meta-ExternalAgent": "partial",
+              "Meta-ExternalFetcher": "partial",
+              "MiniMaxAgent": "partial",
+              "MistralAI-Index": "partial",
+              "MistralAI-Training": "partial",
+              "MistralAI-User": "partial",
+              "MistralAI-User/1.0": "partial",
+              "MoonshotBot": "partial",
+              "Mozilla-Tabstack": "partial",
+              "Muse": "partial",
+              "MyCentralAIScraperBot": "partial",
+              "NagetBot": "partial",
+              "NotebookLM": "partial",
+              "NovaAct": "partial",
+              "OAI-AdsBot": "partial",
+              "OAI-SearchBot": "partial",
+              "OpenAI": "partial",
+              "Operator": "partial",
+              "PanguBot": "partial",
+              "Panscient": "partial",
+              "Payhawk Invoice Fetching Agent": "partial",
+              "Perplexity-User": "partial",
+              "PerplexityBot": "partial",
+              "PetalBot": "partial",
+              "PhindBot": "partial",
+              "Poggio-Citations": "partial",
+              "Poseidon Research Crawler": "partial",
+              "QualifiedBot": "partial",
+              "Querit-SearchBot": "partial",
+              "QueritBot": "partial",
+              "QuillBot": "partial",
+              "QwenBot": "partial",
+              "Reflectionbot": "partial",
+              "SBIntuitionsBot": "partial",
+              "Scrapy": "partial",
+              "ScryBot": "partial",
+              "SemrushBot-OCOB": "partial",
+              "SemrushBot-SWA": "partial",
+              "Shap-User": "partial",
+              "ShapBot": "partial",
+              "Sidetrade indexer bot": "partial",
+              "Spider": "partial",
+              "TavilyBot": "partial",
+              "Terra Cotta": "partial",
+              "TerraCotta": "partial",
+              "Thinkbot": "partial",
+              "TikTokSpider": "partial",
+              "Timpibot": "partial",
+              "TongyiBot": "partial",
+              "Trae": "partial",
+              "TwinAgent": "partial",
+              "UseAI": "partial",
+              "VelenPublicWebCrawler": "partial",
+              "WARDBot": "partial",
+              "WRTNBot": "partial",
+              "Webzio-Extended": "partial",
+              "YaK": "partial",
+              "YandexAdditional": "partial",
+              "YandexAdditionalBot": "partial",
+              "YiBot": "partial",
+              "YiyanBot": "partial",
+              "YouBot": "partial",
+              "ZanistaBot": "partial",
+              "aiHitBot": "partial",
+              "amazon-QBusiness": "partial",
+              "amazon-kendra": "partial",
+              "anthropic-ai": "partial",
+              "atlassian-bot": "partial",
+              "bedrockbot": "partial",
+              "bigsur.ai": "partial",
+              "cohere-ai": "partial",
+              "cohere-training-data-crawler": "partial",
+              "facebookexternalhit": "partial",
+              "iAskBot": "partial",
+              "iaskspider": "partial",
+              "iaskspider/2.0": "partial",
+              "imageSpider": "partial",
+              "img2dataset": "partial",
+              "kagi-fetcher": "partial",
+              "laion-huggingface-processor": "partial",
+              "meta-externalagent": "partial",
+              "meta-externalfetcher": "partial",
+              "meta-webindexer": "partial",
+              "nbot": "partial",
+              "netEstate Imprint Crawler": "partial",
+              "newsai": "partial",
+              "omgili": "partial",
+              "omgilibot": "partial",
+              "opencode": "partial",
+              "panscient.com": "partial",
+              "periplus": "partial",
+              "qodercli": "partial",
+              "quillbot.com": "partial",
+              "webzio-extended": "partial",
+              "wpbot": "partial",
+              "xAI-Grok": "partial"
+            },
+            "observed_at": "2026-12-05T23:49:30Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              1136
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/robots.txt"
+          },
+          "rules.tdmrep": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:49:34Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              1140,
+              1295
+            ],
+            "capture": [],
+            "evidence_url": "https://www.e-nformation.ro/.well-known/tdmrep.json"
+          }
+        }
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": false
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:05Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:05Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:05Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:05Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:45Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:45Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:20Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:20Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:58Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:58Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.final_url": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.redirects": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.server": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:34Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:17Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:17Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:17Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:48:49Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:49:59Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:50:01Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:49:30Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {
+        "icon": "e-nformation_ro/46/icon.webp"
+      }
+    }
+  ]
+}

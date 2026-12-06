@@ -198,3 +198,20 @@
 
 **Hard**
 - Not tested: the VPS steps, DNS, Cloudflare, the `X-Forwarded-For` header from `cloudflared` (the owner checks it, acceptance `DEP03-limits`), and the Python version of the VPS (the unit needs 3.10 or newer).
+
+### 2026-12-06 — Platforms round 2: 21 new hosts, all 114 profiled (Sonnet)
+**Done**
+- Added 21 `manual` hosts (ghiseul.ro, pfinternet.anaf.ro, logincert.anaf.ro, hub.mai.gov.ro, data.gov.ro, roeid.ro, anaf.ro, mfinante.gov.ro, portal.just.ro,
+  cdep.ro, oradea.ro, monitoruloficial.ro, bacalaureat.edu.ro, rarom.ro, anpc.ro, aici.gov.ro, pias.cnas.ro, portal.onrc.ro, sicap-prod.e-licitatie.ro,
+  siiir.edu.ro, geoportal.ancpi.ro). The source of each is in `notes`.
+- One run of `profile --all-unprofiled` covered the 21 new and the 90 unprofiled hosts: 17 min 35 s, polite mode, `--no-slow`, no failures, no HTTP 429.
+- Result for 114 hosts: active 78, no-dns 15, blocked 9, offline 9, moved 2, unknown 1. Details: `docs/platforms-summary.md`.
+**Hard**
+- The civtech catalogue (`proiecte.csv`) lists almost only NGO and private projects. Only cdep.ro and oradea.ro are from a public body. The other hosts come from our own list of national e-services.
+- `pfinternet.anaf.ro` answers 404 on its root; the SPV login redirect used `my.logout.php3`. `logincert.anaf.ro` is active.
+- 4 of 21 new hosts and 11 CNSP hosts have `no-dns`. Assumption: one network, one run. Not checked again.
+- Opus review: `dig @1.1.1.1` also gives no A record for the 4 new `no-dns` hosts (aici.gov.ro, pias.cnas.ro, portal.onrc.ro, geoportal.ancpi.ro). They were guesses. Opus removed them: the register now has 110 hosts (17 `manual`). The CNSP `no-dns` hosts stay: CNSP still links to them, and that is a finding.
+**Decided**
+- One batch for new and old hosts (not two runs): `profile` writes the CSV only at the end, and one run costs the same requests.
+- 21 hosts, not 25: legislatie.just.ro was already in CNSP. Skipped for lack of a reachable host: consultare.gov.ro, e-sanatate.ro (not resolving, not sure they exist).
+- Skipped by rule (NGO or private): all civtech projects from funky-citizens, code4ro, efor, geo-spatial.org and others.

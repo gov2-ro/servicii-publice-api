@@ -1,0 +1,2483 @@
+{
+  "entity_id": "anmb.ro",
+  "exported_at": "2026-12-06T00:00:43Z",
+  "tool_version": "0.1.0",
+  "entity": {
+    "input": {
+      "name": "anmb.ro",
+      "type": null,
+      "country": null,
+      "parent": null,
+      "identifiers": {},
+      "websites": [
+        "https://anmb.ro/"
+      ],
+      "source": null,
+      "review": null,
+      "run_id": 2
+    },
+    "signals": {},
+    "latest_attempts": {},
+    "attribution": []
+  },
+  "targets": [
+    {
+      "url": "https://anmb.ro/",
+      "rooted": true,
+      "signals": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/"
+        },
+        "activity.latest": {
+          "state": "found",
+          "value": "2025-09-25",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            188
+          ],
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "value": "sitemap.latest",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            188
+          ],
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "activity@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:44Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "value": {
+            "height": 64,
+            "path": "anmb_ro/14/icon.webp",
+            "source_url": "https://www.anmb.ro/img/favicon.ico",
+            "width": 64
+          },
+          "observed_at": "2026-12-05T23:44:44Z",
+          "run_id": 2,
+          "check": "assets@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            287,
+            293,
+            296
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/img/favicon.ico"
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/"
+        },
+        "dns.addresses": {
+          "state": "found",
+          "value": [
+            "89.136.242.227"
+          ],
+          "observed_at": "2026-12-05T23:44:16Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:44:16Z",
+          "run_id": 2,
+          "check": "dns@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:28Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            189,
+            192,
+            196,
+            200,
+            205,
+            213,
+            217,
+            221
+          ],
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:28Z",
+          "run_id": 2,
+          "check": "feeds@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            189,
+            192,
+            196,
+            200,
+            205,
+            213,
+            217,
+            221
+          ],
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:38Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            264
+          ],
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:38Z",
+          "run_id": 2,
+          "check": "github@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            264
+          ],
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "value": 1107,
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://anmb.ro/"
+        },
+        "http.final_url": {
+          "state": "found",
+          "value": "https://www.anmb.ro/",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://anmb.ro/"
+        },
+        "http.outcome": {
+          "state": "found",
+          "value": "ok",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://anmb.ro/"
+        },
+        "http.redirects": {
+          "state": "found",
+          "value": [
+            {
+              "status": 301,
+              "url": "https://anmb.ro/"
+            }
+          ],
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://anmb.ro/"
+        },
+        "http.server": {
+          "state": "found",
+          "value": "Apache",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://anmb.ro/"
+        },
+        "http.status": {
+          "state": "found",
+          "value": 200,
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "home@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://anmb.ro/"
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            246
+          ],
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/"
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/"
+        },
+        "jsonld.types": {
+          "state": "found",
+          "value": [
+            "CollegeOrUniversity"
+          ],
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "check": "jsonld@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/"
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            230
+          ],
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            224
+          ],
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.description": {
+          "state": "found",
+          "value": "Include informatii despre institutie, criterii de admitere, detalii despre activitati de cercetare stiintifica, biblioteca Comandor Eugeniu Botez, editura institutiei, program erasmus",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "value": "ro",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "value": "Academia Navala \"Mircea cel Batran\" Constanta",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "value": 529,
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "meta@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "value": {
+            "about": "https://www.anmb.ro/ro/files/despre/prezentare/misiune.html",
+            "contact": "https://www.anmb.ro/ro/files/despre/informatii_utile/contact.html"
+          },
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "pages@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            182
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/robots.txt"
+        },
+        "robots.disallow_all": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            182
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/robots.txt"
+        },
+        "robots.present": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            182
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/robots.txt"
+        },
+        "robots.sitemaps": {
+          "state": "found",
+          "value": [
+            "https://www.anmb.ro/sitemap.xml"
+          ],
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "robots@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            182
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/robots.txt"
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [
+            237,
+            242
+          ],
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            237,
+            242
+          ],
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "found",
+          "value": "2025-09-25",
+          "observed_at": "2026-12-05T23:44:19Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            188
+          ],
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "found",
+          "value": 305,
+          "observed_at": "2026-12-05T23:44:19Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            188
+          ],
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "found",
+          "value": [
+            "https://www.anmb.ro/sitemap.xml"
+          ],
+          "observed_at": "2026-12-05T23:44:19Z",
+          "run_id": 2,
+          "check": "sitemap@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            188
+          ],
+          "capture": []
+        },
+        "social": {
+          "state": "found",
+          "value": {
+            "facebook": "https://ro-ro.facebook.com/Academia.Navala",
+            "youtube": "https://www.youtube.com/channel/UCWPUCvdtgxnE9_XIXNiqKQw"
+          },
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "check": "social@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/"
+        },
+        "status": {
+          "state": "found",
+          "value": "active",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "status@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "value": [
+            {
+              "category": "server",
+              "evidence": [
+                "header server"
+              ],
+              "name": "Apache"
+            }
+          ],
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "tech@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            185
+          ],
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "value": "Let's Encrypt",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "value": "2027-01-03",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "value": true,
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "check": "tls@1",
+          "scope": "target",
+          "fetch_mode": null,
+          "robots_allowed": null,
+          "response_ids": [],
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "found",
+          "value": "1872-11-17",
+          "observed_at": "2026-12-05T23:44:39Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            274
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.item": {
+          "state": "found",
+          "value": "Q12719874",
+          "observed_at": "2026-12-05T23:44:39Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            274
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikidata.label": {
+          "state": "found",
+          "value": "Academia Navală Mircea cel Bătrân",
+          "observed_at": "2026-12-05T23:44:39Z",
+          "run_id": 2,
+          "check": "wikidata@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            274
+          ],
+          "capture": [],
+          "evidence_url": "https://query.wikidata.org/sparql"
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "value": 19,
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "check": "wikipedia@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": null,
+          "response_ids": [
+            280,
+            286
+          ],
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "value": false,
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "check": "wellknown@1",
+          "scope": "target",
+          "fetch_mode": "polite",
+          "robots_allowed": true,
+          "response_ids": [
+            251
+          ],
+          "capture": [],
+          "evidence_url": "https://www.anmb.ro/wp-json/"
+        }
+      },
+      "site_rules": {
+        "summary": {
+          "ai_training_reserved": null,
+          "captured_against_robots": false,
+          "consent_manager": null,
+          "has_cookie_policy": false,
+          "has_privacy": false,
+          "has_terms": false,
+          "noai": null,
+          "own_agent_allowed": true,
+          "robots_disallow_all": false,
+          "tdm_reserved": null,
+          "terms_forbid_automated": null,
+          "terms_forbid_tdm": null
+        },
+        "evidence": {
+          "own_agent_allowed": [
+            {
+              "agent": "*",
+              "directive": "Disallow: /_acreditare_2024/",
+              "excerpt": "Disallow: /_acreditare_2024/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/_acreditare_2024/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /aaaa/",
+              "excerpt": "Disallow: /aaaa/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/aaaa/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /admin_absolventi/",
+              "excerpt": "Disallow: /admin_absolventi/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/admin_absolventi/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /admin_profesori_site/",
+              "excerpt": "Disallow: /admin_profesori_site/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/admin_profesori_site/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /aplicatii/",
+              "excerpt": "Disallow: /aplicatii/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/aplicatii/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /catalog/",
+              "excerpt": "Disallow: /catalog/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/catalog/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /cv/",
+              "excerpt": "Disallow: /cv/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/cv/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /cv_01082025/",
+              "excerpt": "Disallow: /cv_01082025/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/cv_01082025/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /documente_invatamant/",
+              "excerpt": "Disallow: /documente_invatamant/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/documente_invatamant/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evaluare_teste_profesori/",
+              "excerpt": "Disallow: /evaluare_teste_profesori/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/evaluare_teste_profesori/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /indicatori_calitate/",
+              "excerpt": "Disallow: /indicatori_calitate/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/indicatori_calitate/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /petitii_online/",
+              "excerpt": "Disallow: /petitii_online/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/petitii_online/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /prg_erasmus/",
+              "excerpt": "Disallow: /prg_erasmus/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/prg_erasmus/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /recuperare_lab/",
+              "excerpt": "Disallow: /recuperare_lab/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/recuperare_lab/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /simc/",
+              "excerpt": "Disallow: /simc/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/simc/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /simc_administrare/",
+              "excerpt": "Disallow: /simc_administrare/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/simc_administrare/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /SIMEC/",
+              "excerpt": "Disallow: /SIMEC/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/SIMEC/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /SIMEC2/",
+              "excerpt": "Disallow: /SIMEC2/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/SIMEC2/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /ro/conferinte/arhiva_neindexabila/",
+              "excerpt": "Disallow: /ro/conferinte/arhiva_neindexabila/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/ro/conferinte/arhiva_neindexabila/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /ro/files/studenti/adeverinte_online/",
+              "excerpt": "Disallow: /ro/files/studenti/adeverinte_online/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/ro/files/studenti/adeverinte_online/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /ro/files/studenti/solicitare_online/",
+              "excerpt": "Disallow: /ro/files/studenti/solicitare_online/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/ro/files/studenti/solicitare_online/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Allow: /",
+              "excerpt": "Allow: /",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            }
+          ],
+          "robots_disallow_all": [
+            {
+              "agent": "*",
+              "directive": "Disallow: /_acreditare_2024/",
+              "excerpt": "Disallow: /_acreditare_2024/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/_acreditare_2024/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /aaaa/",
+              "excerpt": "Disallow: /aaaa/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/aaaa/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /admin_absolventi/",
+              "excerpt": "Disallow: /admin_absolventi/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/admin_absolventi/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /admin_profesori_site/",
+              "excerpt": "Disallow: /admin_profesori_site/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/admin_profesori_site/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /aplicatii/",
+              "excerpt": "Disallow: /aplicatii/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/aplicatii/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /catalog/",
+              "excerpt": "Disallow: /catalog/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/catalog/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /cv/",
+              "excerpt": "Disallow: /cv/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/cv/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /cv_01082025/",
+              "excerpt": "Disallow: /cv_01082025/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/cv_01082025/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /documente_invatamant/",
+              "excerpt": "Disallow: /documente_invatamant/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/documente_invatamant/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /evaluare_teste_profesori/",
+              "excerpt": "Disallow: /evaluare_teste_profesori/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/evaluare_teste_profesori/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /indicatori_calitate/",
+              "excerpt": "Disallow: /indicatori_calitate/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/indicatori_calitate/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /petitii_online/",
+              "excerpt": "Disallow: /petitii_online/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/petitii_online/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /prg_erasmus/",
+              "excerpt": "Disallow: /prg_erasmus/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/prg_erasmus/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /recuperare_lab/",
+              "excerpt": "Disallow: /recuperare_lab/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/recuperare_lab/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /simc/",
+              "excerpt": "Disallow: /simc/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/simc/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /simc_administrare/",
+              "excerpt": "Disallow: /simc_administrare/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/simc_administrare/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /SIMEC/",
+              "excerpt": "Disallow: /SIMEC/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/SIMEC/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /SIMEC2/",
+              "excerpt": "Disallow: /SIMEC2/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/SIMEC2/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /ro/conferinte/arhiva_neindexabila/",
+              "excerpt": "Disallow: /ro/conferinte/arhiva_neindexabila/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/ro/conferinte/arhiva_neindexabila/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /ro/files/studenti/adeverinte_online/",
+              "excerpt": "Disallow: /ro/files/studenti/adeverinte_online/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/ro/files/studenti/adeverinte_online/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Disallow: /ro/files/studenti/solicitare_online/",
+              "excerpt": "Disallow: /ro/files/studenti/solicitare_online/",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/ro/files/studenti/solicitare_online/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            },
+            {
+              "agent": "*",
+              "directive": "Allow: /",
+              "excerpt": "Allow: /",
+              "kind": "directive",
+              "response_id": 182,
+              "scope": "/",
+              "source": "robots.txt",
+              "url": "https://www.anmb.ro/robots.txt"
+            }
+          ]
+        },
+        "signals": {
+          "legal.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.imprint": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.privacy": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "legal.terms": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "legal@1",
+            "scope": "target",
+            "fetch_mode": null,
+            "robots_allowed": null,
+            "response_ids": [],
+            "capture": []
+          },
+          "privacy.consent": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "privacy.cookies": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "privacy.trackers": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "privacy@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "rules.ai_txt": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              263
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/ai.txt"
+          },
+          "rules.content_usage_header": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "rules.copyright": {
+            "state": "found",
+            "value": "© 2004-2026 Academia Navală \"Mircea cel Bătrân\" Reproducerea totală sau parțială a conținutului acestui site, fără permisiunea conducerii ANMB, este interzisă.",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "rules.license": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "rules.meta_robots": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/"
+          },
+          "rules.robots": {
+            "state": "found",
+            "value": {
+              "content_signals": {},
+              "groups": [
+                {
+                  "agents": [
+                    "*"
+                  ],
+                  "allow": [
+                    "/"
+                  ],
+                  "content_usage": [],
+                  "crawl_delay": null,
+                  "disallow": [
+                    "/_acreditare_2024/",
+                    "/aaaa/",
+                    "/admin_absolventi/",
+                    "/admin_profesori_site/",
+                    "/aplicatii/",
+                    "/catalog/",
+                    "/cv/",
+                    "/cv_01082025/",
+                    "/documente_invatamant/",
+                    "/evaluare_teste_profesori/",
+                    "/indicatori_calitate/",
+                    "/petitii_online/",
+                    "/prg_erasmus/",
+                    "/recuperare_lab/",
+                    "/simc/",
+                    "/simc_administrare/",
+                    "/SIMEC/",
+                    "/SIMEC2/",
+                    "/ro/conferinte/arhiva_neindexabila/",
+                    "/ro/files/studenti/adeverinte_online/",
+                    "/ro/files/studenti/solicitare_online/"
+                  ]
+                }
+              ]
+            },
+            "observed_at": "2026-12-05T23:44:35Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              182
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/robots.txt"
+          },
+          "rules.robots_ai": {
+            "state": "found",
+            "value": {
+              "*": "partial",
+              "AGI Agent": "partial",
+              "AI2Bot": "partial",
+              "AI2Bot-DeepResearchEval": "partial",
+              "AIWebIndex": "partial",
+              "AddSearchBot": "partial",
+              "AgentDataBot": "partial",
+              "AgentTimes": "partial",
+              "Ai2Bot-Dolma": "partial",
+              "AmazonBuyForMe": "partial",
+              "Amazonbot": "partial",
+              "Amzn-SearchBot": "partial",
+              "Amzn-User": "partial",
+              "Andibot": "partial",
+              "Anomura": "partial",
+              "ApifyBot": "partial",
+              "ApifyWebsiteContentCrawler": "partial",
+              "Applebot": "partial",
+              "Applebot-Extended": "partial",
+              "Aranet-SearchBot": "partial",
+              "Awario": "partial",
+              "AzureAI-SearchBot": "partial",
+              "BixelBot": "partial",
+              "Bravebot": "partial",
+              "Brightbot": "partial",
+              "Brightbot 1.0": "partial",
+              "BuddyBot": "partial",
+              "Bytespider": "partial",
+              "CCBot": "partial",
+              "CartAI Agentic Commerce": "partial",
+              "Channel3Bot": "partial",
+              "ChatGLM-Spider": "partial",
+              "ChatGPT Agent": "partial",
+              "ChatGPT-User": "partial",
+              "Claude-Agent": "partial",
+              "Claude-Code": "partial",
+              "Claude-SearchBot": "partial",
+              "Claude-User": "partial",
+              "Claude-Web": "partial",
+              "ClaudeBot": "partial",
+              "CledaraBot": "partial",
+              "CloudVertexBot": "partial",
+              "Cloudflare-AutoRAG": "partial",
+              "CloudflareBrowserRenderingCrawler": "partial",
+              "Code": "partial",
+              "Codex": "partial",
+              "Cotoyogi": "partial",
+              "CragCrawler": "partial",
+              "Crawl4AI": "partial",
+              "Crawlspace": "partial",
+              "Cursor": "partial",
+              "Datenbank Crawler": "partial",
+              "DeepSeekBot": "partial",
+              "Devin": "partial",
+              "Diffbot": "partial",
+              "Diffbot-User": "partial",
+              "Dot": "partial",
+              "DoubaoBot": "partial",
+              "DuckAssistBot": "partial",
+              "ERNIEBot": "partial",
+              "Echobot Bot": "partial",
+              "EchoboxBot": "partial",
+              "ElevenlabsBot": "partial",
+              "ElevenlabsCrawler": "partial",
+              "ExaBot": "partial",
+              "ExaSearchBot": "partial",
+              "ExaUser": "partial",
+              "FacebookBot": "partial",
+              "Factset_spyderbot": "partial",
+              "FirecrawlAgent": "partial",
+              "FriendlyCrawler": "partial",
+              "GPTBot": "partial",
+              "GeistHaus-PageFetcher": "partial",
+              "Gemini-Deep-Research": "partial",
+              "GeneralRetrievalBot": "partial",
+              "Google-Agent": "partial",
+              "Google-CloudVertexBot": "partial",
+              "Google-Extended": "partial",
+              "Google-Firebase": "partial",
+              "Google-Gemini-CLI": "partial",
+              "Google-GeminiNotebook": "partial",
+              "Google-NotebookLM": "partial",
+              "GoogleAgent-Mariner": "partial",
+              "GoogleAgent-URLContext": "partial",
+              "GoogleOther": "partial",
+              "GoogleOther-Image": "partial",
+              "GoogleOther-Video": "partial",
+              "Grok Bot": "partial",
+              "GrokAppAndroid": "partial",
+              "GrokBot": "partial",
+              "Haiku-SearchBot": "partial",
+              "HarkBot": "partial",
+              "HatchFeed": "partial",
+              "HenkBot": "partial",
+              "Hunyuan": "partial",
+              "ICC-Crawler": "partial",
+              "ISSCyberRiskCrawler": "partial",
+              "ImagesiftBot": "partial",
+              "Instinct": "partial",
+              "Kangaroo Bot": "partial",
+              "KeenableBot": "partial",
+              "Kimi-Agent": "partial",
+              "Kimi-SearchBot": "partial",
+              "Kimi-User": "partial",
+              "KimiBot": "partial",
+              "KlaviyoAIBot": "partial",
+              "KunatoCrawler": "partial",
+              "LAIONDownloader": "partial",
+              "LCC": "partial",
+              "Lightpanda": "partial",
+              "Liner-User": "partial",
+              "LinerBot": "partial",
+              "Linguee Bot": "partial",
+              "LinkupBot": "partial",
+              "Manus-User": "partial",
+              "Meta-ExternalAgent": "partial",
+              "Meta-ExternalFetcher": "partial",
+              "MiniMaxAgent": "partial",
+              "MistralAI-Index": "partial",
+              "MistralAI-Training": "partial",
+              "MistralAI-User": "partial",
+              "MistralAI-User/1.0": "partial",
+              "MoonshotBot": "partial",
+              "Mozilla-Tabstack": "partial",
+              "Muse": "partial",
+              "MyCentralAIScraperBot": "partial",
+              "NagetBot": "partial",
+              "NotebookLM": "partial",
+              "NovaAct": "partial",
+              "OAI-AdsBot": "partial",
+              "OAI-SearchBot": "partial",
+              "OpenAI": "partial",
+              "Operator": "partial",
+              "PanguBot": "partial",
+              "Panscient": "partial",
+              "Payhawk Invoice Fetching Agent": "partial",
+              "Perplexity-User": "partial",
+              "PerplexityBot": "partial",
+              "PetalBot": "partial",
+              "PhindBot": "partial",
+              "Poggio-Citations": "partial",
+              "Poseidon Research Crawler": "partial",
+              "QualifiedBot": "partial",
+              "Querit-SearchBot": "partial",
+              "QueritBot": "partial",
+              "QuillBot": "partial",
+              "QwenBot": "partial",
+              "Reflectionbot": "partial",
+              "SBIntuitionsBot": "partial",
+              "Scrapy": "partial",
+              "ScryBot": "partial",
+              "SemrushBot-OCOB": "partial",
+              "SemrushBot-SWA": "partial",
+              "Shap-User": "partial",
+              "ShapBot": "partial",
+              "Sidetrade indexer bot": "partial",
+              "Spider": "partial",
+              "TavilyBot": "partial",
+              "Terra Cotta": "partial",
+              "TerraCotta": "partial",
+              "Thinkbot": "partial",
+              "TikTokSpider": "partial",
+              "Timpibot": "partial",
+              "TongyiBot": "partial",
+              "Trae": "partial",
+              "TwinAgent": "partial",
+              "UseAI": "partial",
+              "VelenPublicWebCrawler": "partial",
+              "WARDBot": "partial",
+              "WRTNBot": "partial",
+              "Webzio-Extended": "partial",
+              "YaK": "partial",
+              "YandexAdditional": "partial",
+              "YandexAdditionalBot": "partial",
+              "YiBot": "partial",
+              "YiyanBot": "partial",
+              "YouBot": "partial",
+              "ZanistaBot": "partial",
+              "aiHitBot": "partial",
+              "amazon-QBusiness": "partial",
+              "amazon-kendra": "partial",
+              "anthropic-ai": "partial",
+              "atlassian-bot": "partial",
+              "bedrockbot": "partial",
+              "bigsur.ai": "partial",
+              "cohere-ai": "partial",
+              "cohere-training-data-crawler": "partial",
+              "facebookexternalhit": "partial",
+              "iAskBot": "partial",
+              "iaskspider": "partial",
+              "iaskspider/2.0": "partial",
+              "imageSpider": "partial",
+              "img2dataset": "partial",
+              "kagi-fetcher": "partial",
+              "laion-huggingface-processor": "partial",
+              "meta-externalagent": "partial",
+              "meta-externalfetcher": "partial",
+              "meta-webindexer": "partial",
+              "nbot": "partial",
+              "netEstate Imprint Crawler": "partial",
+              "newsai": "partial",
+              "omgili": "partial",
+              "omgilibot": "partial",
+              "opencode": "partial",
+              "panscient.com": "partial",
+              "periplus": "partial",
+              "qodercli": "partial",
+              "quillbot.com": "partial",
+              "webzio-extended": "partial",
+              "wpbot": "partial",
+              "xAI-Grok": "partial"
+            },
+            "observed_at": "2026-12-05T23:44:35Z",
+            "run_id": 2,
+            "check": "robots_rules@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": null,
+            "response_ids": [
+              182
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/robots.txt"
+          },
+          "rules.tdmrep": {
+            "state": "absent",
+            "observed_at": "2026-12-05T23:44:37Z",
+            "run_id": 2,
+            "check": "directives@1",
+            "scope": "target",
+            "fetch_mode": "polite",
+            "robots_allowed": true,
+            "response_ids": [
+              185,
+              257
+            ],
+            "capture": [],
+            "evidence_url": "https://www.anmb.ro/.well-known/tdmrep.json"
+          }
+        }
+      },
+      "capture": {
+        "impersonated": false,
+        "browser": false,
+        "against_robots": false
+      },
+      "latest_attempts": {
+        "activity.last_modified": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.latest_source": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "activity.wp_latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "activity@1",
+          "capture": []
+        },
+        "asset.cover": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:44Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.icon": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:44Z",
+          "run_id": 2,
+          "error": null,
+          "check": "assets@1",
+          "capture": []
+        },
+        "asset.screenshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:44Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "browser.status": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:44Z",
+          "run_id": 2,
+          "error": "option --browser is off",
+          "check": "browser@1",
+          "capture": []
+        },
+        "code_links": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "crtsh.first_cert": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "crtsh@1",
+          "capture": []
+        },
+        "dns.addresses": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:16Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "dns.resolves": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:16Z",
+          "run_id": 2,
+          "error": null,
+          "check": "dns@1",
+          "capture": []
+        },
+        "feed.latest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:28Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "feed.urls": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:28Z",
+          "run_id": 2,
+          "error": null,
+          "check": "feeds@1",
+          "capture": []
+        },
+        "github.repo": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "github.stats": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:38Z",
+          "run_id": 2,
+          "error": null,
+          "check": "github@1",
+          "capture": []
+        },
+        "http.elapsed_ms": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.final_url": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.outcome": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.redirects": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.server": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "http.status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "home@1",
+          "capture": []
+        },
+        "humans_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "jsonld.org": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.same_as": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "jsonld.types": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "jsonld@1",
+          "capture": []
+        },
+        "legal.clauses": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": "no legal page",
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.imprint": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.privacy": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "legal.terms": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "legal@1",
+          "capture": []
+        },
+        "llms_full_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "llms_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "manifest": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "page.copyright_year": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.description": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.generator": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.lang": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.og_title": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.site_name": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.title": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "page.words": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "meta@1",
+          "capture": []
+        },
+        "pages": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "pages@1",
+          "capture": []
+        },
+        "privacy.consent": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.cookies": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "privacy.trackers": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "privacy@1",
+          "capture": []
+        },
+        "robots.blocked_agents": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.disallow_all": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.present": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "robots.sitemaps": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots@1",
+          "capture": []
+        },
+        "rules.ai_txt": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.content_usage_header": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.copyright": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.evidence": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.license": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.meta_robots": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "rules.robots": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.robots_ai": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "robots_rules@1",
+          "capture": []
+        },
+        "rules.summary": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "rules_summary@1",
+          "capture": []
+        },
+        "rules.tdmrep": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "directives@1",
+          "capture": []
+        },
+        "security_txt.contact": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "security_txt.url": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        },
+        "sitemap.latest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.url_count": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "sitemap.urls": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:19Z",
+          "run_id": 2,
+          "error": null,
+          "check": "sitemap@1",
+          "capture": []
+        },
+        "social": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:37Z",
+          "run_id": 2,
+          "error": null,
+          "check": "social@1",
+          "capture": []
+        },
+        "status": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "status.reason": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "status@1",
+          "capture": []
+        },
+        "tech.cdn": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.challenge": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tech.detected": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tech@1",
+          "capture": []
+        },
+        "tls.issuer": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.not_after": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.problem": {
+          "state": "absent",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "tls.valid": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:18Z",
+          "run_id": 2,
+          "error": null,
+          "check": "tls@1",
+          "capture": []
+        },
+        "wayback.first": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.last": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.months": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wayback.snapshot": {
+          "state": "unknown",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": "skipped: --no-slow",
+          "check": "wayback@1",
+          "capture": []
+        },
+        "wikidata.inception": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.item": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikidata.label": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:39Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikidata@1",
+          "capture": []
+        },
+        "wikipedia.refs": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:42Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wikipedia@1",
+          "capture": []
+        },
+        "wp.rest": {
+          "state": "found",
+          "observed_at": "2026-12-05T23:44:35Z",
+          "run_id": 2,
+          "error": null,
+          "check": "wellknown@1",
+          "capture": []
+        }
+      },
+      "assets": {
+        "icon": "anmb_ro/14/icon.webp"
+      }
+    }
+  ]
+}
