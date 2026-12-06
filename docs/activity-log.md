@@ -185,6 +185,8 @@
 - org v0.99.0 (data 2026-12-06T00:40:17Z) links 412 of 568 CNSP IDs. Our DB gets it when ciulei rebuilds the crosswalk; then run `build_db.py` again.
 - CNSP 2363 has a typo in the source ("Infrstructurii"), so org does not link it. We keep the names as CNSP publishes them and do not fix the typo in `data/`:
   the data must match the source, and the next run would undo a fix. The cost: 2363 stays unlinked until CNSP or ciulei fixes it.
+- ciulei crosswalk on org v0.99.0 (published): linked 338, linked_no_cif 63, unmatched 163, placeholder 4. DB rebuilt: 401 of 564 real institutions link.
+  4 rows lost a link: 2826 (intended by org), and 2349, 2357, 2371 (an org regression, reported to org by ciulei).
 
 ### 2026-12-06 — Public MCP endpoint: build part (Sonnet)
 
