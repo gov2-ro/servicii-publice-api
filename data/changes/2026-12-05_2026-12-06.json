@@ -1,0 +1,71 @@
+{
+ "institutions": {
+  "added": [],
+  "changed": {},
+  "counts": {
+   "added": 0,
+   "changed": 0,
+   "new": 568,
+   "old": 568,
+   "removed": 0
+  },
+  "removed": [],
+  "stability": {
+   "renumbered": {
+    "count": 0,
+    "pairs": []
+   },
+   "same_id_other_identity": {
+    "count": 0,
+    "ids": []
+   }
+  }
+ },
+ "new_run_date": "2026-12-06",
+ "old_run_date": "2026-12-05",
+ "services": {
+  "added": [],
+  "changed": {
+   "908": [
+    "access_url",
+    "beneficiaries",
+    "categories",
+    "channels",
+    "detail_available",
+    "domain",
+    "fee",
+    "fee_free",
+    "info_url",
+    "last_updated",
+    "legal_basis",
+    "list_source",
+    "required_documents",
+    "result",
+    "short_description",
+    "steps",
+    "term_average_days",
+    "term_max_days",
+    "term_text",
+    "who_can_apply"
+   ]
+  },
+  "counts": {
+   "added": 0,
+   "changed": 1,
+   "new": 3354,
+   "old": 3354,
+   "removed": 0
+  },
+  "removed": [],
+  "stability": {
+   "renumbered": {
+    "count": 0,
+    "pairs": []
+   },
+   "same_id_other_identity": {
+    "count": 0,
+    "ids": []
+   }
+  }
+ }
+}

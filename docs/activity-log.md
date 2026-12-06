@@ -180,3 +180,20 @@
 
 **Decided**
 - Link rule: `linked` and `linked_no_cif`; never `unmatched` (ciulei rule). The crosswalk stays in ciulei; this project does not copy it.
+
+### 2026-12-06 — Change tracking and ID stability check
+
+**Done**
+- Wrote `scripts/diff_runs.py` and `tests/test_diff_runs.py` (5 tests, standard library only). The script compares two runs by ID and writes `data/changes/<old>_<new>.json`.
+- Full new fetch in a clean worktree (empty cache): 4,115 requests in 4,314 s, 0 failed URLs, 44 retries after a 5xx or a timeout. A second `fetch` filled 1 gap (1 request, 4,071 cache hits). Cache: 4,072 files.
+- Parse: services 3,354 (list rows 3,354), institutions 568, 0 duplicate IDs, 0 unknown institutions. `build_db.py` counts match. Tests: 26 pass. Eval numbers did not move (dev h@5 0.967, holdout h@5 0.800).
+- Diff `git:HEAD` (2026-12-05) against the new run (2026-12-06): services added 0, removed 0, changed 1 (ID 908); institutions added 0, removed 0, changed 0.
+- ID stability: `same_id_other_identity` 0 and `renumbered` 0, for services (3,354) and for institutions (568). The CNSP IDs stayed the same over one day. The check covers one day only.
+
+**Hard**
+- Service 908 changed because of the unstable list order, not because of the site. On 2026-12-05 the list never showed 908, so it had list fields only. In this run the list showed it, so it now has its own detail page (`detail_available` true, 20 fields filled). Missing-detail services: 3 -> 2; IDs seen only on institution pages: 4 -> 3 (906, 1727, 1994 remain).
+- `tests/test_db_search.py` hard-coded 271 services without detail. It is now 270 (268 shared-slug plus 2 missing). I changed the number, which is outside the brief's file list.
+
+**Decided**
+- The diff compares all fields, lists included, and uses `fold()` from `search.py` for the identity. A service identity is (folded name, institution_id); equal names inside one institution would collide. Cost of the alternative (ID only): it cannot detect a reused ID.
+- Old snapshots stay in git; the script reads them with `git show`. Alternative (copy snapshots): it adds MB to the repository.
