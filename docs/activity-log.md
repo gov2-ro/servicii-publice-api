@@ -173,6 +173,8 @@
 **Done**
 - `build_db.py` reads ciulei `data/cnsp-org/crosswalk.csv` in place. Baseline: org v0.94.1 (47bfd3e), ciulei 5de25de. linked 318, linked_no_cif 59, unmatched 187, placeholder 4.
   `get_institution` shows the org record for 377 of 564 real institutions.
+- Update, same day: org added 17 reviewed aliases from its CNSP queue (org build 2026-12-06T00:10:13Z, not pushed by org yet). Rebuilt the DB:
+  linked 333, linked_no_cif 66, unmatched 165, placeholder 4. Now 399 of 564 real institutions link (`meta.org_links_linked` = 399).
 
 **Hard**
 - org reported 386 links (v0.93.0) and the crosswalk gave 377. No link was missing: v0.94.1 has 387 org links, and 10 of them point to unreviewed P records
