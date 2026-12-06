@@ -33760,15 +33760,42 @@
   "slug": "autorizarea-unitatilor-care-desfasoara-activitati-in-domeniul-sanatatii-si-bunastarii-animalelor-5",
   "url": "https://serviciipublice.gov.ro/serviciu/autorizarea-unitatilor-care-desfasoara-activitati-in-domeniul-sanatatii-si-bunastarii-animalelor-5",
   "name": "Autorizarea unităților care desfășoară activități în domeniul sănătății și bunăstării animalelor",
+  "short_description": "Autorizarea unităților care desfășoară activități în domeniul sănătății și bunăstării animalelor ( târguri de animale vii, exploatație de producție în domeniul acvaculturii)",
   "institution_id": 2573,
   "institution_name": "Autoritatea Naţională Sanitară Veterinară şi pentru Siguranţa Alimentelor",
+  "legal_basis": "ORDIN Nr. 16*)din 16 martie 201 pentru aprobarea Normei sanitare veterinare privind procedura de înregistrare/autorizare sanitar-veterinară a unităţilor/centrelor de colectare/exploataţiilor de origine şi a mijloacelor de transport din domeniul sănătăţii şi al bunăstării animalelor",
   "digitisation_level": "La ghișeu",
-  "domain": "",
-  "detail_available": false,
-  "shared_slug_owner_id": null,
-  "list_source": "institution_page",
+  "last_updated": "2026-07-17",
+  "categories": [
+   "Servicii pentru mediul de afaceri (avize/autorizatii /acreditari/ ordine)"
+  ],
+  "domain": "Certificari, Avize, Autorizari",
+  "beneficiaries": "Persoane juridice",
+  "fee_free": false,
+  "access_url": "",
+  "info_url": "",
+  "who_can_apply": "Persoane juridice",
+  "required_documents": [
+   "Documente conform prevederilor legale"
+  ],
+  "steps": [
+   "Analiză documentație;",
+   "Solicitare completare documentație ( după caz);",
+   "Vizită de evaluare la fata locului și întocmire referat de evaluare;",
+   "Acordare termen remediere deficiențe ( după caz);",
+   "Verificare remediere deficiențe ( după caz);",
+   "Acordare document autorizare ( după caz)."
+  ],
+  "term_text": "Termen mediu de soluționare: 20 zile. Termen maxim: 30 zile.",
+  "term_average_days": 20,
+  "term_max_days": 30,
+  "fee": "Valoarea taxei: 326 Taxa se plătește la ghișeu. Reglementare: ORDIN nr. 96 din 22 iulie 2014privind aprobarea tarifelor aplicabile în domeniul sanitar-veterinar şi pentru siguranţa alimentelor, cu modificările și completările ulterioare",
+  "result": "Autorizație sanitar-veterinară și pentru siguranța alimentelor",
+  "channels": [],
   "life_events": [],
-  "business_events": []
+  "business_events": [],
+  "detail_available": true,
+  "list_source": "list"
  },
  {
   "id": 909,

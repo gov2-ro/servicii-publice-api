@@ -39,7 +39,7 @@ class TestBuild(Base):
 
     def test_detail_flag(self):
         n = self.conn.execute("SELECT count(*) FROM services WHERE detail_available = 0").fetchone()[0]
-        self.assertEqual(n, 271)
+        self.assertEqual(n, 270)
 
     def test_placeholders(self):
         ids = {r[0] for r in self.conn.execute("SELECT id FROM institutions WHERE is_placeholder = 1")}

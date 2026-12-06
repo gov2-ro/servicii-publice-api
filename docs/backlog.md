@@ -6,7 +6,7 @@
 - [x] Find the 4 service IDs that the list never showed. Found on the institution pages (IDs 906, 908, 1727, 1994); now 3,354 of 3,354.
 - [ ] Decide how to get detail data for the 268 services that share a URL with another service (see Verified limits).
 - [ ] Fetch `/servicii?domainSlug=<slug>` pages if the `domain` column (96 % filled) must be complete.
-- [ ] Change tracking between runs (new, changed and removed services). Also check that the CNSP IDs stay the same between runs (ciulei assumes it).
+- [x] Change tracking between runs (new, changed and removed services). Also check that the CNSP IDs stay the same between runs (ciulei assumes it). `scripts/diff_runs.py`, 2026-12-06: 0 renumbered, 0 same ID with another identity (3,354 services, 568 institutions).
 - [x] Export to SQLite for the explorer and the MCP server (brief: `docs/briefs/db-and-mcp.md`). `scripts/build_db.py` builds `data/cnsp.sqlite`, 2026-12-05.
 
 ## Link and extend

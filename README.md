@@ -20,7 +20,8 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 2. `uv run scripts/scrape.py fetch` downloads the site to `cache/` (1 request each second, about 70 minutes).
 3. `uv run scripts/scrape.py parse` reads only `cache/` and writes `data/` (JSON, CSV, `meta.json`).
 4. Add `--limit 3` to `fetch` for a short test, `--refresh` to download again, `--debug` for verbose logs.
-5. Brief and design: `docs/briefs/scrape-cnsp.md`. Open items: `docs/backlog.md`.
+5. `uv run scripts/diff_runs.py` compares the new `data/` with the last commit (`--old git:HEAD`, or a directory). It lists added, removed and changed services and institutions by ID. It checks that the IDs stay stable. It writes `data/changes/<old>_<new>.json`.
+6. Brief and design: `docs/briefs/scrape-cnsp.md`. Open items: `docs/backlog.md`.
 
 ## Database and MCP server
 - `uv run scripts/build_db.py` builds `data/cnsp.sqlite` from `data/` (offline, not in git). `uv run python -m unittest discover -s tests` runs the offline tests.

@@ -1,6 +1,6 @@
 {
  "source": "https://serviciipublice.gov.ro",
- "run_date": "2026-12-05",
+ "run_date": "2026-12-06",
  "counts": {
   "services": 3354,
   "service_list_rows": 3354,
@@ -8,13 +8,12 @@
   "domains": 73,
   "life_events": 45,
   "business_events": 37,
-  "services_missing_detail": 3,
+  "services_missing_detail": 2,
   "services_without_own_detail_page": 268
  },
  "checks": {
   "ids_only_on_institution_pages": [
    906,
-   908,
    1727,
    1994
   ],
@@ -25,10 +24,10 @@
   "unknown_institution_service_ids": []
  },
  "last_fetch": {
-  "requests": 79,
-  "cache_hits": 3931,
+  "requests": 1,
+  "cache_hits": 4071,
   "errors": 0,
-  "seconds": 81
+  "seconds": 9
  },
  "field_coverage": {
   "id": 1.0,
@@ -53,7 +52,7 @@
   "term_average_days": 0.401,
   "term_max_days": 0.738,
   "term_text": 0.75,
-  "channels": 0.92,
+  "channels": 0.919,
   "result": 0.95,
   "last_updated": 1.0,
   "life_events": 0.0,
