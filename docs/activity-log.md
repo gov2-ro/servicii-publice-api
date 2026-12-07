@@ -321,4 +321,8 @@
 - `pack.sh` on macOS added extended attributes; GNU tar printed warnings. Fixed with `COPYFILE_DISABLE=1 --no-xattrs --no-mac-metadata` (4d4ffaf).
 **Decided**
 - Deploy folder on the VPS: `~/g2-dev/servicii-mcp/servicii-mcp-<run_date>/`, one folder for each data run, next to the Baby INA clone. The old folder stays for rollback. Not `/tmp` (cleared on reboot).
+- Acceptance (report of vps-mcp0, 2026-12-07): DEP01 OK (initialize, 5 tools); DEP02 OK (281 and 282 in the top 3); DEP03 OK (70,000 B gives 413; the burst limit stops call 60);
+  DEP04 OK (log written, 0 IP addresses in it). DEP05 (stop and rollback) waits for the owner. Backup of the tunnel file: `/etc/cloudflared/config.yml.bak-2026-12-07`.
+- The call log was mode 0644. It holds no address, but Opus added `UMask=0027` and `LogsDirectoryMode=0750` to the unit. It takes effect with the next deploy;
+  the existing file needs `chmod 0640` once.
 

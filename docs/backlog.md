@@ -46,7 +46,9 @@
 - [ ] Owner: review `data/eval/holdout.csv` (10 questions; the builder chose the answers by reading the data; "alocatie copil" is 2498, not `none` as the brief said).
 - [x] Public MCP endpoint, build part (brief: `docs/briefs/mcp-endpoint.md`): `--http` mode, `deploy/`, `tests/test_mcp_http.py`, 2026-12-06.
 - [x] Public MCP endpoint `https://api-servicii.gov2.ro/mcp` live on the VPS, 2026-12-07 (data of 2026-12-06). The owner ran the root steps; session vps-mcp0 prepared them.
-- [ ] Add the public endpoint to a client (Claude Code or claude.ai connector) and announce it, when the owner wants.
+- [x] Client: Claude Code user config `servicii-publice` (HTTP, all projects), 2026-12-07. claude.ai connector: the owner adds it (Settings, Connectors).
+- [ ] Waits for owner: DEP05 on the VPS (stop and rollback check, needs sudo), and `sudo chmod 0640 /var/log/servicii-mcp/servicii-calls.jsonl` once.
+- [ ] MCP endpoint: prove the per-client rate limit behind Cloudflare (client key from X-Forwarded-For). From one machine, a missing header gives the same result (limit at call 60). Test from 2 networks.
 - [~] Search quality: "cum îmi fac pașaport" puts 2050 (cult leaders' diplomatic passport) at rank 1 with `high`; the real service 291 is not in the top 6. Causes: word forms (pașaport/pașapoarte), rank of long names, a too lax confidence rule. Brief: `docs/briefs/search-confidence.md`.
 
 ## Verified limits

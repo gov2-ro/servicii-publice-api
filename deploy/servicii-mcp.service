@@ -25,6 +25,9 @@ MemorySwapMax=0
 # Hardening. The service reads /opt/servicii-mcp and writes only its log folder.
 # systemd creates /var/log/servicii-mcp for the service user.
 LogsDirectory=servicii-mcp
+LogsDirectoryMode=0750
+# New files (the call log) get mode 0640: no read access for other users.
+UMask=0027
 NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=true
