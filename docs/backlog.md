@@ -26,7 +26,7 @@
 - [x] Find other platforms that are not in the CNSP list. Round 2, 2026-12-06: 17 manual hosts added (4 guessed hosts with no DNS removed); all 110 hosts profiled (brief: `docs/briefs/platforms-round2.md`, summary: `docs/platforms-summary.md`).
 - [x] Ingest ROePAS (roepas.ro), the ADR catalogue with local services. Brief: `docs/briefs/roepas.md`. Run 2026-12-07, see the activity log: 6,079 procedures, 2,875 institutions, 99 information pages in `data/roepas/`.
       Overlap with CNSP: 0 exact, 64 close, 6,015 none. ROePAS is nearly all new content (local services).
-- [ ] ROePAS: decide the search integration (a later brief). Open points: ROePAS has 6,079 procedures against 3,354 CNSP services, so it would change the ranking; flag the source in each hit.
+- [~] ROePAS in the DB and the MCP server: new tools `find_local_services` and `get_procedure`; `find_services` stays CNSP only. Brief: `docs/briefs/roepas-search.md`.
 - [ ] ROePAS: 9 procedures in the search index return HTTP 404 on their page (stale index rows). They keep the list fields only (`detail_available=false`). Check them again at the next run.
 - [ ] ROePAS: fetch the 99 information pages and the 2,875 institution pages if the text or the contact data is needed (not fetched; the list fields only).
 - [x] ROePAS: `procedures.json` (34 MB) and `procedures.csv` (12 MB) stay in git. Decided by Opus, 2026-12-07: gzip makes them 4.1 MB and 2.0 MB, and git stores later runs as deltas.
@@ -47,7 +47,7 @@
 - [x] Public MCP endpoint, build part (brief: `docs/briefs/mcp-endpoint.md`): `--http` mode, `deploy/`, `tests/test_mcp_http.py`, 2026-12-06.
 - [x] Public MCP endpoint `https://api-servicii.gov2.ro/mcp` live on the VPS, 2026-12-07 (data of 2026-12-06). The owner ran the root steps; session vps-mcp0 prepared them.
 - [ ] Add the public endpoint to a client (Claude Code or claude.ai connector) and announce it, when the owner wants.
-- [ ] Search: "cum îmi fac pașaport" gives as first hit the cult-leaders' diplomatic passport opinion (2050), with confidence `high`. CNSP has no plain passport service; the answer should be `low` with the scope note. Check the confidence rule.
+- [~] Search quality: "cum îmi fac pașaport" puts 2050 (cult leaders' diplomatic passport) at rank 1 with `high`; the real service 291 is not in the top 6. Causes: word forms (pașaport/pașapoarte), rank of long names, a too lax confidence rule. Brief: `docs/briefs/search-confidence.md`.
 
 ## Verified limits
 - [-] ROePAS search returns all rows in one call: `rows=10000` works (2,000 and 5,000 work too). The total changes between calls (9,050, 8,959): two index states answer in turn. We merge 3 calls by ID (9,053 rows). Checked 2026-12-07.
