@@ -26,7 +26,8 @@
 - [x] Find other platforms that are not in the CNSP list. Round 2, 2026-12-06: 17 manual hosts added (4 guessed hosts with no DNS removed); all 110 hosts profiled (brief: `docs/briefs/platforms-round2.md`, summary: `docs/platforms-summary.md`).
 - [x] Ingest ROePAS (roepas.ro), the ADR catalogue with local services. Brief: `docs/briefs/roepas.md`. Run 2026-12-07, see the activity log: 6,079 procedures, 2,875 institutions, 99 information pages in `data/roepas/`.
       Overlap with CNSP: 0 exact, 64 close, 6,015 none. ROePAS is nearly all new content (local services).
-- [~] ROePAS in the DB and the MCP server: new tools `find_local_services` and `get_procedure`; `find_services` stays CNSP only. Brief: `docs/briefs/roepas-search.md`.
+- [x] ROePAS in the DB and the MCP server: new tools `find_local_services` and `get_procedure`; `find_services` stays CNSP only. Brief: `docs/briefs/roepas-search.md`. Live as v1.3.0 on 2026-12-07.
+- [ ] ROePAS search: a request for a document ranks the extension ("Prelungire") above the issue ("certificat de urbanism Sector 3": 11356205 above 11294022). Add the question to `roepas_gold.csv`; consider a small penalty for "prelungire", "duplicat" and "modificare" when the query does not have them.
       Built 2026-12-07 in a worktree, waits for the Opus review, the commit and the deploy (the owner must say yes to the deploy; the tarball has `search_roepas.py` and 7 tools).
       Overlap again: 482 of 6,079 procedures match 218 CNSP services (before: 64); hand check 30/30 same service type. ROePAS eval: gold h@1 0.967, h@5 1.000; holdout h@1 0.917, h@5 1.000 (optimistic: wide gold sets).
 - [ ] ROePAS search: write a harder gold set (one right ID each, questions from real users) and a better `confidence` rule for local queries ("taxa pe clădiri" gets `high` and wrong results).

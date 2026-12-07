@@ -415,3 +415,10 @@
 - One confidence rule for both catalogues, from `search.py`. Cost of the alternative (a separate copy): the two rules drift apart.
 - The `local_note` on each `high` CNSP answer stays (the brief asked for it). It adds about 200 bytes to each answer. Remove it if the call log shows that clients ignore it.
 
+### 2026-12-07 — v1.3.0 live on the VPS
+**Done**
+- The owner deployed `servicii-mcp-2026-12-06-v1.3.0` (unit reinstalled, `deploy.sh`). Check from the Mac: `initialize` gives v1.3.0, "Servicii publice (CNSP și ROePAS)"; `tools/list` gives 7 tools.
+  `find_local_services("certificat de urbanism Sector 3")` gives `high`, ROePAS, data date 2026-12-07; `find_services("cum îmi fac pașaport")` gives 288, 286, 291, all `low`.
+**Hard**
+- "certificat de urbanism Sector 3": rank 1 is the extension of the certificate (11356205); the certificate itself (11294022) is at rank 2. Add to the ROePAS eval.
+
