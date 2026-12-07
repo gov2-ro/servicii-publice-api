@@ -35,7 +35,7 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 
 ## Public endpoint
 - `uv run scripts/mcp_server.py --http 127.0.0.1:8772` serves the same 7 tools over Streamable HTTP at `/mcp` (settings: `SERVICII_*`, database: `CNSP_DB`). Stdio mode does not change.
-- The VPS files are in `deploy/` (owner steps in `deploy/README.md`). `bash deploy/pack.sh` builds `dist/servicii-mcp-<run_date>.tar.gz`. Address: `https://api-servicii.gov2.ro/mcp`. Brief: `docs/briefs/mcp-endpoint.md`.
+- The VPS files are in `deploy/` (owner steps in `deploy/README.md`). `bash deploy/pack.sh` builds `dist/servicii-mcp-<run_date>-v<version>.tar.gz`. Address: `https://api-servicii.gov2.ro/mcp`. Brief: `docs/briefs/mcp-endpoint.md`.
 - The server logs each call (tool, arguments, count, confidence) and no client address.
 
 ## Platforms

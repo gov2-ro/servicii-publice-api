@@ -33,14 +33,14 @@ Layout on the VPS:
 On the Mac, in the project folder:
 
 ```sh
-bash deploy/pack.sh                 # builds the database, writes dist/servicii-mcp-<run_date>.tar.gz and prints its SHA-256
-scp dist/servicii-mcp-<run_date>.tar.gz <vps>:/tmp/
+bash deploy/pack.sh                 # builds the database, writes dist/servicii-mcp-<run_date>-v<version>.tar.gz and prints its SHA-256
+scp dist/servicii-mcp-<run_date>-v<version>.tar.gz <vps>:/tmp/
 ```
 
 On the VPS:
 
 ```sh
-cd /tmp && tar xzf servicii-mcp-<run_date>.tar.gz && cd servicii-mcp-<run_date>
+cd /tmp && tar xzf servicii-mcp-<run_date>-v<version>.tar.gz && cd servicii-mcp-<run_date>-v<version>
 ss -ltnp | grep 8772                # must print nothing: the port is free
 ```
 
@@ -117,6 +117,8 @@ A new run of the data means a new tarball:
 2. On the VPS: unpack it in a new folder, run `bash deploy/deploy.sh`. It replaces the database in one step and restarts the service.
 
 A change of the server code needs the same two steps. A new `mcp` version needs a new run of `deploy.sh`.
+A change of `servicii-mcp.service` also needs: `install -m 0644 deploy/servicii-mcp.service /etc/systemd/system/` and `systemctl daemon-reload`, before `deploy.sh`.
+The tarball name holds the data date and the server version (`servicii-mcp-<run_date>-v<version>`). Keep the previous folder for a rollback.
 
 ## Problems seen
 

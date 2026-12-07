@@ -17,7 +17,8 @@ if [ "$BUILD" = 1 ]; then uv run scripts/build_db.py; fi
 RUN_DATE="$(sqlite3 data/cnsp.sqlite "SELECT value FROM meta WHERE key='run_date'")"
 [ -n "$RUN_DATE" ] || { echo "ERROR: meta.run_date is empty" >&2; exit 1; }
 
-NAME="servicii-mcp-$RUN_DATE"
+VERSION="$(sed -n 's/^SERVER_VERSION = "\(.*\)"$/\1/p' scripts/mcp_server.py)"
+NAME="servicii-mcp-$RUN_DATE-v$VERSION"  # a new server version on the same data gets a new folder: the old one stays for rollback
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/$NAME/app" "$STAGE/$NAME/data" "$STAGE/$NAME/deploy" dist

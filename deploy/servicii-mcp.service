@@ -18,7 +18,7 @@ ExecStart=/opt/servicii-mcp/venv/bin/python /opt/servicii-mcp/app/mcp_server.py 
 Restart=on-failure
 RestartSec=5
 
-# The database is one read-only file of about 9 MB. Above this limit systemd stops the process and restarts it.
+# The database is one read-only file of about 57 MB (CNSP and ROePAS). Above this limit systemd stops the process and restarts it.
 MemoryMax=256M
 MemorySwapMax=0
 
