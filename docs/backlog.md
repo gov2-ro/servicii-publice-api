@@ -23,7 +23,7 @@
 - [x] Platform register and the `/platform` profile command (brief: `docs/briefs/platforms.md`). 93 hosts. `profile` tested on portal.rna.ro, cna.ro,
       edirect.e-guvernare.ro (all `active`), 2026-12-05. Periplus reads its own `periplus.toml` (contact: the URL https://gov2.ro, not a person).
 - [x] Find other platforms that are not in the CNSP list. Round 2, 2026-12-06: 17 manual hosts added (4 guessed hosts with no DNS removed); all 110 hosts profiled (brief: `docs/briefs/platforms-round2.md`, summary: `docs/platforms-summary.md`).
-- [ ] Waits for owner: ingest ROePAS (roepas.ro), the ADR catalogue with local services (about 6,200 requests at 1 request/s, about 2 hours). Brief: `docs/briefs/roepas.md`.
+- [~] Ingest ROePAS (roepas.ro), the ADR catalogue with local services (about 6,200 requests at 1 request/s, about 2 hours). Brief: `docs/briefs/roepas.md`.
       Why: CNSP has no local services (building permit, local taxes); ROePAS has them. Then measure the overlap with CNSP and decide the search integration.
 - [ ] Platforms: find the real hosts of the ONRC portal, CNAS PIAS, aici.gov.ro and the ANCPI geoportal, and add them.
 - [ ] Platforms: run the 11 `no-dns` and 9 `offline` hosts again from another network, and check `pfinternet.anaf.ro` (404 on root) for the real SPV login path.

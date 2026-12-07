@@ -1,6 +1,6 @@
 # Brief: ingest ROePAS (roepas.ro), the second catalogue of ADR
 
-Owner of the brief: Opus, 2026-12-07. Builder: Sonnet. Status: waits for the owner's yes (about 6,200 requests).
+Owner of the brief: Opus, 2026-12-07. Builder: Sonnet. The owner approved the full fetch (about 6,200 requests) on 2026-12-07.
 Goal: get the ROePAS procedures, institutions and information pages into `data/roepas/`, and measure the overlap with CNSP.
 ROePAS lists local services (city halls, county bodies). CNSP does not. Our search answers those questions only with a scope note today.
 
