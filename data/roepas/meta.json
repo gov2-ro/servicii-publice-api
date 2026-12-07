@@ -1,5 +1,6 @@
 {
  "source": "https://roepas.ro",
+ "run_date": "2026-12-07",
  "list_tries": [
   [
    9050,
@@ -39,7 +40,14 @@
   "contact_email": 6066
  },
  "overlap_with_cnsp": {
-  "close": 64,
-  "none": 6015
+  "close": 453,
+  "exact": 29,
+  "none": 5597
+ },
+ "overlap_methods": {
+  "name": 190,
+  "name+inst": 29,
+  "none": 5597,
+  "ratio": 263
  }
 }

@@ -21,7 +21,7 @@ NAME="servicii-mcp-$RUN_DATE"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/$NAME/app" "$STAGE/$NAME/data" "$STAGE/$NAME/deploy" dist
-cp scripts/mcp_server.py scripts/search.py "$STAGE/$NAME/app/"
+cp scripts/mcp_server.py scripts/search.py scripts/search_roepas.py "$STAGE/$NAME/app/"
 cp data/cnsp.sqlite "$STAGE/$NAME/data/"
 cp deploy/README.md deploy/deploy.sh deploy/pack.sh deploy/servicii-mcp.service deploy/servicii.env.example deploy/cloudflared-ingress.yml "$STAGE/$NAME/deploy/"
 (cd "$STAGE/$NAME" && find app data deploy -type f | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS)

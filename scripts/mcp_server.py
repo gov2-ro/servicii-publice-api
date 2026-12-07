@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["mcp==2.3.0"]
 # ///
-"""MCP server: find a public service of the CNSP catalogue from a question in Romanian. Read-only, no network.
+"""MCP server: find a public service of the CNSP catalogue, or a local procedure of the ROePAS catalogue, from a question in Romanian. Read-only, no network.
 
   uv run scripts/mcp_server.py [--db data/cnsp.sqlite]            # stdio (default)
   uv run scripts/mcp_server.py --http 127.0.0.1:8772              # Streamable HTTP at /mcp; SERVICII_ALLOWED_HOSTS is required
@@ -32,14 +32,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import search  # noqa: E402
+import search_roepas  # noqa: E402
 
 SERVER_NAME = "cnsp-services"
-SERVER_VERSION = "1.2.0"
+SERVER_VERSION = "1.3.0"
 LOG = logging.getLogger("servicii")
 MCP_PATH = "/mcp"
 CALL_LOG_NAME = "servicii-calls.jsonl"
 STDIO_CLIENT = "stdio"
 SOURCE = "Catalogul Național al Serviciilor Publice (serviciipublice.gov.ro), ADR"
+ROEPAS_SOURCE = search_roepas.SOURCE
+ROEPAS_TOOLS = ("find_local_services", "get_procedure")
+MAX_FIELD_CHARS = 2000
+MAX_LIST_ITEMS = 100
 NOTE = ("Datele sunt orientative; verificați pe site-ul oficial. / The data is for orientation only; check the official site.")
 MAX_QUERY = 300
 URL_WARNING = "This URL shows another service with the same name. Do not read that page as the details of this service."
@@ -54,16 +59,25 @@ INSTRUCTIONS = (
     "Un rezultat cu `variants` > 1 reprezintă mai multe servicii cu același nume (de exemplu, câte unul pe județ); ids în `variant_ids`.\n"
     "EN: Check `confidence`. When it is `low`, the answer can be wrong; read `scope_note` and tell the user. "
     "A result with `variants` > 1 stands for several services with the same name (for example one for each county); their ids are in `variant_ids`.\n"
-    + search.SCOPE_NOTE
+    + search.SCOPE_NOTE + "\n"
+    "RO: Pentru servicii locale (primărie, consiliu județean, instituții județene) folosește `find_local_services` (catalogul ROePAS), cu `county` sau `city` "
+    "sau cu numele locului în întrebare; apoi `get_procedure` pentru documente, formulare, termene și taxe. Fiecare rezultat are `source`. "
+    "ROePAS și CNSP sunt două cataloage separate; `cnsp_id` leagă o procedură de serviciul CNSP cu același nume.\n"
+    "EN: For local services (city hall, county bodies) use `find_local_services` (the ROePAS catalogue), with `county` or `city`, "
+    "or with a place name in the question; then `get_procedure` for documents, forms, time limits and fees. Each result has `source`. "
+    "ROePAS and CNSP are two separate catalogues; `cnsp_id` links a procedure to the CNSP service with the same name."
 )
+LOCAL_NOTE = ("For local services (city hall, county bodies) use the tool find_local_services (ROePAS catalogue). / "
+              "Pentru servicii locale (primărie, instituții județene) folosiți instrumentul find_local_services (catalogul ROePAS).")
 
 CALL_LOG_NOTICE = ("This server records each tool call (the arguments and the count of results) to improve the search. "
                    "It records no client address. Do not send personal or confidential information.")
 
 
-def build_instructions(run_date, log_calls=False):
+def build_instructions(run_date, log_calls=False, roepas_date=None):
     """The base text, the source with the data date, and, when the call log is on, one sentence about it."""
-    text = INSTRUCTIONS + f"\nSource: {SOURCE}; Autoritatea pentru Digitalizarea României. Data date: {run_date or 'unknown'}."
+    text = (INSTRUCTIONS + f"\nSources: {SOURCE}; {ROEPAS_SOURCE}. Autoritatea pentru Digitalizarea României. "
+            f"Data dates: CNSP {run_date or 'unknown'}; ROePAS {roepas_date or 'unknown'}.")
     return text + "\n" + CALL_LOG_NOTICE if log_calls else text
 
 
@@ -92,6 +106,17 @@ TOOL_SPECS = (
                           "limit": {"type": "integer", "minimum": 1, "maximum": 25, "default": 10}}, ["query"])},
     {"name": "get_institution", "title": "Get one institution",
      "description": f"One institution: record, parent chain, children and its services (at most {MAX_INSTITUTION_SERVICES}).",
+     "inputSchema": _obj({"id": {"type": "integer"}}, ["id"])},
+    {"name": "find_local_services", "title": "Find local services (ROePAS)",
+     "description": ("Find local public procedures (city hall, county bodies) in the ROePAS catalogue, by key words in Romanian. "
+                     "Optional place filter: `county` or `city`; a place name in the query also works. Not the CNSP catalogue (use find_services for that)."),
+     "inputSchema": _obj({
+         "query": {"type": "string", "minLength": 1, "maxLength": MAX_QUERY, "description": "Key words in Romanian, with a place name if you know it."},
+         "county": {"type": "string", "maxLength": 100, "description": "County, for example 'Constanța'. Bucharest is the county 'București'."},
+         "city": {"type": "string", "maxLength": 100, "description": "City, for example 'Lugoj' or 'Sector 3'. Used when `county` is empty."},
+         "limit": {"type": "integer", "minimum": 1, "maximum": 25, "default": 10}}, ["query"])},
+    {"name": "get_procedure", "title": "Get one local procedure (ROePAS)",
+     "description": "The full record of one ROePAS procedure (from find_local_services): documents, forms, issued documents, time limits, fees, legal acts, contact.",
      "inputSchema": _obj({"id": {"type": "integer"}}, ["id"])},
     {"name": "list_facets", "title": "List facets",
      "description": "The digitisation levels and the domains, with the number of services.",
@@ -236,6 +261,17 @@ class ToolError(ValueError):
     pass
 
 
+def _cut(v):
+    """Cut each text at MAX_FIELD_CHARS and each list at MAX_LIST_ITEMS (answers stay small)."""
+    if isinstance(v, str):
+        return v if len(v) <= MAX_FIELD_CHARS else v[:MAX_FIELD_CHARS] + "…"
+    if isinstance(v, list):
+        return [_cut(x) for x in v[:MAX_LIST_ITEMS]]
+    if isinstance(v, dict):
+        return {k: _cut(x) for k, x in v.items()}
+    return v
+
+
 class Service:
     def __init__(self, db_path, settings=None):
         """`settings` (HTTP mode) turns on the rate limit and, when set, the call log. Stdio mode passes none."""
@@ -246,7 +282,7 @@ class Service:
         self.log = CallLog(settings.log_dir, settings.log_max_bytes) if settings and settings.log_calls else None
 
     def instructions(self):
-        return build_instructions(self.meta.get("run_date"), self.log is not None)
+        return build_instructions(self.meta.get("run_date"), self.log is not None, self.meta.get("roepas_run_date"))
 
     def handle(self, name, args, client=STDIO_CLIENT):
         """The call path of both transports: rate limit, tool call, call log."""
@@ -259,7 +295,9 @@ class Service:
             self.log.record(known, args if known else None, env, int((time.perf_counter() - started) * 1000))
         return env
 
-    def envelope(self, data):
+    def envelope(self, data, name=""):
+        if name in ROEPAS_TOOLS:
+            return {"status": "ok", "source": ROEPAS_SOURCE, "snapshot_date": self.meta.get("roepas_run_date"), "note": NOTE, "data": data}
         return {"status": "ok", "source": SOURCE, "snapshot_date": self.meta.get("run_date"), "note": NOTE, "data": data}
 
     def call(self, name, args):
@@ -267,7 +305,7 @@ class Service:
             fn = getattr(self, f"tool_{name}", None)
             if name not in {s["name"] for s in TOOL_SPECS} or fn is None:
                 raise ToolError(f"Unknown tool {name!r}.")
-            return self.envelope(fn(**self._check(name, args)))
+            return self.envelope(fn(**self._check(name, args)), name)
         except ToolError as e:
             return {"status": "error", "source": SOURCE, "note": NOTE, "error": str(e)}
         except sqlite3.Error as e:
@@ -309,7 +347,9 @@ class Service:
         conf = rows[0]["confidence"] if rows else "low"
         res = {"count": len(rows), "confidence": conf, "results": out}
         if conf == "low":
-            res["scope_note"] = search.SCOPE_NOTE
+            res["scope_note"] = search.SCOPE_NOTE + " " + LOCAL_NOTE
+        else:
+            res["local_note"] = LOCAL_NOTE
         return res
 
     def _chain(self, inst_id):
@@ -342,6 +382,7 @@ class Service:
         for c in s["channels"]:
             c["recommended"] = bool(c["recommended"])
         s["institution_chain"] = self._chain(s["institution_id"])
+        s["local_note"] = LOCAL_NOTE
         if not s["detail_available"]:
             s["url_warning"] = URL_WARNING
             s["warning"] = ("Only list fields exist for this service. Its URL shows another service with the same name"
@@ -349,6 +390,45 @@ class Service:
         elif len(r) > 1:
             s["note"] = f"{len(r)} services share this slug; this is the one with the page."
         return s
+
+    def tool_find_local_services(self, query, county=None, city=None, limit=10):
+        rows, info = search_roepas.find_local_services(query, county or None, city or None, limit, conn=self.conn)
+        keep = ("id", "name", "institution_name", "county", "city", "availability", "url", "cnsp_id", "variants", "variant_ids")
+        out = []
+        for r in rows:
+            d = {k: r[k] for k in keep}
+            desc = r["description"] or ""
+            d["snippet"] = desc[:200] + ("…" if len(desc) > 200 else "")
+            d["detail_available"] = bool(r["detail_available"])
+            d["source"] = ROEPAS_SOURCE
+            out.append(d)
+        res = {"count": len(rows), "confidence": info["confidence"], "place_filter": info["place"], "results": out}
+        if info["place_dropped"]:
+            res["place_note"] = "No procedure matched the place in the question. The place was ignored; results come from all places."
+        if info["confidence"] == "low":
+            res["scope_note"] = ("The match is weak; the answer can be wrong. Try other key words, or find_services for central-administration services. / "
+                                 "Potrivirea este slabă; răspunsul poate fi greșit. Încercați alte cuvinte-cheie sau find_services pentru serviciile administrației centrale.")
+        return res
+
+    def tool_get_procedure(self, id):
+        r = self.conn.execute("SELECT * FROM roepas_procedures WHERE id = ? AND is_test = 0", (id,)).fetchone()
+        if r is None:
+            raise ToolError("No such procedure.")
+        rec = {k: r[k] for k in ("id", "name", "description", "institution_name", "county", "city", "domain", "category", "availability",
+                                 "last_update", "url", "apply_url")}
+        rec["detail_available"] = bool(r["detail_available"])
+        rec["source"] = ROEPAS_SOURCE
+        cn = self.conn.execute("SELECT id, name, url, institution_name FROM services WHERE id = ?", (r["cnsp_id"],)).fetchone() if r["cnsp_id"] else None
+        rec["cnsp_id"] = r["cnsp_id"]
+        rec["cnsp_service"] = dict(cn) | {"match": r["cnsp_method"]} if cn else None
+        if r["detail"]:
+            detail = json.loads(r["detail"])
+            for d in detail.get("documents", []):
+                d.pop("url", None)  # the forms list carries the URLs
+            rec.update(_cut(detail))
+        else:
+            rec["warning"] = "Only list fields exist for this procedure. Open `url` for the details."
+        return rec
 
     def tool_find_institutions(self, query, limit=10):
         rows = search.find_institutions(query, limit, conn=self.conn)
@@ -394,7 +474,7 @@ def build_mcp_server(service):
         return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(env, ensure_ascii=False, separators=(",", ":")))],
                                     structured_content=env, is_error=env["status"] == "error")
 
-    return Server(SERVER_NAME, version=SERVER_VERSION, title="Servicii publice (CNSP)", instructions=service.instructions(),
+    return Server(SERVER_NAME, version=SERVER_VERSION, title="Servicii publice (CNSP și ROePAS)", instructions=service.instructions(),
                   on_list_tools=on_list_tools, on_call_tool=on_call_tool)
 
 

@@ -3,6 +3,7 @@
 
   uv run scripts/roepas.py fetch [--limit N] [--refresh] [--debug]   # network -> cache/roepas/
   uv run scripts/roepas.py parse [--debug]                           # cache/roepas/ -> data/roepas/ (offline)
+  uv run scripts/roepas.py overlap                                   # procedures.json -> overlap.csv, meta.json (offline, no cache)
 
 Sources: the public JSON search (/search/search) gives all rows in one call. Each procedure has one
 server-rendered detail page (the data JSON of the page needs its own UUID, so we parse the HTML).
@@ -25,6 +26,7 @@ from selectolax.lexbor import LexborHTMLParser as HTML
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from search import fold  # noqa: E402
+from search_roepas import strip_inst, strip_place  # noqa: E402,F401  (strip_inst: used by tests)
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "cache" / "roepas"
@@ -350,41 +352,60 @@ def write_csv(path, rows, cols):
             w.writerow({k: (" | ".join(map(str, v)) if isinstance(v, list) else v) for k, v in r.items()})
 
 
-def strip_inst(name, inst):
-    """ROePAS procedure names end with ' - <institution>'. Remove that suffix for the CNSP match."""
-    fn, fi = fold(name), fold(inst)
-    if fi and fn.endswith(" " + fi):
-        fn = fn[: -len(fi)].strip()
-    return fn
+RATIO_MIN = 0.92
 
 
 def overlap(procs):
+    """Match each procedure to a CNSP service by the name without place suffix; the institution is not needed.
+
+    Methods: `name+inst` (equal name, same institution), `name` (equal name, other institution), `ratio` (SequenceMatcher >= RATIO_MIN
+    against all CNSP names). `ambiguous` is the count of CNSP services with that equal name."""
     cn = json.loads((ROOT / "data" / "services.json").read_text())
-    by_name, by_inst = {}, {}
+    by_name = {}
     for s in cn:
-        n, i = fold(s["name"]), fold(s["institution_name"])
-        by_name.setdefault(n, []).append(s)
-        by_inst.setdefault(i, []).append((n, s))
-    res = []
+        by_name.setdefault(fold(s["name"]), []).append(s)
+    cnames = sorted(by_name)
+    cache, res = {}, []
     for p in procs:
-        n, i = strip_inst(p["name"], p["institution_name"]), fold(p["institution_name"])
-        hit = ("none", None, 0.0)
+        n, i = strip_place(p), fold(p["institution_name"])
         same = by_name.get(n, [])
-        exact = [s for s in same if fold(s["institution_name"]) == i]
-        if exact:
-            hit = ("exact", exact[0]["id"], 1.0)
-        elif same:
-            hit = ("close", same[0]["id"], 1.0)  # same name, other institution
-        else:
-            best = (0.0, None)
-            for cname, s in by_inst.get(i, []):
-                sc = SequenceMatcher(None, n, cname).ratio()
-                if sc > best[0]:
-                    best = (sc, s["id"])
-            if best[0] >= 0.85:
-                hit = ("close", best[1], round(best[0], 3))
-        res.append({"roepas_id": p["id"], "level": hit[0], "cnsp_id": hit[1] or "", "score": hit[2]})
+        hit = ("none", None, 0.0, "none", 0)
+        if same:
+            exact = [s for s in same if fold(s["institution_name"]) == i]
+            hit = ("exact", exact[0]["id"], 1.0, "name+inst", len(same)) if exact else ("close", same[0]["id"], 1.0, "name", len(same))
+        elif len(n) >= 12:
+            if n not in cache:
+                best = (0.0, None)
+                for c in cnames:
+                    if abs(len(c) - len(n)) > 0.15 * len(n):
+                        continue
+                    m = SequenceMatcher(None, n, c)
+                    if m.real_quick_ratio() < RATIO_MIN or m.quick_ratio() < RATIO_MIN:
+                        continue
+                    r = m.ratio()
+                    if r > best[0]:
+                        best = (r, c)
+                cache[n] = best
+            r, c = cache[n]
+            if r >= RATIO_MIN:
+                hit = ("close", by_name[c][0]["id"], round(r, 3), "ratio", len(by_name[c]))
+        res.append({"roepas_id": p["id"], "level": hit[0], "cnsp_id": hit[1] or "", "score": hit[2], "method": hit[3], "ambiguous": hit[4]})
     return res
+
+
+def cmd_overlap(a):
+    """Write overlap.csv again from procedures.json (offline; no cache needed)."""
+    procs = json.loads((OUT / "procedures.json").read_text())
+    ov = overlap(procs)
+    write_csv(OUT / "overlap.csv", ov, OVERLAP_COLS)
+    log(json.dumps({f"{k[0]}/{k[1]}": v for k, v in Counter((r["level"], r["method"]) for r in ov).items()}))
+    meta = json.loads((OUT / "meta.json").read_text())
+    meta["overlap_with_cnsp"] = dict(sorted(Counter(r["level"] for r in ov).items()))
+    meta["overlap_methods"] = dict(sorted(Counter(r["method"] for r in ov).items()))
+    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
+
+
+OVERLAP_COLS = ["roepas_id", "level", "cnsp_id", "score", "method", "ambiguous"]
 
 
 def cmd_parse(a):
@@ -444,13 +465,14 @@ def cmd_parse(a):
                                                 ensure_ascii=False, indent=1, sort_keys=True) + "\n")
 
     ov = overlap(procs)
-    write_csv(OUT / "overlap.csv", ov, ["roepas_id", "level", "cnsp_id", "score"])
+    write_csv(OUT / "overlap.csv", ov, OVERLAP_COLS)
     det = [p for p in procs if p["detail_available"]]
 
     def cov(fn):
         return sum(1 for p in det if fn(p))
     meta = {
         "source": BASE,
+        "run_date": time.strftime("%Y-%m-%d"),
         "list_tries": data.get("tries"),
         "rows": len(rows),
         "procedures": len(procs),
@@ -486,11 +508,12 @@ def main():
     f.add_argument("--limit", type=int, help="test run: fetch only N procedure pages")
     f.add_argument("--refresh", action="store_true", help="fetch again, ignore the cache")
     p = sub.add_parser("parse")
+    sub.add_parser("overlap").set_defaults(debug=False)
     for s in (f, p):
         s.add_argument("--debug", action="store_true", help="verbose logging")
     a = ap.parse_args()
     DEBUG = a.debug
-    {"fetch": cmd_fetch, "parse": cmd_parse}[a.cmd](a)
+    {"fetch": cmd_fetch, "parse": cmd_parse, "overlap": cmd_overlap}[a.cmd](a)
 
 
 if __name__ == "__main__":

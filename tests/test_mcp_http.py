@@ -59,9 +59,9 @@ class TestHttp(unittest.TestCase):
         r = self.client.post("/mcp", content=b"x" * 5000, headers=HEADERS)
         self.assertEqual(r.status_code, 413)
 
-    def test_tools_list_has_5_tools(self):
+    def test_tools_list_has_7_tools(self):
         tools = self.post(rpc("tools/list")).json()["result"]["tools"]
-        self.assertEqual(len(tools), 5)
+        self.assertEqual(len(tools), 7)
 
     def test_instructions_name_source_date_and_log(self):
         r = self.post(rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}))
