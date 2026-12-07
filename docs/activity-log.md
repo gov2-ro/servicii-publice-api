@@ -299,3 +299,13 @@
 **Decided**
 - Owner request, 2026-12-07: use an external disk for space. Cost: `fetch` and `parse` fail when geana is not mounted. The error is clear ("No such file"), and `data/` is in git.
 
+### 2026-12-07 — DNS record for api-servicii.gov2.ro
+**Done**
+- Owner approval in chat, 2026-12-07. Opus added the record in the Cloudflare dashboard: CNAME `api-servicii` to `3881fb85-6ad9-4848-af0f-a86d3c065049.cfargotunnel.com` (tunnel `tempo-api`), proxied, TTL auto.
+  The dashboard shows it as a "Tunnel" record of `tempo-api`, the same as `api-ins` and `api-civtech`.
+- Check: 1.1.1.1 resolves the name to Cloudflare (188.114.96.8, 188.114.97.8). `/mcp` gives HTTP 404 from the catch-all rule of `cloudflared`, as expected before the ingress rule exists. `api-ins` still gives 200.
+**Hard**
+- The local resolver of the Mac kept a negative answer for some minutes. `curl --resolve` went around it.
+**Decided**
+- Step 1.1 of `deploy/README.md` is done. The owner skips `cloudflared tunnel route dns` and starts at step 1.2 (the ingress lines on the VPS).
+

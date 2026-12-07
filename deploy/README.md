@@ -46,7 +46,7 @@ ss -ltnp | grep 8772                # must print nothing: the port is free
 
 ### 1. DNS and tunnel route. The owner runs this.
 
-1. Create the DNS name `api-servicii.gov2.ro` as a route of the existing tunnel `tempo-api`: `cloudflared tunnel route dns tempo-api api-servicii.gov2.ro`.
+1. Done on 2026-12-07 in the dashboard (CNAME to the `tempo-api` tunnel). For a new host name: `cloudflared tunnel route dns tempo-api <name>.gov2.ro`.
    The command must print "Added CNAME". Checked on 2026-12-07 in the Cloudflare dashboard: `api-ins` and `api-civtech` are "Tunnel" records of `tempo-api`,
    and Zero Trust is not set up, so the configuration file on the VPS holds the ingress list.
    If the dashboard manages the tunnel (no `ingress:` list in `/etc/cloudflared/config.yml`), add a public hostname there instead: subdomain `api-servicii`, domain `gov2.ro`, service `http://127.0.0.1:8772`. Then skip item 2.
