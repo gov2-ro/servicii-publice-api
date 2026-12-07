@@ -309,3 +309,16 @@
 **Decided**
 - Step 1.1 of `deploy/README.md` is done. The owner skips `cloudflared tunnel route dns` and starts at step 1.2 (the ingress lines on the VPS).
 
+### 2026-12-07 — Public MCP endpoint live
+**Done**
+- The owner ran the root steps on the VPS from `~/g2-dev/servicii-mcp/servicii-mcp-2026-12-06` (tarball of the 2026-12-06 data). The session vps-mcp0 wrote two helper scripts (tunnel, install); `sudo` needs a terminal, so the owner ran them.
+  `ingress validate` OK, `cloudflared` restarted, `api-ins` 200 after it. `deploy.sh --dry-run`, then `deploy.sh`.
+- Checks from the Mac through Cloudflare: GET `/mcp` 405; POST with a foreign Origin 403; `tools/list` gives 5 tools; `find_services` answers with source and `snapshot_date` 2026-12-06.
+  `api-ins` 200 and `api-civtech` 200 after the change.
+**Hard**
+- A Claude session on the VPS cannot run `sudo`: no terminal for the password prompt. Root steps go to the owner as scripts.
+- Remote Control messages give no read receipt. The owner checks the other session.
+- `pack.sh` on macOS added extended attributes; GNU tar printed warnings. Fixed with `COPYFILE_DISABLE=1 --no-xattrs --no-mac-metadata` (4d4ffaf).
+**Decided**
+- Deploy folder on the VPS: `~/g2-dev/servicii-mcp/servicii-mcp-<run_date>/`, one folder for each data run, next to the Baby INA clone. The old folder stays for rollback. Not `/tmp` (cleared on reboot).
+

@@ -45,7 +45,9 @@
 - [ ] Search: "autorizatie de construire" gets `high` confidence: boat services say "autorizatie de constructie" (same 5-letter prefix). A confidence check with 8-letter prefixes catches it but flags 6 more dev questions as `low` (measured, see the activity log).
 - [ ] Owner: review `data/eval/holdout.csv` (10 questions; the builder chose the answers by reading the data; "alocatie copil" is 2498, not `none` as the brief said).
 - [x] Public MCP endpoint, build part (brief: `docs/briefs/mcp-endpoint.md`): `--http` mode, `deploy/`, `tests/test_mcp_http.py`, 2026-12-06.
-- [ ] Waits for owner: run the steps of `deploy/README.md` on the VPS (the DNS record exists since 2026-12-07; start at step 1.2: ingress lines, then user, unit, `deploy.sh`), then add the server to a client.
+- [x] Public MCP endpoint `https://api-servicii.gov2.ro/mcp` live on the VPS, 2026-12-07 (data of 2026-12-06). The owner ran the root steps; session vps-mcp0 prepared them.
+- [ ] Add the public endpoint to a client (Claude Code or claude.ai connector) and announce it, when the owner wants.
+- [ ] Search: "cum îmi fac pașaport" gives as first hit the cult-leaders' diplomatic passport opinion (2050), with confidence `high`. CNSP has no plain passport service; the answer should be `low` with the scope note. Check the confidence rule.
 
 ## Verified limits
 - [-] ROePAS search returns all rows in one call: `rows=10000` works (2,000 and 5,000 work too). The total changes between calls (9,050, 8,959): two index states answer in turn. We merge 3 calls by ID (9,053 rows). Checked 2026-12-07.
