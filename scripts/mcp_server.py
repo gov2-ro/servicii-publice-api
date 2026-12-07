@@ -35,7 +35,7 @@ import search  # noqa: E402
 import search_roepas  # noqa: E402
 
 SERVER_NAME = "cnsp-services"
-SERVER_VERSION = "1.3.1"
+SERVER_VERSION = "1.3.2"
 LOG = logging.getLogger("servicii")
 MCP_PATH = "/mcp"
 CALL_LOG_NAME = "servicii-calls.jsonl"
