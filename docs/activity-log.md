@@ -513,3 +513,16 @@ Right and wrong are counted together over both tools. `none` questions count as 
 **Decided**
 - The public MCP server still serves the unmasked addresses until the next deploy (a new tarball).
 
+### 2026-12-08 — Public repository gov2-ro/servicii-publice-api
+**Done**
+- History of `main` rewritten with git-filter-repo (owner decision): author `pax <midas@gov2.ro>`; 61 personal-looking e-mail addresses masked in every version of `data/roepas`; `/Users/pax/` replaced.
+  Check after the rewrite: 0 old e-mail domain, 0 user paths, 0 personal-looking addresses in the history; all tests pass. Backup bundle before the rewrite on geana (`backup-before-rewrite-2026-12-08.bundle`).
+- The repository had been created and pushed with the old history on 2026-12-07 22:25 UTC (as `servici-publice-api`; the owner then fixed the name). 0 forks, 0 stars.
+  Owner decision: Opus deleted it and created it again (public, same description), then pushed the clean `main` (f7da5fe). GitHub shows only `midas@gov2.ro`.
+- Removed the last worktree (`agent-a034042a2d6bf3e77`, ROePAS work, merged) and its branch. Repo-local git config: `user.email midas@gov2.ro`.
+**Hard**
+- Public event archives can keep the commit authors of the first push. No action removes that.
+- A deploy from the old folder `servicii-mcp-2026-12-06` stopped with "the installed unit differs": the guard of `deploy.sh` works. Each version has its own folder.
+**Decided**
+- Delete and create the repository again instead of a force-push. Cost of the force-push: GitHub keeps the old commits reachable by SHA until its own clean-up.
+
