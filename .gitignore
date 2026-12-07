@@ -3,7 +3,7 @@ tmp
 *.code-workspace
 __pycache__/
 .DS_Store
-cache/
+/cache
 lab/
 node_modules/
 site/dist/

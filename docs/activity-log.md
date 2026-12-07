@@ -288,3 +288,14 @@
 - Opus review, 2026-12-07: accepted. 42 tests pass. Only 1 folded name is equal in both catalogues, in any institution.
   The overlap is a lower bound: ROePAS adds suffixes such as "- Sector 1" and names other institutions (MAI against Poliția Română). The integration brief must measure it again.
 - Opus, 2026-12-07: keep `procedures.json` and `procedures.csv` in git. Gzip size is 4.1 MB and 2.0 MB; `.git` was 5.7 MB. Cost of the alternative (build on demand): no diff between runs.
+
+### 2026-12-07 — Caches moved to the external disk
+**Done**
+- The Mac disk was 96 % full (19 GB free). `cache/` (1.0 GB: CNSP 409 MB, ROePAS 661 MB gzip) and the worktree cache (395 MB) moved to `/Volumes/geana/xdev-cache/serviciipublice.gov2.ro/`.
+  The project keeps symbolic links with the old names. rsync copied 10,089 and 4,073 files; `diff -rq` showed no difference before the local copies were removed. Free space after: 21 GB.
+- `.gitignore`: `cache/` changed to `/cache`, because a pattern with a slash does not match a symbolic link.
+**Hard**
+- The second external disk, DCx2, had only 9.4 GB free; geana had 173 GB.
+**Decided**
+- Owner request, 2026-12-07: use an external disk for space. Cost: `fetch` and `parse` fail when geana is not mounted. The error is clear ("No such file"), and `data/` is in git.
+
