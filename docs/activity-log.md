@@ -359,3 +359,59 @@
 - Name and column bonus as Python re-ranking, no schema change: the FTS index stays as it is (cost of the alternative: a folded-stem column needs `build_db.py`, which another agent changes).
 - Word-form rule instead of hand rows: same dev score, one rule, no new rows. Cost: only 5-letter stems ending in l or e are covered.
 - `high` is rarer for one-word queries on purpose: a one-word question is too vague for the answer to be certain.
+
+### 2026-12-07 — ROePAS in the database and the MCP server (Sonnet, brief `docs/briefs/roepas-search.md`)
+**Done**
+- Overlap again (`uv run scripts/roepas.py overlap`, offline, 25 s). Strip the place suffix ("- Sector N", city, county, "- Primaria ...", institution), then match by name without the institution, then by name ratio (>= 0.92, names of 12 or more characters).
+  Result on 6,079 procedures: 29 `exact` (name and institution), 190 `close/name` (equal name, other institution), 263 `close/ratio`, 5,597 `none`.
+  The old run (before): 0 exact, 64 close. So 482 procedures (7.9 %) match 218 distinct CNSP services (before: 64). The CNSP service with most matches: 2907 (36 procedures).
+  `overlap.csv` has the new columns `method` and `ambiguous` (count of CNSP services with that equal name; 472 of 482 matches have 1).
+- Hand check of 30 random matches (seed 7): 30 of 30 are the same service type. 6 of them link a local office to a CNSP record of another institution
+  (the city hall `Alocație de stat pentru copii` to ANPIS; `Eliberarea duplicatelor actelor de studii` of a school inspectorate to a university record). The service is the same; the institution is not.
+  Precision: 30/30 for "same service", about 24/30 for "same institution family". `cnsp_id` is set only when `ambiguous` is 1 (472 procedures).
+- `build_db.py` (build version 3): tables `roepas_procedures` (list fields, folded place, group key, `cnsp_id`, the detail fields as one JSON text) and `roepas_fts` (name, description, category, institution, domain). 6,079 rows; the 1 test row (`is_test`) is kept and never found.
+  `scripts/search_roepas.py`: query side of `search.py` (`fold`, `query_groups`, `match_expr`, `phrase_pairs`), place filter (argument or a unique name in the query), grouping of equal names, own `confidence`.
+- MCP server 1.3.0: tools `find_local_services(query, county, city, limit)` and `get_procedure(id)`. Each ROePAS answer names its `source` and the data date of ROePAS (2026-12-07). `find_services` stays CNSP only and now points to `find_local_services`
+  (`scope_note` when `low`, `local_note` when `high`; `get_service` has `local_note`). Texts of 2,000 characters at most, lists of 100 items at most.
+  `deploy/pack.sh` and `deploy/deploy.sh` ship `search_roepas.py`; tool count 5 to 7 in the smoke check and in `tests/test_mcp_http.py`. 51 tests pass (11 new).
+- Evaluation sets written before the first search: `data/eval/roepas_gold.csv` (30 questions, 13 with a place) and `roepas_holdout.csv` (12). Gold IDs come from name patterns on `procedures.json`, so one question can have many right IDs (1 to 68).
+- Sizes: `cnsp.sqlite` 9.3 MB to 56.5 MB; tarball `dist/servicii-mcp-2026-12-06.tar.gz` 9.8 MB (gzip).
+
+| Config (ROePAS) | gold h@1 | gold h@5 | gold MRR | holdout h@1 | holdout h@5 | holdout MRR |
+|---|---|---|---|---|---|---|
+| prefix5, weights A (default) | 0.967 | 1.000 | 0.978 | 0.917 | 1.000 | 0.944 |
+| no place detection | 0.933 | 0.967 | 0.944 | 0.917 | 1.000 | 0.944 |
+| no phrase boost | 0.867 | 1.000 | 0.917 | 0.833 | 1.000 | 0.903 |
+| no grouping | 0.967 | 1.000 | 0.978 | 0.917 | 1.000 | 0.944 |
+| exact, A / B | 0.967 / 0.933 | 1.000 / 1.000 | 0.983 / 0.967 | 0.917 / 0.833 | 0.917 / 0.917 | 0.929 / 0.887 |
+| prefix4, A / B | 0.933 / 0.933 | 1.000 / 1.000 | 0.961 / 0.961 | 0.917 / 0.750 | 1.000 / 1.000 | 0.944 / 0.850 |
+| prefix6, A / B | 0.967 / 0.967 | 1.000 / 1.000 | 0.978 / 0.978 | 0.917 / 0.750 | 1.000 / 1.000 | 0.944 / 0.850 |
+
+- CNSP evaluation, before and after: equal in every cell (dev h@5 0.967, holdout h@5 0.800 with the confidence step; `diff` of the table: no change).
+
+**Hard**
+- The numbers are optimistic. The gold sets use name patterns, so many IDs are right, and the questions are mine. One gold question has 68 right IDs. Treat 0.97 as an upper bound, not as a promise.
+- `confidence` is lax: "taxa pe clădiri" gets `high` and returns building permits, because 2 words match. The local catalogue holds few local-tax procedures; the rule is the same as the CNSP one.
+- The overlap stays a lower bound for exact institution families; the 0.92 ratio has no measured recall. Names with typos or other wording stay `none`.
+- The city Roman gave a false place filter for the word "român" (same folded form). `PLACE_SKIP` removes it from query detection; the `city` argument still works.
+- Sandbox of the builder: some multi-line shell commands were refused; scripts went through files.
+
+**Decided**
+- Weights A and the 5-letter prefix, chosen on the dev set (`gold`) only; B and the other stemmers do not win there. The holdout was read after, not used to choose.
+- Place detection: a name in the query is a filter only when it is unique (one place found; a city of one county). When the filter gives 0 rows, the search runs again without it and says so (`place_note`). An explicit `county` or `city` never drops. Cost of the alternative (no detection): gold h@1 0.933, h@5 0.967.
+- `cnsp_id` only for a unique CNSP name (472 procedures), so a client never gets a guess among many. Alternative: the first CNSP match; it would link 10 more procedures and risk wrong links.
+- Detail fields stay in one JSON text column and are cut at output. Alternative: child tables as in CNSP; more code, and no query needs them.
+- `scripts/search.py` stayed unchanged (another agent changes it). `confidence` and the `strip_place` helper live in `search_roepas.py`. `roepas.py` imports `strip_place` from there (no second copy).
+
+### 2026-12-07 — Merge of search v3 and ROePAS tools (Opus review)
+**Done**
+- Reviewed and merged both briefs: search v3 (`docs/briefs/search-confidence.md`) on main, ROePAS tools (`docs/briefs/roepas-search.md`) from its worktree branch. Conflicts only in `README.md` and this log.
+  54 tests pass. The CNSP eval on the merged code equals the search v3 report (dev h@1 0.789, h@5 0.965, dev_none 0.69, holdout h@1 0.700).
+- `scripts/search_roepas.py` now uses the v3 confidence rule (query word in the name; the gap rule for a one-word query; `search.covered` with the whole-word match for short stems).
+  ROePAS gold: correct at rank 1 kept `high` 29/29 (before 29/29); holdout 11/11 (before 11/11). "taxa pe clădiri" (top: a building permit) goes from `high` to `low`.
+**Hard**
+- The ROePAS eval cannot show a confidence gain: only 1 wrong rank-1 answer in each set. The gold sets come from name patterns (up to 68 right IDs for a question), so the numbers are an upper bound.
+**Decided**
+- One confidence rule for both catalogues, from `search.py`. Cost of the alternative (a separate copy): the two rules drift apart.
+- The `local_note` on each `high` CNSP answer stays (the brief asked for it). It adds about 200 bytes to each answer. Remove it if the call log shows that clients ignore it.
+

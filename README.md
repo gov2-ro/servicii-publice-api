@@ -27,11 +27,14 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - `uv run scripts/build_db.py` builds `data/cnsp.sqlite` from `data/` (offline, not in git). `uv run python -m unittest discover -s tests` runs the offline tests.
 - Register the server in Claude Code: `claude mcp add cnsp-services -- uv run ~/xdev/g2/serviciipublice.gov2.ro/scripts/mcp_server.py` (stdio, read-only).
 - Example question: "cum îmi fac pașaport" (tool `find_services`). `uv run scripts/mcp_client_demo.py` runs 3 questions against the server.
-- `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`.
+- `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`; ROePAS: `roepas_gold.csv`, `roepas_holdout.csv`; add `--roepas-grid` to compare stemmers and weights). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`.
+- Local services (city hall, county bodies) come from ROePAS: `find_local_services(query, county, city, limit)` and `get_procedure(id)` (documents, forms, time limits, fees, contact).
+  A county or city in the question works as a filter when it is unique. Each answer names its `source` (ROePAS) and its data date. `find_services` stays CNSP only and points to `find_local_services`.
+  `cnsp_id` links a procedure to the CNSP service with the same name (472 procedures). `scripts/search_roepas.py` is the search; the tables `roepas_procedures` and `roepas_fts` are in the same `cnsp.sqlite`. Brief: `docs/briefs/roepas-search.md`.
 - `find_services` returns `confidence` (`high`/`low`; `high` only when the first result has a query word in its name and, for a one-word query, leads clearly), `scope_note` (when `low`) and `variants` / `variant_ids` (services with equal names are grouped).
 
 ## Public endpoint
-- `uv run scripts/mcp_server.py --http 127.0.0.1:8772` serves the same 5 tools over Streamable HTTP at `/mcp` (settings: `SERVICII_*`, database: `CNSP_DB`). Stdio mode does not change.
+- `uv run scripts/mcp_server.py --http 127.0.0.1:8772` serves the same 7 tools over Streamable HTTP at `/mcp` (settings: `SERVICII_*`, database: `CNSP_DB`). Stdio mode does not change.
 - The VPS files are in `deploy/` (owner steps in `deploy/README.md`). `bash deploy/pack.sh` builds `dist/servicii-mcp-<run_date>.tar.gz`. Address: `https://api-servicii.gov2.ro/mcp`. Brief: `docs/briefs/mcp-endpoint.md`.
 - The server logs each call (tool, arguments, count, confidence) and no client address.
 
@@ -48,7 +51,8 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
   Ingest brief: `docs/briefs/roepas.md`.
   `uv run scripts/roepas.py fetch` downloads the search list and one page for each procedure to `cache/roepas/` (gzip, 661 MB, 1 request each second, about 110 minutes).
   `uv run scripts/roepas.py parse` reads only the cache and writes `data/roepas/` (`procedures.json` and `.csv`, `institutions.csv`, `info_pages.csv`, `labels.json`, `overlap.csv`, `meta.json`).
-  Options: `--limit N`, `--refresh`, `--debug`. ROePAS stays a separate source; it is not merged into CNSP. Counts and overlap: `data/roepas/meta.json`.
+  `uv run scripts/roepas.py overlap` writes `overlap.csv` again from `procedures.json` (offline): the name without the place suffix, matched to CNSP names (columns `method`, `ambiguous`).
+  Options: `--limit N`, `--refresh`, `--debug`. ROePAS stays a separate source; it is not merged into CNSP, but the MCP server searches it (see "Database and MCP server"). Counts and overlap: `data/roepas/meta.json`.
 - [Tipizatul.eu](https://www.tipizatul.eu/), a civic project (MIT, [GitHub](https://github.com/iamandiradu/tipizatul.eu)): it makes the official forms of public institutions
   fillable in the browser, with no account. It links to ROePAS and lists about 3,575 procedures.
 

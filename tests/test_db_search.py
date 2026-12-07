@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_db  # noqa: E402
 import mcp_server  # noqa: E402
 import search  # noqa: E402
+import search_roepas  # noqa: E402
 
 
 class Base(unittest.TestCase):
@@ -168,6 +169,8 @@ class TestTools(Base):
         high = self.svc.call("find_services", {"query": "carte de identitate"})["data"]
         self.assertEqual(high["confidence"], "high")
         self.assertNotIn("scope_note", high)
+        self.assertIn("find_local_services", low["scope_note"])
+        self.assertIn("find_local_services", high["local_note"])
         self.assertIn("variants", high["results"][0])
         self.assertIn("primărie", mcp_server.INSTRUCTIONS)
 
@@ -187,10 +190,92 @@ class TestTools(Base):
         self.assertEqual(r["parent_chain"][0]["id"], 2281)
         self.assertEqual(self.svc.call("get_institution", {"id": 2294})["status"], "error")
 
-    def test_five_tools_read_only(self):
-        self.assertEqual(len(mcp_server.TOOL_SPECS), 5)
+    def test_seven_tools_read_only(self):
+        self.assertEqual(len(mcp_server.TOOL_SPECS), 7)
         self.assertTrue(mcp_server.ANNOTATIONS["readOnlyHint"])
         self.assertTrue(self.svc.call("list_facets", {})["data"]["domains"])
+
+
+class TestRoepas(Base):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.svc = mcp_server.Service(cls.path)
+
+    def test_tables_and_test_rows(self):
+        n = self.conn.execute("SELECT count(*) FROM roepas_procedures").fetchone()[0]
+        self.assertEqual(n, 6079)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM roepas_fts").fetchone()[0], n)
+        self.assertEqual(self.conn.execute("SELECT is_test FROM roepas_procedures WHERE id = 13829369").fetchone()[0], 1)
+        rows, _ = search_roepas.find_local_services("Test OOTS diploma absolvire", conn=self.conn)
+        self.assertNotIn(13829369, [r["id"] for r in rows])
+
+    def test_find_local_services_source_and_place_in_query(self):
+        r = self.svc.call("find_local_services", {"query": "autorizație taxi Constanța", "limit": 5})
+        self.assertEqual(r["status"], "ok")
+        self.assertIn("roepas.ro", r["source"])
+        d = r["data"]
+        self.assertEqual(d["place_filter"]["city_or_county"], "constanta")
+        self.assertTrue(d["results"])
+        for x in d["results"]:
+            self.assertEqual(x["county"], "Constanta")
+            self.assertIn("ROePAS", x["source"])
+            self.assertTrue(x["url"].startswith("https://roepas.ro/"))
+
+    def test_place_filter_arguments(self):
+        r = self.svc.call("find_local_services", {"query": "certificat de atestare fiscală", "city": "Lugoj"})["data"]
+        self.assertEqual({x["city"] for x in r["results"]}, {"Lugoj"})
+        r = self.svc.call("find_local_services", {"query": "certificat de urbanism", "county": "Arad"})["data"]
+        self.assertTrue(r["results"])
+        self.assertEqual({x["county"] for x in r["results"]}, {"Arad"})
+        self.assertEqual(self.svc.call("find_local_services", {"query": "certificat de urbanism", "county": "Nicăieri"})["data"]["count"], 0)
+
+    def test_place_not_unique_or_no_hit_is_not_a_filter(self):
+        rows, info = search_roepas.find_local_services("certificat de urbanism Arad Cluj", conn=self.conn)
+        self.assertIsNone(info["place"])
+        self.assertTrue(rows)
+        rows, info = search_roepas.find_local_services("cetățean român certificat de urbanism", conn=self.conn)
+        self.assertIsNone(info["place"])  # "român" is not the city Roman
+
+    def test_grouping_and_confidence(self):
+        r = self.svc.call("find_local_services", {"query": "indemnizație creștere copil"})["data"]
+        self.assertEqual(r["confidence"], "high")
+        self.assertTrue(any(x["variants"] > 1 for x in r["results"]))
+        keys = [search_roepas.strip_place({"name": x["name"], "institution_name": x["institution_name"], "city": x["city"], "county": x["county"]})
+                for x in r["results"]]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_get_procedure(self):
+        d = self.svc.call("get_procedure", {"id": 11083730})["data"]
+        self.assertEqual(d["city"], "Lugoj")
+        self.assertTrue(d["documents"] and d["forms"][0]["url"].startswith("https://"))
+        self.assertNotIn("url", d["documents"][0])
+        self.assertIn("Timp de soluționare", d["time_limits"])
+        self.assertIn("ROePAS", d["source"])
+        self.assertIsNone(d["cnsp_id"])
+        r = self.svc.call("get_procedure", {"id": 13836275})["data"]
+        self.assertEqual(r["cnsp_id"], 322)
+        self.assertEqual(r["cnsp_service"]["id"], 322)
+        self.assertIn("serviciipublice.gov.ro", r["cnsp_service"]["url"])
+
+    def test_get_procedure_edge_cases(self):
+        r = self.svc.call("get_procedure", {"id": 11103289})["data"]
+        self.assertFalse(r["detail_available"])
+        self.assertIn("warning", r)
+        self.assertEqual(self.svc.call("get_procedure", {"id": 13829369})["status"], "error")  # test row
+        self.assertEqual(self.svc.call("get_procedure", {"id": 1})["status"], "error")
+        self.assertEqual(self.svc.call("get_procedure", {})["status"], "error")
+
+    def test_text_cut(self):
+        out = mcp_server._cut({"a": "x" * 5000, "b": [{"c": "y"}] * 500})
+        self.assertEqual(len(out["a"]), mcp_server.MAX_FIELD_CHARS + 1)
+        self.assertEqual(len(out["b"]), mcp_server.MAX_LIST_ITEMS)
+
+    def test_instructions_name_both_sources(self):
+        text = self.svc.instructions()
+        self.assertIn("ROePAS", text)
+        self.assertIn("find_local_services", text)
+        self.assertIn(self.svc.meta["roepas_run_date"], text)
 
 
 if __name__ == "__main__":

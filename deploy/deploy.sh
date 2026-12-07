@@ -31,7 +31,7 @@ DATA="$BASE/data"
 VENV="$BASE/venv"
 UNIT=servicii-mcp
 USER_NAME=servicii-mcp
-APP_FILES=(mcp_server.py search.py)
+APP_FILES=(mcp_server.py search.py search_roepas.py)
 
 say() { printf '%s\n' "$*"; }
 die() { echo "ERROR: $*" >&2; exit 1; }
@@ -106,17 +106,21 @@ smoke() {
     status="$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: other.example' "$url")"
     [ "$status" = 421 ] || { echo "smoke: a wrong Host gave $status, not 421" >&2; return 1; }
     body="$(curl -s --max-time 10 -H "Host: $HOST" -H "$h1" -H "$h2" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$url")"
-    printf '%s' "$body" | "$VENV/bin/python" -c 'import json,sys; t=json.load(sys.stdin)["result"]["tools"]; sys.exit(0 if len(t)==5 else 1)' \
-        || { echo "smoke: tools/list does not give five tools" >&2; return 1; }
+    printf '%s' "$body" | "$VENV/bin/python" -c 'import json,sys; t=json.load(sys.stdin)["result"]["tools"]; sys.exit(0 if len(t)==7 else 1)' \
+        || { echo "smoke: tools/list does not give seven tools" >&2; return 1; }
     body="$(curl -s --max-time 10 -H "Host: $HOST" -H "$h1" -H "$h2" \
         -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"find_services","arguments":{"query":"carte de identitate","limit":3}}}' "$url")"
     printf '%s' "$body" | "$VENV/bin/python" -c 'import json,sys; r=json.load(sys.stdin)["result"]["structuredContent"]; sys.exit(0 if r["status"]=="ok" and r["data"]["count"]>=1 else 1)' \
         || { echo "smoke: find_services gave no result" >&2; return 1; }
-    say "smoke: GET 405, wrong Host 421, five tools listed, find_services answers."
+    body="$(curl -s --max-time 10 -H "Host: $HOST" -H "$h1" -H "$h2" \
+        -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"find_local_services","arguments":{"query":"certificat de urbanism","limit":3}}}' "$url")"
+    printf '%s' "$body" | "$VENV/bin/python" -c 'import json,sys; r=json.load(sys.stdin)["result"]["structuredContent"]; sys.exit(0 if r["status"]=="ok" and r["data"]["count"]>=1 else 1)' \
+        || { echo "smoke: find_local_services gave no result" >&2; return 1; }
+    say "smoke: GET 405, wrong Host 421, seven tools listed, find_services and find_local_services answer."
 }
 say "Smoke check on 127.0.0.1:$PORT..."
 if [ "$DRY" = 1 ]; then
-    say "[dry-run] GET /mcp must give 405; a wrong Host must give 421; tools/list must list five tools; find_services must give a result"
+    say "[dry-run] GET /mcp must give 405; a wrong Host must give 421; tools/list must list seven tools; find_services and find_local_services must give a result"
 else
     smoke || die "the smoke check failed. Read: journalctl -u $UNIT -n 50"
 fi

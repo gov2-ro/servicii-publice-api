@@ -20,7 +20,7 @@ Layout on the VPS:
 
 | Path | Content |
 |---|---|
-| `/opt/servicii-mcp/app/` | `mcp_server.py`, `search.py`. The service user only reads them. |
+| `/opt/servicii-mcp/app/` | `mcp_server.py`, `search.py`, `search_roepas.py`. The service user only reads them. |
 | `/opt/servicii-mcp/data/cnsp.sqlite` | The database. The service opens it read only. |
 | `/opt/servicii-mcp/venv/` | The virtual environment with the pinned `mcp`. |
 | `/etc/servicii-mcp/servicii.env` | The settings. |
@@ -89,7 +89,7 @@ bash deploy/deploy.sh
 `deploy.sh` stops at the first problem. It checks `SHA256SUMS` and refuses to run when `CNSP_DB`, `SERVICII_ALLOWED_HOSTS` or `SERVICII_LOG_DIR` is missing.
 It reads the `mcp` version from the header of `app/mcp_server.py`. It copies the files, creates the virtual environment once, installs the pinned `mcp`,
 restarts the service and runs the smoke check on `127.0.0.1`. The start of the service needs no network access for packages.
-The smoke check tests GET `/mcp` (405), a wrong `Host` (421), `tools/list` (five tools) and one `find_services` call.
+The smoke check tests GET `/mcp` (405), a wrong `Host` (421), `tools/list` (seven tools) one `find_services` call and one `find_local_services` call.
 
 ### 5. Smoke check from outside. The owner runs this.
 
@@ -151,7 +151,7 @@ If the header is missing, the per-client limit sees one client, and only the glo
 
 | Id | Evidence command |
 |---|---|
-| `DEP01-up` | The `initialize` and `tools/list` commands of step 5. The second answer lists five tools. |
+| `DEP01-up` | The `initialize` and `tools/list` commands of step 5. The second answer lists seven tools. |
 | `DEP02-search` | The `find_services` command of step 5. The ids 281 or 282 are in the first three results. |
 | `DEP03-limits` | `curl -s -o /dev/null -w '%{http_code}\n' -H "$H" -H "$A" --data-binary @<(head -c 70000 /dev/zero) $U` gives 413. A burst of 70 `tools/call` requests from one machine gives `Too many requests` after the 60th. |
 | `DEP04-log` | `tail -n 5 /var/log/servicii-mcp/servicii-calls.jsonl`, and `grep -cE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+' /var/log/servicii-mcp/servicii-calls.jsonl` gives 0. |
