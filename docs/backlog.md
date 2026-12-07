@@ -36,6 +36,10 @@
 - [ ] Search: make the real eval bigger (48 dev, 14 holdout now; one builder wrote all of them). Ask the owner or the client session for real questions from the call log.
 - [ ] Payment: `data/platforms.csv` is not in the deploy tarball, so `search.PAYMENT_PLATFORM` holds a copy of the ghiseul.ro row (a test checks it). Ship the file or add a `platforms` table to the DB if more platforms need notes.
 - [ ] ROePAS search: write a harder gold set (one right ID each, questions from real users) and a better `confidence` rule for local queries ("taxa pe clădiri" gets `high` and wrong results).
+- [ ] ROePAS search: "schimbare nume divorț" (no place) gave 11397620, a benefits form of AJPIS Vaslui, at rank 1 with `high` (servpub-mcp1 round 2, server 1.3.0).
+      The right answer is a new identity card at the SPCLEP, with the divorce decision. No procedure for a new card after a name change came up. Check on v1.3.1; add the question to the real eval.
+- [ ] Two catalogues: a question that needs both (divorce: court, then SPCLEP) has no link between them. `cnsp_id` was null on all ROePAS results of round 2 except 13835551. See the overlap item below.
+- [ ] ROePAS data age: `last_update` of 11294022 (urbanism, Sector 3) is 2022-04-11, and its `apply_url` is null. Measure how many procedures are older than 2 years, and show the date in the answer.
 - [ ] ROePAS: show the number of places for a grouped result (`variants` counts the same procedure in many places; `variant_ids` lists at most 10).
 - [ ] ROePAS: 9 procedures in the search index return HTTP 404 on their page (stale index rows). They keep the list fields only (`detail_available=false`). Check them again at the next run.
 - [ ] ROePAS: fetch the 99 information pages and the 2,875 institution pages if the text or the contact data is needed (not fetched; the list fields only).
