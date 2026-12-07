@@ -1,0 +1,49 @@
+question,catalogue,gold_ids
+"Cum îmi fac pașaport?",cnsp,291
+"Certificat de urbanism în Sectorul 3, ce acte?",roepas,11294022
+"Cum plătesc taxele locale în Lugoj?",roepas,none
+"Autorizație de taxi în Constanța, ce documente?",roepas,11355548|11292936
+"Cât costă înmatricularea unei mașini second hand?",cnsp,259|264
+"Vreau să-mi schimb numele după divorț",both,232|11104617|11293313|11354402|11272580|13836459|281|282
+"înmatriculare autoturism second hand",cnsp,259|264
+"ce acte îmi trebuie pentru cazierul judiciar",cnsp,310
+certificat de urbanism Sector 3,roepas,11294022
+plata taxe locale impozite Lugoj,roepas,none
+autorizație taxi Constanța,roepas,11355548|11292936
+transcriere drept proprietate vehicul,cnsp,264
+schimbare nume divorț,roepas,11104617|11293313|11354402|11272580|13836459
+eliberare pașaport,cnsp,291
+cât costă un pașaport nou,cnsp,291
+unde depun cererea pentru carte de identitate,cnsp,281|282
+am pierdut permisul de conducere ce fac,cnsp,261
+cum obțin cazier judiciar online,cnsp,310
+cum cer ajutor de șomaj,cnsp,2433
+cum radiez o mașină din circulație,cnsp,266
+cum îmi schimb permisul de conducere străin cu unul românesc,cnsp,262
+cum obțin cetățenia română,cnsp,1558
+cum fac apostila pe actele mele,cnsp,246
+vreau să schimb numele de familie,cnsp,232
+cum obțin un extras din registrul comerțului,cnsp,2976
+am nevoie de cazier fiscal,cnsp,1987
+cum se înregistrează o naștere,cnsp,271
+cum obțin indemnizația pentru persoană cu handicap,cnsp,2457
+cum cer o adeverință de pensionar,cnsp,102
+cum înmatriculez temporar o mașină,cnsp,263
+cum obțin adeverință de rol agricol în Onești,roepas,11100377
+am pierdut buletinul și locuiesc în Botoșani,roepas,11287520
+cum cer venit minim garantat în Brașov,roepas,11262176
+vreau card de parcare pentru persoană cu handicap în Râmnicu Vâlcea,roepas,11340165
+ce acte trebuie pentru declarația de căsătorie în Siret,roepas,11104308
+cum obțin scutire de taxa de salubritate în Iași,roepas,11262625
+unde depun dosarul pentru alocația de stat pentru copii în Oradea,roepas,11172927|11173313
+cum transcriu un certificat de căsătorie făcut în străinătate în Constanța,roepas,11107415|11294556
+ce acte trebuie pentru autorizație de construire în Baia Mare,roepas,11172098
+prelungire autorizație de construire în Focșani,roepas,11109317
+transfer autorizație taxi în Constanța,roepas,11108389|11292975|11293251
+cum obțin certificat de producător în Botoșani,roepas,11352916
+cum declar taxa de salubrizare pentru persoane fizice în Argeș,roepas,11275417
+cum obțin acord pentru ocuparea domeniului public în Craiova,roepas,11288618
+cum declar impozitul pe clădiri în Hunedoara,roepas,11290365
+cum schimb numele pe cale administrativă în Săliștea,roepas,11272580
+am pierdut cartea de identitate,both,281|282|11287520|13835023
+ce acte trebuie pentru căsătorie,both,273|11104308|11104442

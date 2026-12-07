@@ -27,11 +27,14 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - `uv run scripts/build_db.py` builds `data/cnsp.sqlite` from `data/` (offline, not in git). `uv run python -m unittest discover -s tests` runs the offline tests.
 - Register the server in Claude Code: `claude mcp add cnsp-services -- uv run ~/xdev/g2/serviciipublice.gov2.ro/scripts/mcp_server.py` (stdio, read-only).
 - Example question: "cum îmi fac pașaport" (tool `find_services`). `uv run scripts/mcp_client_demo.py` runs 3 questions against the server.
-- `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`; ROePAS: `roepas_gold.csv`, `roepas_holdout.csv`; add `--roepas-grid` to compare stemmers and weights). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`.
+- `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`; ROePAS: `roepas_gold.csv`, `roepas_holdout.csv`; real questions of citizens: `real_dev.csv`, `real_holdout.csv`; add `--roepas-grid` to compare stemmers and weights). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`, `docs/briefs/search-real-questions.md`.
 - Local services (city hall, county bodies) come from ROePAS: `find_local_services(query, county, city, limit)` and `get_procedure(id)` (documents, forms, time limits, fees, contact).
   A county or city in the question works as a filter when it is unique. Each answer names its `source` (ROePAS) and its data date. `find_services` stays CNSP only and points to `find_local_services`.
   `cnsp_id` links a procedure to the CNSP service with the same name (472 procedures). `scripts/search_roepas.py` is the search; the tables `roepas_procedures` and `roepas_fts` are in the same `cnsp.sqlite`. Brief: `docs/briefs/roepas-search.md`.
 - `find_services` returns `confidence` (`high`/`low`; `high` only when the first result has a query word in its name and, for a one-word query, leads clearly), `scope_note` (when `low`) and `variants` / `variant_ids` (services with equal names are grouped).
+- Both search tools rank a name with "prelungire", "duplicat", "modificare", "reînnoire", "transfer", "anulare" or "radiere" lower, unless the question asks for that act.
+  A question that asks how to pay a tax ("cum plătesc taxa", "plata impozit online") gets a `payment_note`: the national platform ghiseul.ro and its status in `data/platforms.csv`; no other channel.
+  `find_local_services` gives `low` for such a question, and a `place_note` when the question has no place and the results come from many places.
 
 ## Public endpoint
 - `uv run scripts/mcp_server.py --http 127.0.0.1:8772` serves the same 7 tools over Streamable HTTP at `/mcp` (settings: `SERVICII_*`, database: `CNSP_DB`). Stdio mode does not change.

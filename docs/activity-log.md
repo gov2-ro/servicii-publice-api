@@ -422,3 +422,83 @@
 **Hard**
 - "certificat de urbanism Sector 3": rank 1 is the extension of the certificate (11356205); the certificate itself (11294022) is at rank 2. Add to the ROePAS eval.
 
+### 2026-12-07 — Search v4: real client questions (server 1.3.1)
+
+Brief: `docs/briefs/search-real-questions.md`. Builder: Sonnet. Not committed, not deployed.
+
+**Done**
+- Real eval: `data/eval/real_dev.csv` (48 questions) and `real_holdout.csv` (14). Columns `question,catalogue,gold_ids`; `catalogue` is `cnsp`, `roepas` or `both`.
+  Dev has the 8 client questions as a citizen asked them, the 6 keyword calls of the client, and 34 new questions. Gold IDs come from name patterns in the data. I wrote the questions before the first run.
+  `scripts/eval_search.py` scores each question on the tool of its catalogue (for `both`, the better rank) and prints the confidence table. A `none` question is a hit only when the answer is `low`.
+- Variant-word penalty, `search.VARIANT_PENALTY = 3.0`, in both searches. Seven word stems (prelungire, duplicat, modificare, reînnoire, transfer, anulare, radiere). A name with one of them gets +3 on the score
+  unless the query asks for that stem. A query word can also ask for it in plain words: "schimb" for modificare, "pierd" and "furat" for duplicat, "expir" for prelungire and reînnoire, "radi" for radiere.
+- Cause of Q6 ("schimbare nume divorț"): the right names do not hold "divorț". Service 11397620 has a long legal text (248 words) that holds "divorț", a rare word (41 of 6,079 documents).
+  bm25 gives that one word more than the name match of the right procedure (description column alone: -15.2 against -12.3). Weights do not fix it: description weight 3 to 0.5 left the miss (measured).
+  Fix: `search_roepas.CONTEXT_DROP`. When 3 or more query words are left and one word is in no name of the top 10 rows, search again without it, if 2 words stay. A county or city word is never dropped.
+- Local confidence (ROePAS): the name must hold min(2, N) query words (was 1). A payment question (a pay word and a tax word) gives `low`. No-place `low` was tried and dropped (see Decided).
+- `payment_note` in both tools (ghiseul.ro, status from the register). `place_note` for a question with no place, when the top rows come from different places. "Sectorul 3" is now the place "sector 3".
+- Server 1.3.1: notes only (`payment_note`, `place_note`). 6 new tests, 60 pass.
+
+| Real eval, both tools | h@1 | h@5 | MRR | right at rank 1 kept `high` | wrong at rank 1 made `low` |
+|---|---|---|---|---|---|
+| real dev, before (search v3) | 0.625 | 0.875 | 0.735 | 30/30 | 5/18 |
+| real dev, after (search v4) | 0.750 | 0.958 | 0.832 | 34/34 | 7/14 |
+| real holdout, before (read once, not tuned on) | 0.786 | 0.929 | 0.869 | 10/10 | 1/4 |
+| real holdout, after | 0.786 | 1.000 | 0.871 | 10/10 | 1/4 |
+
+By catalogue, real dev h@1 (before to after): cnsp 14/22 to 14/22, roepas 14/23 to 20/23, both 2/3 to 2/3.
+Right and wrong are counted together over both tools. `none` questions count as wrong at rank 1; a hit means `low`. The numbers before the change differ by 0.003 in MRR from a first run: I widened the gold of the name-change question to the 5 procedures of any place after I saw that the question has no place.
+
+| Old evals, before to after | before | after |
+|---|---|---|
+| CNSP dev h@1 / h@5 / MRR | 0.789 / 0.965 / 0.865 | 0.789 / 0.965 / 0.866 |
+| CNSP dev_none | 0.69 | 0.69 |
+| CNSP holdout h@1 / h@5 / MRR | 0.700 / 0.800 / 0.750 | 0.700 / 0.800 / 0.750 |
+| ROePAS gold h@1 / h@5 / MRR | 0.967 / 1.000 / 0.978 | 0.967 / 1.000 / 0.978 |
+| ROePAS holdout h@1 / h@5 / MRR | 0.917 / 1.000 / 0.944 | 0.917 / 1.000 / 0.944 |
+| ROePAS right at rank 1 kept `high`, gold / holdout | 29/29, 11/11 | 29/29, 11/11 |
+
+| Variant penalty (dev sets only) | 0 | 1 to 6 |
+|---|---|---|
+| real dev h@1 / h@5 | 0.625 / 0.875 | 0.688 / 0.917 |
+| CNSP dev h@1 | 0.789 | 0.789 (without the plain-word list: 0.772 at 1 and 0.754 at 3, "schimb domiciliul fiscal" lost) |
+
+| Client question (call of the client) | before | after |
+|---|---|---|
+| 1 "eliberare pașaport" | 291 rank 1, `high` | same |
+| 2 "certificat de urbanism", Sector 3 | 11356205 (extension) rank 1, `high` | 11294022 rank 1, `high` |
+| 3 "plata taxe locale impozite", Lugoj | 11083730 `high` | same row, `low`, `payment_note` ghiseul.ro |
+| 4 "autorizație taxi", Constanța | 11088653 (extension) `high` | 11089280 (dispatcher licence) `high`; 11355548 is rank 3 |
+| 5 "transcriere drept proprietate vehicul" | 264 `high` | same (the `fee` text of 264 is a data note, not search) |
+| 6 "schimbare nume divorț" | 11397620 (benefits form) `high` | 11354402 "Cerere schimbare de nume - Siret", `high`; 11104617 is rank 3 |
+
+**Hard**
+- Q4 is not fixed: the penalty removes the extension, then "Autorizaţie de dispecerat taxi" leads. The brief list has no word for it. Q5 was already right; the problem is the fee text in the data.
+- Q6 gold: the client named 11104617 and 11293313, but the question has no place, so a name change of any city is right. I added 11354402, 11272580 and 13836459 to the gold after I saw the results. This helps the "after" score by a little; the cause fix does not depend on it (the miss was rank 5 before the change).
+- A rule "no place gives `low`" turned ROePAS gold right-kept-`high` from 29/29 to 16/29 and found no wrong answer on real dev. Dropped. The `place_note` carries the message and does not change `confidence`.
+- First version of the context-word drop dropped place words and lowered "no place detection" (gold h@1 0.933 to 0.867). A place word now stays; the row is back to 0.933.
+- `data/platforms.csv` is not in the deploy tarball and not in the DB. I cannot change `deploy/` or the schema, so the ghiseul.ro row is a constant in `search.py`; a test compares it with the CSV.
+- The real set is small and has one author. Gains of 1 question are 0.02 on dev. Treat the table as a direction, not as a promise.
+
+**Decided**
+- Penalty 3.0: dev h@1 is flat from 1.0 to 6.0; 3.0 is the middle and above the name bonus (2.0). Cost of the alternative (a larger value): a legal "prelungire" answer is harder to reach when the question names it only in other words.
+- A stem is allowed per stem, not by any variant word in the query ("duplicat" in the query does not allow "prelungire"). Stricter than the brief; it costs 4 lines and it is safer.
+- Context-word drop only in ROePAS. CNSP was not tried: the failing question is local, and a second pass costs a query. Alternative: both; not measured.
+- CNSP confidence rule stays (name holds 1 word). A rule with 2 words gave real CNSP rows wrong-made-`low` 3/8 to 5/8 and no right lost, but on the older dev set right-kept-`high` 43/45 to 39/45 and holdout equal; dev_none 0.69 to 0.77.
+  The old set is larger, so the trade is not clear. Cost of the alternative: 4 right answers lose `high` on the old dev set.
+- ROePAS confidence rule: name holds min(2, N) words. No right answer lost on any set (29/29, 11/11, real dev 34/34).
+- Payment: `low` for ROePAS only. In CNSP the ANAF services can answer a tax question; `payment_note` is enough there.
+- Eval: the CNSP table gets one new row (variant penalty). The real table shows "before" with the v3 settings (`set_v3` in `eval_search.py`), so the baseline stays reproducible.
+
+### 2026-12-07 — Search v4 review (Opus)
+**Done**
+- Reviewed the search v4 work (`docs/briefs/search-real-questions.md`). 60 tests pass. Real eval (dev 48, holdout 14): dev h@1 0.625 -> 0.750, h@5 0.875 -> 0.958; right at rank 1 kept `high` 34/34;
+  wrong at rank 1 made `low` 7/14 (before 5/18). Holdout h@1 equal (0.786), h@5 0.929 -> 1.000. The older CNSP and ROePAS evals are unchanged.
+- `payment_note`: Opus removed the platform status ("blocked") from the text. It now says that not every institution is enrolled on ghiseul.ro.
+**Hard**
+- Q4 (taxi licence, Constanța) still has a wrong `high` at rank 1 (dispatcher licence 11089280). 7 wrong rank-1 answers on real dev keep `high`.
+- The real eval has one author (the builder) and 62 questions. The Q6 gold was widened after the builder saw the results (the brief allowed several right IDs; the miss was at rank 5 before the fix).
+**Decided**
+- Keep the crawler status out of user-facing notes. Cost of the alternative: a client tells a user "the payment site is blocked", which is false.
+- Keep `CONTEXT_DROP` (drop a query word that is in no name of the top 10, then search again). It fixes Q6 and has no loss on any eval; watch the call log for odd drops.
+

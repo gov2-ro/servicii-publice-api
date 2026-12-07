@@ -27,10 +27,14 @@
 - [x] Ingest ROePAS (roepas.ro), the ADR catalogue with local services. Brief: `docs/briefs/roepas.md`. Run 2026-12-07, see the activity log: 6,079 procedures, 2,875 institutions, 99 information pages in `data/roepas/`.
       Overlap with CNSP: 0 exact, 64 close, 6,015 none. ROePAS is nearly all new content (local services).
 - [x] ROePAS in the DB and the MCP server: new tools `find_local_services` and `get_procedure`; `find_services` stays CNSP only. Brief: `docs/briefs/roepas-search.md`. Live as v1.3.0 on 2026-12-07.
-- [ ] ROePAS search: a request for a document ranks the extension ("Prelungire") above the issue ("certificat de urbanism Sector 3": 11356205 above 11294022). Add the question to `roepas_gold.csv`; consider a small penalty for "prelungire", "duplicat" and "modificare" when the query does not have them.
+- [x] ROePAS search: a request for a document ranked the extension ("Prelungire") above the issue. Fixed by the variant-word penalty (search v4, 2026-12-07): 11294022 is now rank 1 for "certificat de urbanism Sector 3".
 - [~] Search v4 on real client questions (round 2 of servpub-mcp1: 2 of 6 right, `high` on 3 wrong answers). Brief: `docs/briefs/search-real-questions.md`.
-      Built 2026-12-07 in a worktree, waits for the Opus review, the commit and the deploy (the owner must say yes to the deploy; the tarball has `search_roepas.py` and 7 tools).
-      Overlap again: 482 of 6,079 procedures match 218 CNSP services (before: 64); hand check 30/30 same service type. ROePAS eval: gold h@1 0.967, h@5 1.000; holdout h@1 0.917, h@5 1.000 (optimistic: wide gold sets).
+      Built 2026-12-07 (server 1.3.1): real eval `real_dev.csv` (48) and `real_holdout.csv` (14); variant-word penalty; context-word drop (ROePAS); payment_note; local confidence. See the activity log.
+      Waits for the Opus review, the commit and the deploy. Waits for owner: the deploy of 1.3.1 (tarball) needs the owner's yes.
+- [ ] Search: "autorizație taxi Constanța" still gives the dispatcher licence (11089280) at rank 1, and `high`; the general issue 11355548 is rank 3. "dispecerat" and "vizare" are not in the variant list of the brief. Measure them on a larger real set before adding.
+- [ ] Search: five CNSP questions of real dev have a wrong rank 1 with `high` ("înmatriculare second hand" 268 before 259; registru comerțului; naștere; adeverință pensionar). A name rule of 2 words (min(2, N)) catches 2 of them but loses 4 right `high` on the older dev set; kept 1 word. Needs more real questions.
+- [ ] Search: make the real eval bigger (48 dev, 14 holdout now; one builder wrote all of them). Ask the owner or the client session for real questions from the call log.
+- [ ] Payment: `data/platforms.csv` is not in the deploy tarball, so `search.PAYMENT_PLATFORM` holds a copy of the ghiseul.ro row (a test checks it). Ship the file or add a `platforms` table to the DB if more platforms need notes.
 - [ ] ROePAS search: write a harder gold set (one right ID each, questions from real users) and a better `confidence` rule for local queries ("taxa pe clădiri" gets `high` and wrong results).
 - [ ] ROePAS: show the number of places for a grouped result (`variants` counts the same procedure in many places; `variant_ids` lists at most 10).
 - [ ] ROePAS: 9 procedures in the search index return HTTP 404 on their page (stale index rows). They keep the list fields only (`detail_available=false`). Check them again at the next run.

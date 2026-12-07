@@ -245,6 +245,52 @@ class TestRoepas(Base):
                 for x in r["results"]]
         self.assertEqual(len(keys), len(set(keys)))
 
+    def test_variant_penalty(self):
+        # the issue of the urbanism certificate beats its extension; an explicit "prelungire" still finds the extension
+        rows, _ = search_roepas.find_local_services("certificat de urbanism Sector 3", conn=self.conn)
+        self.assertIn(11294022, rows[0]["variant_ids"])
+        rows, _ = search_roepas.find_local_services("prelungire certificat de urbanism Sector 3", conn=self.conn)
+        self.assertIn(11356205, rows[0]["variant_ids"])
+        self.assertGreater(search.variant_penalty("certificat de urbanism", "Prelungire certificat de urbanism"), 0)
+        self.assertEqual(search.variant_penalty("prelungire certificat", "Prelungirea certificatului"), 0)
+        self.assertEqual(search.variant_penalty("schimb domiciliul", "Modificarea domiciliului"), 0)   # "schimb" asks for a "modificare"
+        self.assertEqual(search.variant_penalty("certificat", "Eliberare certificat"), 0)
+
+    def test_context_word_name_change(self):
+        # "divorț" is no word of the right names; the long legal text that names it must not lead
+        rows, _ = search_roepas.find_local_services("schimbare nume divorț", conn=self.conn)
+        self.assertNotEqual(rows[0]["id"], 11397620)
+        self.assertIn("nume", rows[0]["name"].lower())
+
+    def test_sectorul_is_place(self):
+        _, info = search_roepas.find_local_services("certificat de urbanism în Sectorul 3, ce acte?", conn=self.conn)
+        self.assertEqual(info["place"]["city_or_county"], "sector 3")
+
+    def test_payment_note_and_low_confidence(self):
+        d = self.svc.call("find_local_services", {"query": "Cum plătesc taxele locale în Lugoj?"})["data"]
+        self.assertEqual(d["confidence"], "low")
+        self.assertIn("ghiseul.ro", d["payment_note"])
+        self.assertNotIn("blocked", d["payment_note"])  # no crawler status for users (Opus review)
+        d = self.svc.call("find_services", {"query": "plata impozit online"})["data"]
+        self.assertIn("ghiseul.ro", d["payment_note"])
+        self.assertNotIn("payment_note", self.svc.call("find_services", {"query": "pașaport"})["data"])
+        self.assertNotIn("payment_note", self.svc.call("find_local_services", {"query": "certificat de urbanism", "city": "Arad"})["data"])
+        self.assertFalse(search.payment_intent("plătesc online"))     # no tax word
+        self.assertFalse(search.payment_intent("declarație impozit"))  # no pay word
+
+    def test_payment_platform_equals_register(self):
+        import csv
+        with (ROOT / "data" / "platforms.csv").open(encoding="utf-8") as f:
+            row = next(r for r in csv.DictReader(f) if r["host"] == "ghiseul.ro")
+        p = search.PAYMENT_PLATFORM
+        self.assertEqual((p["host"], p["url"], p["status"]), (row["host"], row["url"], row["profile_status"]))
+
+    def test_place_note_when_no_place(self):
+        d = self.svc.call("find_local_services", {"query": "certificat de urbanism"})["data"]
+        self.assertIn("city", d["place_note"])
+        d = self.svc.call("find_local_services", {"query": "certificat de urbanism", "city": "Arad"})["data"]
+        self.assertNotIn("place_note", d)
+
     def test_get_procedure(self):
         d = self.svc.call("get_procedure", {"id": 11083730})["data"]
         self.assertEqual(d["city"], "Lugoj")

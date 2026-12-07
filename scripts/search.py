@@ -155,6 +155,29 @@ def name_bonus(groups, name: str) -> float:
     return total
 
 
+# --- variant words: an extension, a duplicate or a change of a document is rarely what a citizen asks for ---
+# Name stem -> query word starts that allow it: the word itself, and the plain word for the same act ("schimb" asks for a "modificare",
+# "am pierdut" for a "duplicat", "a expirat" for a "prelungire" or a "reînnoire"). Words of the list: prelungire, duplicat, modificare, reînnoire, transfer, anulare, radiere.
+VARIANTS = {
+    "prelung": ("prelung", "expir"),
+    "duplicat": ("duplic", "pierd", "furat"),
+    "modific": ("modific", "schimb"),
+    "reinnoi": ("reinnoi", "expir", "innoi"),
+    "transfer": ("transfer",),
+    "anula": ("anul",),
+    "radie": ("radie", "radi"),
+}
+VARIANT_PENALTY = 3.0   # added to the score (worse) of a result whose name has a variant word that the query does not ask for
+
+
+def variant_penalty(query: str, name: str) -> float:
+    if not VARIANT_PENALTY:
+        return 0.0
+    qw, nw = fold(query).split(), fold(name).split()
+    return VARIANT_PENALTY if any(any(w.startswith(v) for w in nw) and not any(q.startswith(allow) for q in qw for allow in ok)
+                                  for v, ok in VARIANTS.items()) else 0.0
+
+
 COL_BONUS = 0.5         # subtracted for each (query word, column) pair, columns: categories, description, institution, result
 BONUS_COLS = ("categories", "short_description", "institution_name", "result")
 
@@ -195,6 +218,7 @@ def covered(groups, text: str) -> int:
 
 CONFIDENCE_MIN_TERMS = 2
 CONFIDENCE_MIN_GAP = 1.0
+CONFIDENCE_NAME_MIN = 1       # the name holds at least min(CONFIDENCE_NAME_MIN, N) query words
 CONFIDENCE_NEEDS_NAME = True   # rule 2; the evaluation switches it off to show the old rule
 
 
@@ -210,11 +234,25 @@ def confidence(groups, row, gap=None) -> str:
     if not groups:
         return "low"
     text = " ".join(str(row.get(k) or "") for k in ("name", "short_description", "institution_name", "domain", "result"))
-    if covered(groups, text) < min(CONFIDENCE_MIN_TERMS, len(groups)) or (CONFIDENCE_NEEDS_NAME and covered(groups, row.get("name") or "") < 1):
+    if covered(groups, text) < min(CONFIDENCE_MIN_TERMS, len(groups)) or (CONFIDENCE_NEEDS_NAME and covered(groups, row.get("name") or "") < min(CONFIDENCE_NAME_MIN, len(groups))):
         return "low"
     if len(groups) == 1 and gap is not None and gap < CONFIDENCE_MIN_GAP:
         return "low"
     return "high"
+
+
+# --- payment questions ---
+# The row of data/platforms.csv for ghiseul.ro (a test checks that it stays equal). The deploy package has no platforms.csv, so the server cannot read it.
+PAYMENT_PLATFORM = {"host": "ghiseul.ro", "url": "https://ghiseul.ro/", "name": "Ghiseul.ro", "status": "blocked",
+                    "role": "ADR national payment portal for taxes and fees"}
+PAY_WORDS = ("platesc", "plati", "plata", "platit", "achit")   # plătesc, a plăti, plata, plătit, achit
+TAX_WORDS = ("tax", "impoz", "amend")                            # taxa, impozit, amendă
+
+
+def payment_intent(query: str, online: bool = True) -> bool:
+    """True when the question asks how to pay: a tax word (taxa, impozit, amendă) and a pay word, or (online=True) the word "online"."""
+    words = fold(query).split()
+    return any(w.startswith(TAX_WORDS) for w in words) and any(w.startswith(PAY_WORDS) or (online and w == "online") for w in words)
 
 
 POOL = 300
@@ -252,7 +290,7 @@ def find_services(query, institution_id=None, digitisation_level=None, domain=No
     rows = [dict(r) for r in conn.execute(sql, args).fetchall()]
     if boost:
         for d in rows:
-            d["score"] -= PHRASE_BONUS * phrase_pairs(groups, d["name"]) + name_bonus(groups, d["name"]) + column_bonus(groups, d)
+            d["score"] += variant_penalty(query, d["name"]) - (PHRASE_BONUS * phrase_pairs(groups, d["name"]) + name_bonus(groups, d["name"]) + column_bonus(groups, d))
         rows.sort(key=lambda d: (d["score"], d["id"]))
     if group:
         by_key, out = {}, []

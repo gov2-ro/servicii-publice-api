@@ -6,7 +6,7 @@ Place: a county or a city, as an argument or found in the query. Rows with an eq
 import re
 import sqlite3
 
-from search import fold, query_groups, match_expr, STOP_FOLDED, phrase_pairs, open_db  # noqa: F401  (open_db: re-export for the callers)
+from search import fold, query_groups, match_expr, STOP_FOLDED, phrase_pairs, variant_penalty, open_db  # noqa: F401  (open_db: re-export for the callers)
 import search  # noqa: E402  (confidence rule v3)
 
 # Column order of roepas_fts: name, description, category, institution_name, domain
@@ -17,6 +17,11 @@ WEIGHT_SETS = {
 DEFAULT_STEMMER = "prefix5"
 DEFAULT_WEIGHTS = "A"
 POOL = 400
+NAME_MIN_TERMS = 2       # the name holds at least min(NAME_MIN_TERMS, N) query words
+# A question with no place was tried as `low` (real dev: no wrong answer found, ROePAS gold right kept `high` 29 to 16): dropped, see the activity log.
+PAYMENT_LOW = True       # a payment question: every row `low`
+CONTEXT_DROP = True
+CONTEXT_TOP = 10
 CONFIDENCE_MIN_TERMS = 2
 SOURCE = "ROePAS (roepas.ro), Autoritatea pentru Digitalizarea României"
 PLACE_MIN_LEN = 4
@@ -70,7 +75,7 @@ def place_index(conn):
 def detect_place(conn, query):
     """Find one county or city name in the query. Return (value, query without the name), or (None, query) when none or several are found."""
     counties, cities = place_index(conn)
-    toks = fold(query).split()
+    toks = ["sector" if t == "sectorul" else t for t in fold(query).split()]   # "Sectorul 3" is the place "sector 3"
     found, used = set(), set()
     i = 0
     while i < len(toks):
@@ -95,7 +100,7 @@ def confidence(groups, row, gap=None):
     if not groups:
         return "low"
     text = " ".join(str(row.get(k) or "") for k in ("name", "description", "category", "institution_name"))
-    if search.covered(groups, text) < min(CONFIDENCE_MIN_TERMS, len(groups)) or search.covered(groups, row.get("name") or "") < 1:
+    if search.covered(groups, text) < min(CONFIDENCE_MIN_TERMS, len(groups)) or search.covered(groups, row.get("name") or "") < min(NAME_MIN_TERMS, len(groups)):
         return "low"
     if len(groups) == 1 and gap is not None and gap < search.CONFIDENCE_MIN_GAP:
         return "low"
@@ -107,7 +112,7 @@ def find_local_services(query, county=None, city=None, limit=10, *, conn, stemme
 
     info: `place` (the applied filter: {"county"|"city": value, "from": "argument"|"query"} or None), `place_dropped` (True when a place
     found in the query gave no result and was removed), `confidence`."""
-    info = {"place": None, "place_dropped": False, "confidence": "low"}
+    info = {"place": None, "place_dropped": False, "payment": search.payment_intent(query), "place_missing": False, "confidence": "low"}
     auto, orig = None, query
     if county:
         info["place"] = {"county": fold(county), "from": "argument"}
@@ -121,10 +126,21 @@ def find_local_services(query, county=None, city=None, limit=10, *, conn, stemme
     groups = query_groups(query, stemmer or DEFAULT_STEMMER, True)
     if not groups:
         return [], info
-    rows = _run(conn, groups, info["place"], weights, boost)
+    rows = _run(conn, groups, info["place"], weights, boost, query)
+    if CONTEXT_DROP and len(groups) >= 3 and rows:
+        # A query word that no name of the top rows holds is context ("divorț" in "schimbare nume divorț"). A rare context word lifts
+        # long legal texts that name it. Search again without it, when 2 or more words stay.
+        words = [fold(d["name"]).split() for d in rows[:CONTEXT_TOP]]
+        counties, cities = place_index(conn)
+        place_words = {w for name in (*counties, *cities) for w in name.split()}   # a place word stays: it is no context, it narrows the search
+        keep = [alts for alts in groups
+                if any(w.startswith(t) for ws in words for w in ws for a in alts for t in a) or any(w.startswith(t) for w in place_words for a in alts for t in a)]
+        if 2 <= len(keep) < len(groups):
+            groups = keep
+            rows = _run(conn, groups, info["place"], weights, boost, query)
     if not rows and auto:  # a place name in the query can be a false hit: try again without it
         info["place"], info["place_dropped"] = None, True
-        rows = _run(conn, query_groups(orig, stemmer or DEFAULT_STEMMER, True), None, weights, boost)
+        rows = _run(conn, query_groups(orig, stemmer or DEFAULT_STEMMER, True), None, weights, boost, orig)
     if group:
         by_key, out = {}, []
         for d in rows:
@@ -142,11 +158,16 @@ def find_local_services(query, county=None, city=None, limit=10, *, conn, stemme
     rows = rows[:int(limit)]
     for i, d in enumerate(rows):
         d["confidence"] = confidence(groups, d, rows[1]["score"] - d["score"] if i == 0 and len(rows) > 1 else None)
+    if PAYMENT_LOW and search.payment_intent(orig, online=False):   # the catalogue lists filings and requests, not payments: no row answers "how do I pay"
+        for d in rows:
+            d["confidence"] = "low"
     info["confidence"] = rows[0]["confidence"] if rows else "low"
+    if not info["place"] and rows and (rows[0].get("variants", 1) > 1 or len({d["county"] for d in rows[:5]}) > 1):
+        info["place_missing"] = True
     return rows, info
 
 
-def _run(conn, groups, place, weights, boost):
+def _run(conn, groups, place, weights, boost, query=""):
     w = WEIGHT_SETS[weights or DEFAULT_WEIGHTS] if not isinstance(weights, (tuple, list)) else weights
     sql = f"""SELECT p.id, p.name, p.description, p.category, p.institution_name, p.county, p.city, p.availability, p.url, p.cnsp_id,
                      p.gkey, p.detail_available, bm25(roepas_fts, {",".join(str(x) for x in w)}) AS score
@@ -168,6 +189,6 @@ def _run(conn, groups, place, weights, boost):
     rows = [dict(r) for r in conn.execute(sql, args).fetchall()]
     if boost:
         for d in rows:
-            d["score"] -= 2.0 * phrase_pairs(groups, d["name"])
+            d["score"] += variant_penalty(query, d["name"]) - 2.0 * phrase_pairs(groups, d["name"])
         rows.sort(key=lambda d: (d["score"], d["id"]))
     return rows

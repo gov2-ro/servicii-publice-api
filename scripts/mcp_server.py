@@ -35,7 +35,7 @@ import search  # noqa: E402
 import search_roepas  # noqa: E402
 
 SERVER_NAME = "cnsp-services"
-SERVER_VERSION = "1.3.0"
+SERVER_VERSION = "1.3.1"
 LOG = logging.getLogger("servicii")
 MCP_PATH = "/mcp"
 CALL_LOG_NAME = "servicii-calls.jsonl"
@@ -67,6 +67,14 @@ INSTRUCTIONS = (
     "or with a place name in the question; then `get_procedure` for documents, forms, time limits and fees. Each result has `source`. "
     "ROePAS and CNSP are two separate catalogues; `cnsp_id` links a procedure to the CNSP service with the same name."
 )
+_P = search.PAYMENT_PLATFORM
+# No crawler status here (Opus review, 2026-12-07): "blocked" in our register means a bot check, and a client could read it as "the site is down".
+PAYMENT_NOTE = (f"To pay a tax or a fee online, use the national payment platform {_P['host']} ({_P['url']}). Not every institution is enrolled; "
+                f"check on the site, or ask the institution for its payment channels. This server lists no other payment channel. / "
+                f"Pentru plata online a unei taxe sau a unui impozit folosiți platforma națională {_P['host']} ({_P['url']}). Nu toate instituțiile sunt înrolate; "
+                f"verificați pe site sau întrebați instituția ce modalități de plată are. Acest server nu listează alt canal de plată.")
+PLACE_MISSING_NOTE = ("The question has no place, and the results come from different places. Give a city (`city`) or a county (`county`) to get the procedure of your place. / "
+                      "Întrebarea nu are un loc, iar rezultatele vin din localități diferite. Dați un oraș (`city`) sau un județ (`county`) ca să primiți procedura locului dvs.")
 LOCAL_NOTE = ("For local services (city hall, county bodies) use the tool find_local_services (ROePAS catalogue). / "
               "Pentru servicii locale (primărie, instituții județene) folosiți instrumentul find_local_services (catalogul ROePAS).")
 
@@ -346,6 +354,8 @@ class Service:
             out.append(d)
         conf = rows[0]["confidence"] if rows else "low"
         res = {"count": len(rows), "confidence": conf, "results": out}
+        if search.payment_intent(query):
+            res["payment_note"] = PAYMENT_NOTE
         if conf == "low":
             res["scope_note"] = search.SCOPE_NOTE + " " + LOCAL_NOTE
         else:
@@ -405,6 +415,10 @@ class Service:
         res = {"count": len(rows), "confidence": info["confidence"], "place_filter": info["place"], "results": out}
         if info["place_dropped"]:
             res["place_note"] = "No procedure matched the place in the question. The place was ignored; results come from all places."
+        elif info["place_missing"]:
+            res["place_note"] = PLACE_MISSING_NOTE
+        if info["payment"]:
+            res["payment_note"] = PAYMENT_NOTE
         if info["confidence"] == "low":
             res["scope_note"] = ("The match is weak; the answer can be wrong. Try other key words, or find_services for central-administration services. / "
                                  "Potrivirea este slabă; răspunsul poate fi greșit. Încercați alte cuvinte-cheie sau find_services pentru serviciile administrației centrale.")
