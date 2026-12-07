@@ -50,6 +50,10 @@
 - [x] DEP05 on the VPS (stop and start check) passed, 2026-12-07. All 5 acceptance checks pass.
 - [x] Call log mode 0640 on the VPS: the owner ran `chmod` on 2026-12-07. The unit sets 0640 for new files from the next deploy.
 - [ ] MCP endpoint: prove the per-client rate limit behind Cloudflare (client key from X-Forwarded-For). From one machine, a missing header gives the same result (limit at call 60). Test from 2 networks.
+- [ ] Data gaps seen by a client (servpub-mcp1, 2026-12-07). All come from the CNSP pages, not from our parser (checked in `cache/`):
+      `access_url` is empty on 515 of 608 "Complet online" and 336 of 858 "Parțial online" services (310, 259, 264 among them). Possible fill: ROePAS `apply_url` through the overlap, with the source named.
+      Fees are joined in the source ("49.00 RON20.00 RON", 259); split them at "RON" followed by a digit in `parse`. 264 says "gratuit" but asks for proof of payment: keep as published, add a note.
+      Time limits: 2,314 of 3,354 services have one; 259 and 264 have none.
 - [~] Search quality: "cum îmi fac pașaport" puts 2050 (cult leaders' diplomatic passport) at rank 1 with `high`; the real service 291 is not in the top 6. Causes: word forms (pașaport/pașapoarte), rank of long names, a too lax confidence rule. Brief: `docs/briefs/search-confidence.md`.
 
 ## Verified limits
