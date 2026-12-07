@@ -25,6 +25,6 @@ cp scripts/mcp_server.py scripts/search.py "$STAGE/$NAME/app/"
 cp data/cnsp.sqlite "$STAGE/$NAME/data/"
 cp deploy/README.md deploy/deploy.sh deploy/pack.sh deploy/servicii-mcp.service deploy/servicii.env.example deploy/cloudflared-ingress.yml "$STAGE/$NAME/deploy/"
 (cd "$STAGE/$NAME" && find app data deploy -type f | LC_ALL=C sort | xargs shasum -a 256 > SHA256SUMS)
-tar -C "$STAGE" -czf "dist/$NAME.tar.gz" "$NAME"
+COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -C "$STAGE" -czf "dist/$NAME.tar.gz" "$NAME"  # no macOS attributes: GNU tar warns on them
 echo "Wrote dist/$NAME.tar.gz ($(du -h "dist/$NAME.tar.gz" | cut -f1))"
 shasum -a 256 "dist/$NAME.tar.gz"
