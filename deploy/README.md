@@ -46,10 +46,14 @@ ss -ltnp | grep 8772                # must print nothing: the port is free
 
 ### 1. DNS and tunnel route. The owner runs this.
 
-1. Create the DNS name `api-servicii.gov2.ro` as a route of the existing tunnel: `cloudflared tunnel route dns <TUNNEL> api-servicii.gov2.ro` (`cloudflared tunnel list` gives the name).
+1. Create the DNS name `api-servicii.gov2.ro` as a route of the existing tunnel `tempo-api`: `cloudflared tunnel route dns tempo-api api-servicii.gov2.ro`.
+   The command must print "Added CNAME". Checked on 2026-12-07 in the Cloudflare dashboard: `api-ins` and `api-civtech` are "Tunnel" records of `tempo-api`,
+   and Zero Trust is not set up, so the configuration file on the VPS holds the ingress list.
    If the dashboard manages the tunnel (no `ingress:` list in `/etc/cloudflared/config.yml`), add a public hostname there instead: subdomain `api-servicii`, domain `gov2.ro`, service `http://127.0.0.1:8772`. Then skip item 2.
 2. Add the two lines of `cloudflared-ingress.yml` to the ingress list of `/etc/cloudflared/config.yml`. Put them before the last rule `http_status:404`.
-3. Do not change any other host name or any other rule. Restart `cloudflared` only after the owner checks the file.
+3. Do not change any other host name or any other rule. Check the file: `cloudflared tunnel --config /etc/cloudflared/config.yml ingress validate`.
+4. Restart only after the check says OK: `systemctl restart cloudflared`. The restart stops `api-ins` and `api-civtech` for some seconds.
+   Then check that they still answer: `curl -sS -o /dev/null -w '%{http_code}\n' https://api-ins.gov2.ro/`.
 
 The host name has one level under `gov2.ro`. The Cloudflare certificate covers `*.gov2.ro` only, not two levels.
 
