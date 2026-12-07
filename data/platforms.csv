@@ -93,6 +93,7 @@ recrutaremapn.ro,https://recrutaremapn.ro/,,2828,cnsp,1,active,
 rndvcsh.ro,http://rndvcsh.ro/,,2483,cnsp,1,active,
 rnt.transplant.ro,https://rnt.transplant.ro/,,2482,cnsp,1,active,
 roeid.ro,https://roeid.ro/,ROeID,,manual,0,active,"Known national e-service; electronic identity of Romania (MAI, DEPABD)"
+roepas.ro,https://roepas.ro/,"ROePAS (Punct unic de acces la servicii publice, ADR)",,manual,0,active,"Owner pointer 2026-12-07; ADR; EU Single Digital Gateway; ~6,076 procedures incl. local; public JSON search /search/search"
 salfin.ro,https://salfin.ro/,,2299,cnsp,1,active,
 sicap-prod.e-licitatie.ro,https://sicap-prod.e-licitatie.ro/,SEAP/SICAP,,manual,0,blocked,Known national e-service; public procurement system (AADR)
 siiir.edu.ro,https://siiir.edu.ro/,SIIIR,,manual,0,blocked,Known national e-service; Ministry of Education school information system

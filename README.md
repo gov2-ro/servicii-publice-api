@@ -40,7 +40,14 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - `check <url>` says if a host is known (no network). `add <url>` adds a `manual` row. `profile <host>` runs Periplus and writes `data/platforms/<host>.json`.
 - In a Claude Code session, `/platform <url>` runs check, add and profile, and gives a summary.
 - Periplus reads its contact from its own `periplus.toml`. Brief: `docs/briefs/platforms.md`.
-- Now 110 hosts (93 `cnsp`, 17 `manual`), all profiled: 78 active, 11 no-dns, 9 blocked, 9 offline, 2 moved, 1 unknown. See `docs/platforms-summary.md`.
+- Now 111 hosts (93 `cnsp`, 18 `manual`), all profiled: 79 active, 11 no-dns, 9 blocked, 9 offline, 2 moved, 1 unknown. See `docs/platforms-summary.md`.
+
+## Related catalogues and projects
+- [ROePAS](https://roepas.ro/ro/) (roepas.ro), the "Punct unic de acces la servicii publice" of ADR and the national point of the EU Single Digital Gateway.
+  It lists about 6,000 procedures, local ones too (city halls, county bodies), with documents, forms, time limits and online application. CNSP lists only the central administration.
+  Ingest brief: `docs/briefs/roepas.md`.
+- [Tipizatul.eu](https://www.tipizatul.eu/), a civic project (MIT, [GitHub](https://github.com/iamandiradu/tipizatul.eu)): it makes the official forms of public institutions
+  fillable in the browser, with no account. It links to ROePAS and lists about 3,575 procedures.
 
 ## Data source and reuse
 

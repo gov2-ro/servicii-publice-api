@@ -242,3 +242,21 @@
 **Decided**
 - The diff compares all fields, lists included, and uses `fold()` from `search.py` for the identity. A service identity is (folded name, institution_id); equal names inside one institution would collide. Cost of the alternative (ID only): it cannot detect a reused ID.
 - Old snapshots stay in git; the script reads them with `git show`. Alternative (copy snapshots): it adds MB to the repository.
+
+### 2026-12-07 — ROePAS and Tipizatul.eu (Opus survey)
+
+**Done**
+- The owner pointed to roepas.ro and tipizatul.eu. Opus read both in Chrome (about 15 requests to roepas.ro) and the Tipizatul.eu README on GitHub.
+- ROePAS: ADR platform, EU Single Digital Gateway point, Liferay and Keycloak. A public JSON search (`/search/search`, Solr behind a proxy) gives `total` 9,050:
+  6,076 procedures, 2,875 institutions, 99 information pages. Availability: online 4,199, partial online 119, offline 1,758. 42 counties.
+  Procedure pages list documents (required, digitally signed), official forms, issued documents, time limits, legal acts and an online application.
+  `robots.txt` forbids only `/auth/`. Added to `data/platforms.csv` (`manual`) and profiled: `active`.
+- Tipizatul.eu: civic project (MIT), forms of ROePAS made fillable in the browser; 3,575 procedures, 154 with fillable official forms. Not in the register: it is not run by a public body.
+- README: new section "Related catalogues and projects". Brief `docs/briefs/roepas.md` written; it waits for the owner's yes.
+
+**Hard**
+- Two calls of the search gave different totals (8,959, then 9,050). The cause is not known: a different query or a live index. The brief asks the builder to check.
+
+**Decided**
+- Keep ROePAS as a separate source in `data/roepas/`; do not merge it into CNSP. Measure the overlap first. Cost of a merge now: two ID spaces and duplicates in the search.
+
