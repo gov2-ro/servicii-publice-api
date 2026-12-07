@@ -10,7 +10,7 @@ Add one command so that the owner can add a platform that they find, see if we k
   Top: portal.rna.ro (446 services), cna.ro (28), raportare.anpm.ro (21), cnc.gov.ro (8), edirect.e-guvernare.ro (5).
   Some values are dirty: a trailing `;` or `)`, several URLs in one field.
 - Many known platforms are not in CNSP (examples to check: ghiseul.ro, anaf.ro / SPV, hub.mai.gov.ro, e-guvernare.ro). Do not invent them; the owner adds them with the command.
-- The profiler exists: **Periplus**, `~/xdev/t/scraping/periplus` (read its `README.md` and `docs/HANDOFF.md`).
+- The profiler exists: **Periplus**, the Periplus repository (read its `README.md` and `docs/HANDOFF.md`).
   CLI: `periplus profile INPUT --db PATH [--contact ...] [--no-slow]`, then `periplus export --format json|csv`.
   Its `periplus.toml` in its own folder holds the owner's contact address. **Do not copy that address into this repository**; run Periplus so that it reads its own settings, or pass the value at run time from that file.
 - Do not change the Periplus repository. If Periplus cannot do a step, stop and report.

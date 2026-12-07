@@ -7,7 +7,7 @@ Goal: (1) one SQLite file built from `data/`, and (2) a read-only MCP server tha
 
 - Input: `data/services.json` (3,354 services, full records), `data/institutions.csv` (568), `data/domains.csv`, `data/life_events.csv`, `data/business_events.csv`, `data/meta.json`. See `docs/briefs/scrape-cnsp.md` and the activity log for the fields.
 - 271 services have `detail_available=false`: only list fields. Their `url` is a page that shows another service. Do not show that page's details as theirs.
-- Prior art to copy (read it, do not import it): the Baby INA MCP server, `~/devbox/gov2/awesome-civetch/ina/server.py` and `tools.py`.
+- Prior art to copy (read it, do not import it): the Baby INA MCP server, `ina/server.py` of the awesome-civtech-ro repository and `tools.py`.
   It pins `mcp==2.3.0`, uses the low-level `mcp.server.Server` with `on_list_tools` / `on_call_tool`, and returns a JSON envelope as text plus `structured_content`.
   Its `fold()` (lower case, NFKD, no diacritics) and its stemmers (`prefix5`, `suffix`) are the pattern for the query side.
 - Before you write code against the `mcp` SDK, check its API with Context7 for version 2.3.0. Say what you checked.

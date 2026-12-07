@@ -39,7 +39,7 @@ Ad-hoc probe files are in the Opus scratchpad, but they can be gone. Fetch again
 - Output is deterministic: sort the rows by ID, write no timestamps in CSV files.
   Put the run date and the counts in `data/meta.json` only.
 - Add a `--debug` flag with verbose logging, and a `--limit N` flag for a short test run.
-- Write all files inside this repository. Do not write into `~/devbox/gov2/institutii-publice` or `~/devbox/gov2/ciulei`.
+- Write all files inside this repository. Do not write into the institutii-publice repository or the ciulei repository.
 
 ## 3. Fields to extract
 

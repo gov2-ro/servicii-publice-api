@@ -63,7 +63,7 @@
 - `check` and `add` tested on portal.rna.ro (446 services), cna.ro (28), edirect.e-guvernare.ro (5); `add` on a new and on a known host (a test row was removed again).
 
 **Hard**
-- `profile` fails on the first call: `~/xdev/t/scraping/periplus/periplus.toml` does not exist (only `periplus.example.toml`), and `contact` is required. Stopped as brief section 6 says. No contact was passed or invented.
+- `profile` fails on the first call: `periplus.toml` of the Periplus repository does not exist (only `periplus.example.toml`), and `contact` is required. Stopped as brief section 6 says. No contact was passed or invented.
 - A comma is legal inside a URL path (`.../Decizie-nr-320-din-29-mai-2012,5314.html`). The first regex cut it. Now only a trailing `,` `.` `;` `)` is stripped.
 
 **Decided**
@@ -109,7 +109,7 @@
 
 **Done**
 - Opus reviewed the DB and MCP build: 16 tests pass. 10 questions outside the gold set showed four weak points (see `docs/briefs/search-v2.md`).
-- Created `~/xdev/t/scraping/periplus/periplus.toml` (gitignored there) from the example, with `contact = "https://gov2.ro"`. `profile` ran on 3 hosts: all `active`. The exports hold no contact of the owner.
+- Created `periplus.toml` of the Periplus repository (gitignored there) from the example, with `contact = "https://gov2.ro"`. `profile` ran on 3 hosts: all `active`. The exports hold no contact of the owner.
 - Sent the crosswalk request to the org.gov2.ro session (institutii-publice-3a), and a status to Zeus-0512.
 
 **Hard**
@@ -501,4 +501,15 @@ Right and wrong are counted together over both tools. `none` questions count as 
 **Decided**
 - Keep the crawler status out of user-facing notes. Cost of the alternative: a client tells a user "the payment site is blocked", which is false.
 - Keep `CONTEXT_DROP` (drop a query word that is in no name of the top 10, then search again). It fixes Q6 and has no loss on any eval; watch the call log for odd drops.
+
+### 2026-12-08 — Preparation for the public repository
+**Done**
+- Owner decisions (in this session, 2026-12-08): delete the old 395 MB worktree cache; author e-mail `midas@gov2.ro`; mask personal-looking e-mail addresses; no local paths in the docs.
+- Deleted the cache of the 2026-12-06 run on geana, the worktree `agent-a0723ee553824ded1` and its merged branch.
+- `scripts/roepas.py parse` masks e-mail addresses of the shape name.surname on a free-mail domain (gmail, yahoo, hotmail, outlook, ymail, icloud): 298 places in `procedures.json`.
+  Institution addresses stay. A test covers the rule. `run_date` of ROePAS is now the date of the fetch, not of the parse.
+- Local paths in `README.md`, the activity log and the briefs are now repository names. `scripts/platforms.py` keeps its default Periplus path (no user name; `PERIPLUS_DIR` overrides it).
+- Secret scan of the history: no `.env`, key, token or call log. Largest file 33 MB (`procedures.json`); `.git` 16 MB.
+**Decided**
+- The public MCP server still serves the unmasked addresses until the next deploy (a new tarball).
 

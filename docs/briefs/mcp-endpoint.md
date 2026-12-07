@@ -6,7 +6,7 @@ The builder prepares and tests the files on the Mac. The owner runs every step o
 
 ## 1. The model to copy
 
-Baby INA, `~/devbox/gov2/awesome-civetch/ina/` (read only):
+Baby INA, `ina/` of the awesome-civtech-ro repository (read only):
 - `server.py`: `build_http_app`, `serve_http`, the settings from the environment, the call log. It pins the same `mcp==2.3.0` as this project.
 - `deploy/`: `README.md` (owner steps, rollback, acceptance checks), `deploy.sh`, `baby-ina.service`, `ina.env.example`, `cloudflared-ingress.yml`.
 Copy the shape and the guards. Do not copy the index refresh: our data is one SQLite file.

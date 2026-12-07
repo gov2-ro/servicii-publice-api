@@ -7,8 +7,8 @@ Tools: `scripts/platforms.py` and the `/platform` procedure in `.claude/skills/p
 ## 1. Facts
 
 - `data/platforms.csv` has 93 hosts (`source=cnsp`). 3 have a profile: portal.rna.ro, cna.ro, edirect.e-guvernare.ro.
-- Periplus (`~/xdev/t/scraping/periplus`) reads its contact from its own `periplus.toml`. Never copy or print that contact.
-- The civtech catalogue `~/devbox/gov2/awesome-civetch/data/` (`proiecte.csv`, `orgs.csv`) lists civic and public projects. Read it; do not change it.
+- Periplus (its own repository) reads its contact from its own `periplus.toml`. Never copy or print that contact.
+- The civtech catalogue (`data/` of the awesome-civtech-ro repository) (`proiecte.csv`, `orgs.csv`) lists civic and public projects. Read it; do not change it.
 
 ## 2. Work
 

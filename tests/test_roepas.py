@@ -51,3 +51,15 @@ class Helpers(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMaskEmails(unittest.TestCase):
+    def test_personal_masked_institution_kept(self):
+        import roepas
+        rec = {"contact": {"email": "ion.popescu@gmail.com"}, "description": "Scrieți la primaria@primaria-x.ro sau la maria_ionescu@yahoo.com.",
+               "documents": [{"text": "registratura.x@gmail.com"}]}
+        out = roepas.mask_emails(rec)
+        self.assertEqual(out["contact"]["email"], roepas.EMAIL_MASK)
+        self.assertIn("primaria@primaria-x.ro", out["description"])
+        self.assertNotIn("maria_ionescu", out["description"])
+        self.assertIn("registratura.x@gmail.com", out["documents"][0]["text"])  # not the name.surname shape: kept

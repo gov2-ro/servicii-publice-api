@@ -344,6 +344,23 @@ def is_test(c):
             or bool(PLACEHOLDER_RE.search(c["name"])))
 
 
+# Owner decision, 2026-12-08: the public repository does not keep e-mail addresses that look personal.
+# Rule: a free-mail domain and a local part of the form name.surname (or name_surname, name-surname). Institution domains stay.
+PERSONAL_EMAIL = re.compile(r"\b[a-z]{2,}[._-][a-z]{2,}[0-9]*@(?:gmail|yahoo|hotmail|outlook|ymail|icloud)\.[a-z.]{2,6}\b", re.I)
+EMAIL_MASK = "[adresă personală ascunsă; vezi pagina ROePAS]"
+
+
+def mask_emails(v):
+    """Replace each personal-looking e-mail address in every string of a record (dicts and lists too)."""
+    if isinstance(v, str):
+        return PERSONAL_EMAIL.sub(EMAIL_MASK, v)
+    if isinstance(v, list):
+        return [mask_emails(x) for x in v]
+    if isinstance(v, dict):
+        return {k: mask_emails(x) for k, x in v.items()}
+    return v
+
+
 def write_csv(path, rows, cols):
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
@@ -427,7 +444,7 @@ def cmd_parse(a):
             missing += 1
             p["detail_available"] = False
         dbg(f"parsed {c['id']}: {len(p.get('documents', []))} documents")
-        procs.append(p)
+        procs.append(mask_emails(p))
     procs.sort(key=lambda p: p["id"])
     (OUT / "procedures.json").write_text(json.dumps(procs, ensure_ascii=False, indent=1) + "\n")
     flat = []
@@ -472,7 +489,8 @@ def cmd_parse(a):
         return sum(1 for p in det if fn(p))
     meta = {
         "source": BASE,
-        "run_date": time.strftime("%Y-%m-%d"),
+        # The date of the data is the date of the fetch (the stats file of the fetch), not the date of the parse.
+        "run_date": time.strftime("%Y-%m-%d", time.localtime((CACHE / "_fetch_stats.json").stat().st_mtime if (CACHE / "_fetch_stats.json").exists() else time.time())),
         "list_tries": data.get("tries"),
         "rows": len(rows),
         "procedures": len(procs),

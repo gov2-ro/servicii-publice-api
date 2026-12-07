@@ -36,7 +36,7 @@ Measure whether the CNSP IDs stay the same between runs. ciulei (`data/cnsp-org/
 
 - Standard library only. Change only `scripts/diff_runs.py`, `tests/test_diff_runs.py`, `data/` (the new run and `data/changes/`), `README.md` and `docs/`.
   Do not change `scripts/scrape.py`. If the scraper fails on changed pages, stop and report.
-- Do not write into `~/devbox/gov2/ciulei` or `~/devbox/gov2/institutii-publice`. Do not message other sessions. Opus tells ciulei.
+- Do not write into the ciulei repository or the institutii-publice repository. Do not message other sessions. Opus tells ciulei.
 - Commit in the worktree branch, with one commit for the code and one commit for the new data. Opus reviews and merges.
 
 ## 4. Done, stop

@@ -4,12 +4,12 @@ Director de servicii și platforme oferite de administrația publică. [servicii
 
 Starts with data from [serviciipublice.gov.ro](https://serviciipublice.gov.ro/), adds to it, enhances list of [org.gov2.ro](https://org.gov2.ro/).
 
-Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/awesome-civtech-ro](https://github.com/gov2-ro/awesome-civtech-ro/). Local folder: `~/devbox/gov2/awesome-civetch/`
+Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/awesome-civtech-ro](https://github.com/gov2-ro/awesome-civtech-ro/).
 
 
 ## Roadmap
 - [ ] see how one could ingest data from _serviciipublice.gov.ro_.
-    - [ ] scraping recipe - check midas like projects, rtdb, fomo gobbler etc. See also `~/xdev/t/scraping/argus` [pax/argus](https://github.com/pax/argus)
+    - [ ] scraping recipe - check midas like projects, rtdb, fomo gobbler etc. See also [pax/argus](https://github.com/pax/argus)
     - [x] does it have apis? No public API; scrape the server-rendered HTML. Brief: `docs/briefs/scrape-cnsp.md`
     - [ ] build list
 - [ ] check other existing platforms not in the list
@@ -25,7 +25,7 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 
 ## Database and MCP server
 - `uv run scripts/build_db.py` builds `data/cnsp.sqlite` from `data/` (offline, not in git). `uv run python -m unittest discover -s tests` runs the offline tests.
-- Register the server in Claude Code: `claude mcp add cnsp-services -- uv run ~/xdev/g2/serviciipublice.gov2.ro/scripts/mcp_server.py` (stdio, read-only).
+- Register the server in Claude Code: `claude mcp add cnsp-services -- uv run <repo>/scripts/mcp_server.py` (stdio, read-only).
 - Example question: "cum îmi fac pașaport" (tool `find_services`). `uv run scripts/mcp_client_demo.py` runs 3 questions against the server.
 - `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`; ROePAS: `roepas_gold.csv`, `roepas_holdout.csv`; real questions of citizens: `real_dev.csv`, `real_holdout.csv`; add `--roepas-grid` to compare stemmers and weights). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`, `docs/briefs/search-real-questions.md`.
 - Local services (city hall, county bodies) come from ROePAS: `find_local_services(query, county, city, limit)` and `get_procedure(id)` (documents, forms, time limits, fees, contact).
@@ -66,6 +66,5 @@ Reuse of public-sector documents is free and without conditions under Law 179/20
 
 ## Listă Instituții publice
 
-local repo: ~/devbox/gov2/institutii-publice
 remote: https://github.com/gov2-ro/institutii-publice
 public: https://org.gov2.ro/
