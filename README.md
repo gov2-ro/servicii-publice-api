@@ -46,6 +46,9 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - [ROePAS](https://roepas.ro/ro/) (roepas.ro), the "Punct unic de acces la servicii publice" of ADR and the national point of the EU Single Digital Gateway.
   It lists about 6,000 procedures, local ones too (city halls, county bodies), with documents, forms, time limits and online application. CNSP lists only the central administration.
   Ingest brief: `docs/briefs/roepas.md`.
+  `uv run scripts/roepas.py fetch` downloads the search list and one page for each procedure to `cache/roepas/` (gzip, 661 MB, 1 request each second, about 110 minutes).
+  `uv run scripts/roepas.py parse` reads only the cache and writes `data/roepas/` (`procedures.json` and `.csv`, `institutions.csv`, `info_pages.csv`, `labels.json`, `overlap.csv`, `meta.json`).
+  Options: `--limit N`, `--refresh`, `--debug`. ROePAS stays a separate source; it is not merged into CNSP. Counts and overlap: `data/roepas/meta.json`.
 - [Tipizatul.eu](https://www.tipizatul.eu/), a civic project (MIT, [GitHub](https://github.com/iamandiradu/tipizatul.eu)): it makes the official forms of public institutions
   fillable in the browser, with no account. It links to ROePAS and lists about 3,575 procedures.
 

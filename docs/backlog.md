@@ -23,8 +23,15 @@
 - [x] Platform register and the `/platform` profile command (brief: `docs/briefs/platforms.md`). 93 hosts. `profile` tested on portal.rna.ro, cna.ro,
       edirect.e-guvernare.ro (all `active`), 2026-12-05. Periplus reads its own `periplus.toml` (contact: the URL https://gov2.ro, not a person).
 - [x] Find other platforms that are not in the CNSP list. Round 2, 2026-12-06: 17 manual hosts added (4 guessed hosts with no DNS removed); all 110 hosts profiled (brief: `docs/briefs/platforms-round2.md`, summary: `docs/platforms-summary.md`).
-- [~] Ingest ROePAS (roepas.ro), the ADR catalogue with local services (about 6,200 requests at 1 request/s, about 2 hours). Brief: `docs/briefs/roepas.md`.
-      Why: CNSP has no local services (building permit, local taxes); ROePAS has them. Then measure the overlap with CNSP and decide the search integration.
+- [x] Ingest ROePAS (roepas.ro), the ADR catalogue with local services. Brief: `docs/briefs/roepas.md`. Run 2026-12-07, see the activity log: 6,079 procedures, 2,875 institutions, 99 information pages in `data/roepas/`.
+      Overlap with CNSP: 0 exact, 64 close, 6,015 none. ROePAS is nearly all new content (local services).
+- [ ] ROePAS: decide the search integration (a later brief). Open points: ROePAS has 6,079 procedures against 3,354 CNSP services, so it would change the ranking; flag the source in each hit.
+- [ ] ROePAS: 9 procedures in the search index return HTTP 404 on their page (stale index rows). They keep the list fields only (`detail_available=false`). Check them again at the next run.
+- [ ] ROePAS: fetch the 99 information pages and the 2,875 institution pages if the text or the contact data is needed (not fetched; the list fields only).
+- [x] ROePAS: `procedures.json` (34 MB) and `procedures.csv` (12 MB) stay in git. Decided by Opus, 2026-12-07: gzip makes them 4.1 MB and 2.0 MB, and git stores later runs as deltas.
+      Look again if `.git` grows past 200 MB.
+- [ ] ROePAS: the overlap numbers are a lower bound. Example: ROePAS "Pașaportul european pentru arme de foc ... - Sector 1" (MAI) is the CNSP service of Poliția Română,
+      but the suffix and the institution name stop the match. The integration brief must measure the overlap with a name match that ignores the institution and strips "- Sector N" / county suffixes.
 - [ ] Platforms: find the real hosts of the ONRC portal, CNAS PIAS, aici.gov.ro and the ANCPI geoportal, and add them.
 - [ ] Platforms: run the 11 `no-dns` and 9 `offline` hosts again from another network, and check `pfinternet.anaf.ro` (404 on root) for the real SPV login path.
 - [ ] Platforms: find more candidates (the civtech catalogue lists almost only NGO projects; public-body ones came from our own list).
@@ -40,6 +47,9 @@
 - [ ] Waits for owner: run the steps of `deploy/README.md` on the VPS (DNS route `api-servicii.gov2.ro`, user, unit, `deploy.sh`), then add the server to a client.
 
 ## Verified limits
+- [-] ROePAS search returns all rows in one call: `rows=10000` works (2,000 and 5,000 work too). The total changes between calls (9,050, 8,959): two index states answer in turn. We merge 3 calls by ID (9,053 rows). Checked 2026-12-07.
+- [-] ROePAS procedure data as JSON: `/pduroApi/public/procedures/<uuid>` is public, but the numeric ID of the search has no link to the UUID. The UUID is only on the page. A JSON call would double the requests (12,000), so we parse the HTML page. Checked 2026-12-07.
+- [-] ROePAS sitemap (`/apisys/sitemap.xml`): 6,371 procedure and 101 information page URLs, no institutions, and the host in the links is an internal IP. The search list is the better source. Checked 2026-12-07.
 - [-] JSON API of serviciipublice.gov.ro: none is public. `/api/public/*` serves only feedback, captcha and the assistant;
       `/api/health` returns 404. Checked 2026-12-05.
 - [-] Larger list pages: `pageSize`, `limit`, `perPage` and `size` have no effect; the list is fixed at 20 rows. Checked 2026-12-05.

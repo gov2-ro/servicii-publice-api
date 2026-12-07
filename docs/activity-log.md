@@ -260,3 +260,31 @@
 **Decided**
 - Keep ROePAS as a separate source in `data/roepas/`; do not merge it into CNSP. Measure the overlap first. Cost of a merge now: two ID spaces and duplicates in the search.
 
+
+### 2026-12-07 — ROePAS ingest (Sonnet)
+**Done**
+- Survey (about 25 requests, before the fetch): `rows=10000` works in one call. The detail page is server-rendered HTML (Liferay, about 500 KB). The page needs no login.
+  A public JSON `/pduroApi/public/procedures/<uuid>` exists, but the search ID has no link to the UUID (see Decided). The sitemap has 6,371 procedure URLs, 101 information pages, no institutions.
+- `scripts/roepas.py fetch|parse` (standard library and `selectolax`; `--limit`, `--refresh`, `--debug`) and `tests/test_roepas.py` (4 tests, 2 gzip fixtures in `tests/fixtures/`). All 42 tests pass.
+- Fetch: 6,060 requests for pages in 6,557 s (about 1 request/s), plus 3 search calls. 9 failed pages (all HTTP 404, stale index rows: 0.15 %), 1 retry, no 403 or 429, no login redirect. A second run confirmed the 404s.
+  Cache: 661 MB gzip in `cache/roepas/` (raw HTML would be about 3 GB; the disk had 15 GB free).
+- Output in `data/roepas/`: procedures 6,079 (6,070 with detail), institutions 2,875, information pages 99, labels, `overlap.csv`, `meta.json`.
+  Availability: Online 4,202, Offline 1,758, Partial online 119. Test procedures: 1.
+- Field coverage on the 6,070 detail pages: documents 5,774 (95 %), forms with a download URL 3,335 (55 %), issued documents 4,562 (75 %), time limit of solution 6,070 (100 %),
+  legal acts 5,666 (93 %), appeal 6,061 (100 %), fees 511 (8 %), last update 6,070 (100 %), `apply_url` 1,327 (22 %), institution email 6,066 (100 %).
+- Overlap with CNSP (6,079 procedures, folded name without the institution suffix, plus folded institution): exact 0, close 64 (2 same name in another institution, 62 name ratio of 0.85 or more in the same institution), none 6,015.
+**Hard**
+- The search total differs between calls: 9,050, 8,959, 9,050 for the same query. Two index states answer in turn. The difference is 91 rows (86 institutions, 8 procedures; 3 rows only in the smaller state).
+  Not known if it is a load balancer or a live index. The merge of 3 calls gives 9,053 rows (procedures 6,079, not 6,076).
+- `apply_url` is on 1,327 pages but 4,202 procedures say "Online". Most online procedures have no "Lansează solicitare" button in the page. Assumption: the button is only for procedures that use the ROePAS case wizard.
+- Fee rows are free text ("Taxă variabilă", "OP"); the parser keeps the cells and does not model them.
+**Decided**
+- Parse the HTML page, not the JSON. JSON needs the UUID, which is only on the page, so it costs 2 requests for each procedure (about 12,000, 3.4 hours). Cost of the choice: the parser depends on the Liferay CSS classes (`doc-item-wrapper` and others).
+- Store pages gzipped. Raw cache is about 3 GB and the disk is 97 % full. Cost: `parse` unzips each file (about 10 s in total).
+- Do not fetch the 99 information pages and the 2,875 institution pages. The brief asks for the list fields; the 99 pages are about 1.6 % extra requests but need a free-text parser. Left in the backlog.
+- Overlap: `exact` means equal folded name and equal folded institution. `close` means equal name in another institution, or a name ratio (difflib) of 0.85 or more in the same institution. The threshold is a guess; the sample shows true pairs (for example "Inspectia Muncii", "Ministerul Justitiei"). No measured recall.
+- Test flag `is_test`: domain "test", category "categorie test", or the word "test" or "exemplu" in the name (1 procedure).
+- The User-Agent is "serviciipublice.gov2.ro research (+https://gov2.ro)". No email address and no login was used.
+- Opus review, 2026-12-07: accepted. 42 tests pass. Only 1 folded name is equal in both catalogues, in any institution.
+  The overlap is a lower bound: ROePAS adds suffixes such as "- Sector 1" and names other institutions (MAI against Poliția Română). The integration brief must measure it again.
+- Opus, 2026-12-07: keep `procedures.json` and `procedures.csv` in git. Gzip size is 4.1 MB and 2.0 MB; `.git` was 5.7 MB. Cost of the alternative (build on demand): no diff between runs.

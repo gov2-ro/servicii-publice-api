@@ -1,0 +1,45 @@
+{
+ "source": "https://roepas.ro",
+ "list_tries": [
+  [
+   9050,
+   9050
+  ],
+  [
+   8959,
+   8959
+  ],
+  [
+   9050,
+   9050
+  ]
+ ],
+ "rows": 9053,
+ "procedures": 6079,
+ "institutions": 2875,
+ "info_pages": 99,
+ "procedures_without_detail": 9,
+ "test_procedures": 1,
+ "availability": {
+  "Offline": 1758,
+  "Online": 4202,
+  "Partial online": 119
+ },
+ "coverage_of_detail_pages": {
+  "detail_pages": 6070,
+  "documents": 5774,
+  "forms_with_url": 3335,
+  "issued_documents": 4562,
+  "time_limits": 6070,
+  "legal_acts": 5666,
+  "appeal": 6061,
+  "fees": 511,
+  "last_update": 6070,
+  "apply_url": 1327,
+  "contact_email": 6066
+ },
+ "overlap_with_cnsp": {
+  "close": 64,
+  "none": 6015
+ }
+}
