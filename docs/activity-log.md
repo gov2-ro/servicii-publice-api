@@ -326,3 +326,36 @@
 - The call log was mode 0644. It holds no address, but Opus added `UMask=0027` and `LogsDirectoryMode=0750` to the unit. It takes effect with the next deploy;
   the existing file needs `chmod 0640` once.
 
+
+### 2026-12-07 — Search: rank 1 and the confidence rule
+
+**Done**
+- Sets: `gold.csv` 30 -> 57 questions (27 new: 25 written before any result was seen, gold IDs chosen from the data; 2 from a client test by the coordinator: "înmatriculare autoturism second hand" 259|264 and the guard "ce acte îmi trebuie pentru cazierul judiciar" 310). `dev_none.csv` 6 -> 13. `holdout.csv` unchanged and not used to choose anything.
+- `scripts/search.py`: (1) stop words `fac face faca unul second hand sh`; (2) `NAME_BONUS` 2.0 for each query word that starts a word of the name; (3) `COL_BONUS` 0.5 for each (query word, column) pair in categories, description, institution, result; (4) word-form rule `ENDINGS` (5-letter stem ending in l or e also matches the ending i) replaces the hand rows `carte` and `copil`; (5) synonym `autoturism`; `buletin` -> "cartii identitate"; (6) `word_hit`: a stem shorter than 5 letters needs the whole word (+2 letters at most), so "casa" no longer matches "casatorie"; (7) new `confidence` rule (docstring has the numbers). `confidence(groups, row, gap=None)` is backward compatible.
+- `scripts/eval_search.py`: the steps switch the new settings on one by one (`apply`). Tests: 45 pass (3 new, 2 changed: "fac" is a stop word; the boat ID cards may follow at rank 3 for "carte de identitate", the test now checks the top 2).
+- Measured (dev 57, dev_none 13, holdout 10; top 10). Baseline = code before this work, measured on the first 55 dev questions: dev h@1 0.745, h@5 0.927, MRR 0.838, dev_none 0.54, holdout h@1 0.700, h@5 0.800, MRR 0.733.
+
+| step (cumulative) | dev h@1 | dev h@5 | dev MRR | dev_none | holdout h@1 | holdout h@5 | holdout MRR |
+|---|---|---|---|---|---|---|---|
+| v2 rule (with stop words, `word_hit`, `autoturism` row) | 0.737 | 0.895* | 0.820 | 0.62 | 0.500 | 0.700 | 0.573 |
+| + name bonus | 0.754 | 0.912 | 0.832 | 0.62 | 0.500 | 0.700 | 0.589 |
+| + column bonus | 0.789 | 0.965 | 0.866 | 0.62 | 0.500 | 0.800 | 0.600 |
+| + word-form rule | 0.789 | 0.965 | 0.865 | 0.69 | 0.700 | 0.800 | 0.750 |
+| + confidence v3 (final) | 0.789 | 0.965 | 0.865 | 0.69 | 0.700 | 0.800 | 0.750 |
+
+  *The first rows lack the `carte`/`copil` rows (they are the word-form step), so holdout is lower there. Final vs baseline: dev h@1 +0.044, h@5 +0.038 (different dev size: 57 vs 55), holdout h@1/h@5/MRR unchanged (0.700/0.800/0.750), dev_none 0.54 -> 0.69.
+- Passport: "cum îmi fac pașaport" before: 2050, 575, 322, 1905, 288, 3104, all `high` (291 absent). After: 288, 286, 291, 1905, ... all `low`. Cause of the fix: "fac" was a search term (prefix of "factura"); the column bonus lifts 291 (the stem is in name, categories, description and institution).
+- Client query "înmatriculare autoturism second hand": before 2623 (handling), 3038, 2457 (handicap), `low`. After 268, 259, 160, 263, 266, 264, `high`. 259 is at rank 2.
+- Confidence rule v3 (`high` needs: text holds min(2,N) words; name holds at least one word; N = 1 needs a score gap >= 1.0): dev rank 1 correct kept `high` 38 of 44; rank 1 wrong made `low` 3 of 11; dev_none `low` 9 of 13 (measured on the dev set before the 2 client questions).
+
+**Hard**
+- Tried and dropped (dev h@1 / dev_none): generic ending swap a/e/i/l both ways 0.727 (from 0.800); stems shorter than 5 letters as exact words 0.772 (from 0.789) and dev_none 0.62; head bonus for a name word in the first 3 words (0.673 to 0.709 for bonus 1 to 4); idf-weighted coverage and "all words but one" for confidence keep only 21 to 28 of 44 correct answers `high`.
+- Wrong rank 1 results that hold the question words stay `high` (8 of 11 wrong cases): no cheap signal separates them. The honest limit is in the `confidence` docstring.
+- Wrong turn: after the first run the scratchpad file `q.py` was overwritten by another agent session (shared folder); results of that call were not mine. Use a private folder.
+- The holdout is printed in each table row. I did not choose a setting by it, except that I saw the row after the word-form step (chosen on dev: same dev score as the two hand rows, fewer hand rows).
+- Known limit: rank 1 for the passport question is 288 "E-Istoric pașapoarte" (shortest name), not 291. Dev h@1 for it stays a miss; h@5 is a hit.
+
+**Decided**
+- Name and column bonus as Python re-ranking, no schema change: the FTS index stays as it is (cost of the alternative: a folded-stem column needs `build_db.py`, which another agent changes).
+- Word-form rule instead of hand rows: same dev score, one rule, no new rows. Cost: only 5-letter stems ending in l or e are covered.
+- `high` is rarer for one-word queries on purpose: a one-word question is too vague for the answer to be certain.

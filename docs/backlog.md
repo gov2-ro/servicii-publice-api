@@ -54,7 +54,9 @@
       `access_url` is empty on 515 of 608 "Complet online" and 336 of 858 "Parțial online" services (310, 259, 264 among them). Possible fill: ROePAS `apply_url` through the overlap, with the source named.
       Fees are joined in the source ("49.00 RON20.00 RON", 259); split them at "RON" followed by a digit in `parse`. 264 says "gratuit" but asks for proof of payment: keep as published, add a note.
       Time limits: 2,314 of 3,354 services have one; 259 and 264 have none.
-- [~] Search quality: "cum îmi fac pașaport" puts 2050 (cult leaders' diplomatic passport) at rank 1 with `high`; the real service 291 is not in the top 6. Causes: word forms (pașaport/pașapoarte), rank of long names, a too lax confidence rule. Brief: `docs/briefs/search-confidence.md`.
+- [x] Search quality: "cum îmi fac pașaport" now gives 291 at rank 3 (was: not in the top 6) with `low` confidence (one-word query, 288 and 291 are close). 2050 is gone from the top 6. 2026-12-07, brief `docs/briefs/search-confidence.md`, see the activity log.
+- [ ] Search: rank 1 for "cum îmi fac pașaport" is 288 "E-Istoric pașapoarte" (short name). Open idea: map the verb "fac/obțin" to "eliberare/obținere" in the name. Not measured.
+- [ ] Search: a wrong first result that holds the question words (for example "Servicii de pre-concediere" for "am fost concediat") stays `high`. The rules that catch it also drop 40 % of the correct answers (see the activity log).
 
 ## Verified limits
 - [-] ROePAS search returns all rows in one call: `rows=10000` works (2,000 and 5,000 work too). The total changes between calls (9,050, 8,959): two index states answer in turn. We merge 3 calls by ID (9,053 rows). Checked 2026-12-07.

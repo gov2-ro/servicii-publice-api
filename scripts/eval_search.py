@@ -18,14 +18,27 @@ import search  # noqa: E402
 EVAL = Path(__file__).resolve().parent.parent / "data" / "eval"
 SETS = {"dev": "gold.csv", "dev_none": "dev_none.csv", "holdout": "holdout.csv"}
 STEMMERS = ("exact", "prefix4", "prefix5", "prefix6", "suffix")
-# name, search flags, does the row use confidence
+# name, search flags, does the row use confidence, settings of search.py that are ON in the row (the others are set to OFF)
+OFF = dict(NAME_BONUS=0.0, COL_BONUS=0.0, ALTERNATION=False, CONFIDENCE_NEEDS_NAME=False, CONFIDENCE_MIN_GAP=0.0)
+DEFAULTS = {k: getattr(search, k) for k in OFF}
+FULL = dict(boost=True, group=True, synonyms=True)
+NAME, COL, FORM, CONF = {"NAME_BONUS"}, {"COL_BONUS"}, {"ALTERNATION"}, {"CONFIDENCE_NEEDS_NAME", "CONFIDENCE_MIN_GAP"}
 STEPS = (
-    ("v1 (bm25, weights B)", dict(boost=False, group=False, synonyms=False), False),
-    ("+ phrase boost", dict(boost=True, group=False, synonyms=False), False),
-    ("+ grouping", dict(boost=True, group=True, synonyms=False), False),
-    ("+ synonyms", dict(boost=True, group=True, synonyms=True), False),
-    ("+ confidence", dict(boost=True, group=True, synonyms=True), True),
+    ("v1 (bm25, weights B)", dict(boost=False, group=False, synonyms=False), False, set()),
+    ("+ phrase boost", dict(boost=True, group=False, synonyms=False), False, set()),
+    ("+ grouping", dict(boost=True, group=True, synonyms=False), False, set()),
+    ("+ synonyms", FULL, False, set()),
+    ("+ confidence (v2 rule)", FULL, True, set()),
+    ("+ name bonus", FULL, True, NAME),
+    ("+ column bonus", FULL, True, NAME | COL),
+    ("+ word-form rule", FULL, True, NAME | COL | FORM),
+    ("+ confidence v3 (name, one-word gap)", FULL, True, NAME | COL | FORM | CONF),
 )
+
+
+def apply(on):
+    for k in OFF:
+        setattr(search, k, DEFAULTS[k] if k in on else OFF[k])
 
 
 def load(name):
@@ -62,7 +75,8 @@ def main():
     sets = {n: load(n) for n in SETS}
     print("questions: " + ", ".join(f"{n} {len(g)}" for n, g in sets.items()))
     print("\n| step | dev h@1 | dev h@5 | dev MRR | dev_none | holdout h@1 | holdout h@5 | holdout MRR |\n|---|---|---|---|---|---|---|---|")
-    for name, flags, use_conf in STEPS:
+    for name, flags, use_conf, on in STEPS:
+        apply(on)
         d = score(conn, sets["dev"], flags, use_conf)
         n = score(conn, sets["dev_none"], flags, use_conf)
         h = score(conn, sets["holdout"], flags, use_conf)
@@ -71,6 +85,7 @@ def main():
             for label, r in (("dev", d), ("dev_none", n), ("holdout", h)):
                 for m in r[3]:
                     print(f"    miss {label}:", m)
+    apply(STEPS[-1][3])
     if args.stemmers:
         flags, use_conf = STEPS[-1][1], STEPS[-1][2]
         print("\n| stemmer | dev h@1 | dev h@5 | dev MRR | holdout h@1 | holdout h@5 | holdout MRR |\n|---|---|---|---|---|---|---|")

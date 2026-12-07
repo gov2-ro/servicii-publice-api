@@ -28,7 +28,7 @@ Look for inspiration at [civtech.gov2.ro](https://civtech.gov2.ro/) / [gov2-ro/a
 - Register the server in Claude Code: `claude mcp add cnsp-services -- uv run ~/xdev/g2/serviciipublice.gov2.ro/scripts/mcp_server.py` (stdio, read-only).
 - Example question: "cum îmi fac pașaport" (tool `find_services`). `uv run scripts/mcp_client_demo.py` runs 3 questions against the server.
 - `uv run scripts/eval_search.py` measures the search on `data/eval/` (dev `gold.csv`, `dev_none.csv`, `holdout.csv`). Briefs: `docs/briefs/db-and-mcp.md`, `docs/briefs/search-v2.md`.
-- `find_services` returns `confidence` (`high`/`low`), `scope_note` (when `low`) and `variants` / `variant_ids` (services with equal names are grouped).
+- `find_services` returns `confidence` (`high`/`low`; `high` only when the first result has a query word in its name and, for a one-word query, leads clearly), `scope_note` (when `low`) and `variants` / `variant_ids` (services with equal names are grouped).
 
 ## Public endpoint
 - `uv run scripts/mcp_server.py --http 127.0.0.1:8772` serves the same 5 tools over Streamable HTTP at `/mcp` (settings: `SERVICII_*`, database: `CNSP_DB`). Stdio mode does not change.
