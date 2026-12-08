@@ -202,6 +202,13 @@ class TestRoepas(Base):
         super().setUpClass()
         cls.svc = mcp_server.Service(cls.path)
 
+    def test_places_of_a_group(self):
+        d = self.svc.call("find_local_services", {"query": "certificat de urbanism", "limit": 5})["data"]
+        for r in d["results"]:
+            self.assertGreaterEqual(r["places"], 1)
+            self.assertLessEqual(r["places"], r["variants"])
+        self.assertTrue(any(r["variants"] > 1 for r in d["results"]))
+
     def test_tables_and_test_rows(self):
         n = self.conn.execute("SELECT count(*) FROM roepas_procedures").fetchone()[0]
         self.assertEqual(n, 6079)

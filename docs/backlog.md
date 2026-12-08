@@ -40,7 +40,7 @@
       The right answer is a new identity card at the SPCLEP, with the divorce decision. No procedure for a new card after a name change came up. Check on v1.3.1; add the question to the real eval.
 - [ ] Two catalogues: a question that needs both (divorce: court, then SPCLEP) has no link between them. `cnsp_id` was null on all ROePAS results of round 2 except 13835551. See the overlap item below.
 - [ ] ROePAS data age: `last_update` of 11294022 (urbanism, Sector 3) is 2022-04-11, and its `apply_url` is null. Measure how many procedures are older than 2 years, and show the date in the answer.
-- [ ] ROePAS: show the number of places for a grouped result (`variants` counts the same procedure in many places; `variant_ids` lists at most 10).
+- [x] ROePAS: grouped results carry `places` (distinct cities, else counties, of the group), 2026-12-08. Server 1.3.3.
 - [ ] ROePAS: 9 procedures in the search index return HTTP 404 on their page (stale index rows). They keep the list fields only (`detail_available=false`). Check them again at the next run.
 - [ ] ROePAS: fetch the 99 information pages and the 2,875 institution pages if the text or the contact data is needed (not fetched; the list fields only).
 - [x] ROePAS: `procedures.json` (34 MB) and `procedures.csv` (12 MB) stay in git. Decided by Opus, 2026-12-07: gzip makes them 4.1 MB and 2.0 MB, and git stores later runs as deltas.
@@ -63,8 +63,11 @@
 - [x] Client: Claude Code user config `servicii-publice` (HTTP, all projects), 2026-12-07. claude.ai connector: the owner adds it (Settings, Connectors).
 - [x] DEP05 on the VPS (stop and start check) passed, 2026-12-07. All 5 acceptance checks pass.
 - [x] Call log mode 0640 on the VPS: the owner ran `chmod` on 2026-12-07. The unit sets 0640 for new files from the next deploy.
+- [ ] Waits for owner: push the local commits after f7da5fe to origin (activity log, parser fee split, ROePAS `places`); deploy server 1.3.3 (tarball `servicii-mcp-2026-12-06-v1.3.3`, masked e-mails + `places`). 1.3.3 replaces 1.3.2.
 - [ ] MCP endpoint: prove the per-client rate limit behind Cloudflare (client key from X-Forwarded-For). From one machine, a missing header gives the same result (limit at call 60). Test from 2 networks.
 - [ ] Data gaps seen by a client (servpub-mcp1, 2026-12-07). All come from the CNSP pages, not from our parser (checked in `cache/`):
+      2026-12-08: `scrape.py parse` now splits joined values (`split_joined`: "RON" + digit, a year + a capital letter). 20 services have joined fees.
+      The data in git gets the fix at the next fetch: the 2026-12-06 cache was deleted, and a parse of the 2026-12-05 cache would move the data back one day.
       `access_url` is empty on 515 of 608 "Complet online" and 336 of 858 "Parțial online" services (310, 259, 264 among them). Possible fill: ROePAS `apply_url` through the overlap, with the source named.
       Fees are joined in the source ("49.00 RON20.00 RON", 259); split them at "RON" followed by a digit in `parse`. 264 says "gratuit" but asks for proof of payment: keep as published, add a note.
       Time limits: 2,314 of 3,354 services have one; 259 and 264 have none.

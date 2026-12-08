@@ -145,15 +145,19 @@ def find_local_services(query, county=None, city=None, limit=10, *, conn, stemme
         by_key, out = {}, []
         for d in rows:
             k = d["gkey"]
+            place = d["city"] or d["county"] or ""
             if k in by_key:
                 by_key[k]["variant_ids"].append(d["id"])
+                by_key[k]["_places"].add(place)
             else:
                 d["variant_ids"] = [d["id"]]
+                d["_places"] = {place}
                 by_key[k] = d
                 out.append(d)
         for d in out:
             d["variants"] = len(d["variant_ids"])
             d["variant_ids"] = d["variant_ids"][:10]
+            d["places"] = len(d.pop("_places") - {""})  # distinct places (city, else county) of the group; variant_ids shows at most 10
         rows = out
     rows = rows[:int(limit)]
     for i, d in enumerate(rows):

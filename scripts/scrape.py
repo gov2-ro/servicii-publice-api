@@ -302,6 +302,12 @@ def children(node):
     return [c for c in node.iter(include_text=False)]
 
 
+def split_joined(text: str) -> str:
+    """CNSP joins some values in one element: "49.00 RON20.00 RON", "OUG. 152/2020OMAI 202/2007". Put "; " between them."""
+    text = re.sub(r"(RON|EUR|lei)(?=\d)", r"\1; ", text)
+    return re.sub(r"(/\d{4})(?=[A-ZĂÂÎȘȚ])", r"\1; ", text)
+
+
 def blocks(content):
     """List of text items from a card body: li items, else p items."""
     if content is None:
@@ -372,7 +378,7 @@ def parse_service(html, sid, slug, row):
     for key, label in (("term_average_days", "mediu"), ("term_max_days", "maxim")):
         m = re.search(rf"Termen {label} de soluționare:\s*(\d+)\s*zi|Termen {label}:\s*(\d+)\s*zi", term)
         rec[key] = int(m.group(1) or m.group(2)) if m else None
-    rec["fee"] = " ".join(blocks(cards.get("Taxe")))
+    rec["fee"] = split_joined(" ".join(blocks(cards.get("Taxe"))))
     rec["result"] = " ".join(blocks(cards.get("Rezultat")))
     chans = []
     body = cards.get("Canale disponibile")

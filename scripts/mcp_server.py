@@ -35,7 +35,7 @@ import search  # noqa: E402
 import search_roepas  # noqa: E402
 
 SERVER_NAME = "cnsp-services"
-SERVER_VERSION = "1.3.2"
+SERVER_VERSION = "1.3.3"
 LOG = logging.getLogger("servicii")
 MCP_PATH = "/mcp"
 CALL_LOG_NAME = "servicii-calls.jsonl"
@@ -117,7 +117,7 @@ TOOL_SPECS = (
      "inputSchema": _obj({"id": {"type": "integer"}}, ["id"])},
     {"name": "find_local_services", "title": "Find local services (ROePAS)",
      "description": ("Find local public procedures (city hall, county bodies) in the ROePAS catalogue, by key words in Romanian. "
-                     "Optional place filter: `county` or `city`; a place name in the query also works. Not the CNSP catalogue (use find_services for that)."),
+                     "Optional place filter: `county` or `city`; a place name in the query also works. A result with `variants` > 1 is the same procedure in several places (`places` counts them). Not the CNSP catalogue (use find_services for that)."),
      "inputSchema": _obj({
          "query": {"type": "string", "minLength": 1, "maxLength": MAX_QUERY, "description": "Key words in Romanian, with a place name if you know it."},
          "county": {"type": "string", "maxLength": 100, "description": "County, for example 'Constanța'. Bucharest is the county 'București'."},
@@ -403,7 +403,7 @@ class Service:
 
     def tool_find_local_services(self, query, county=None, city=None, limit=10):
         rows, info = search_roepas.find_local_services(query, county or None, city or None, limit, conn=self.conn)
-        keep = ("id", "name", "institution_name", "county", "city", "availability", "url", "cnsp_id", "variants", "variant_ids")
+        keep = ("id", "name", "institution_name", "county", "city", "availability", "url", "cnsp_id", "variants", "variant_ids", "places")
         out = []
         for r in rows:
             d = {k: r[k] for k in keep}
