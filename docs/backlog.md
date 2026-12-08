@@ -8,8 +8,7 @@
 - [ ] Fetch `/servicii?domainSlug=<slug>` pages if the `domain` column (96 % filled) must be complete.
 - [x] Change tracking between runs (new, changed and removed services). Also check that the CNSP IDs stay the same between runs (ciulei assumes it). `scripts/diff_runs.py`, 2026-12-06: 0 renumbered, 0 same ID with another identity (3,354 services, 568 institutions).
 - [ ] Scheduled runs: a weekly scrape + `diff_runs.py` on the Hetzner VPS (cron), so the ID check covers more than one day. Needs a brief; the VPS steps need the owner.
-- [ ] Waits for owner: the worktree `.claude/worktrees/agent-a0723ee553824ded1` holds the 395 MB cache of the 2026-12-06 run (merged as 7c4da36).
-      Since 2026-12-07 that cache is on the external disk (see the activity log). Delete it or keep it. The parsed data is in git, so nothing is lost.
+- [x] The worktree with the 395 MB cache of the 2026-12-06 run: the owner chose delete; deleted on 2026-12-08. The parsed data is in git.
 - [x] Export to SQLite for the explorer and the MCP server (brief: `docs/briefs/db-and-mcp.md`). `scripts/build_db.py` builds `data/cnsp.sqlite`, 2026-12-05.
 
 ## Link and extend
@@ -63,7 +62,7 @@
 - [x] Client: Claude Code user config `servicii-publice` (HTTP, all projects), 2026-12-07. claude.ai connector: the owner adds it (Settings, Connectors).
 - [x] DEP05 on the VPS (stop and start check) passed, 2026-12-07. All 5 acceptance checks pass.
 - [x] Call log mode 0640 on the VPS: the owner ran `chmod` on 2026-12-07. The unit sets 0640 for new files from the next deploy.
-- [ ] Waits for owner: push the local commits after f7da5fe to origin (activity log, parser fee split, ROePAS `places`); deploy server 1.3.3 (tarball `servicii-mcp-2026-12-06-v1.3.3`, masked e-mails + `places`). 1.3.3 replaces 1.3.2.
+- [x] Server 1.3.3 live on 2026-12-09 (masked e-mails + `places`). Live check: version 1.3.3, `places` in `find_local_services`, 0 personal e-mails in `get_procedure` 11081593. Commits pushed to origin (15839ec).
 - [ ] MCP endpoint: prove the per-client rate limit behind Cloudflare (client key from X-Forwarded-For). From one machine, a missing header gives the same result (limit at call 60). Test from 2 networks.
 - [ ] Data gaps seen by a client (servpub-mcp1, 2026-12-07). All come from the CNSP pages, not from our parser (checked in `cache/`):
       2026-12-08: `scrape.py parse` now splits joined values (`split_joined`: "RON" + digit, a year + a capital letter). 20 services have joined fees.
